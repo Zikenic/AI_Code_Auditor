@@ -1,0 +1,62 @@
+@startuml fig6_component_deployment
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam roundcorner 6
+skinparam shadowing false
+skinparam packageTitleAlignment left
+
+skinparam node {
+    BackgroundColor #F8F9FA
+    BorderColor #1E293B
+}
+skinparam component {
+    BackgroundColor #F1F5F9
+    BorderColor #334155
+}
+skinparam database {
+    BackgroundColor #EFF6FF
+    BorderColor #1D4ED8
+}
+
+title Hình 3.6: Sơ đồ triển khai và kiến trúc thành phần hệ thống AI Code Auditor
+
+package "1. Môi Trường GitHub Cloud (External Services)" as pkg_gh {
+    component [GitHub Repository Service\n(Kho lưu trữ mã nguồn Git)] as gh_repo
+    component [GitHub Webhook Dispatcher\n(Bộ phát sự kiện HTTP POST)] as gh_wh
+    component [GitHub PR REST API\n(Dịch vụ nhận xét & đánh giá PR)] as gh_rest
+}
+
+package "2. Máy Chủ Kiểm Toán AI Code Auditor (Host / Docker Container)" as pkg_host {
+    component [FastAPI Web Service (Uvicorn / Port 8000)] as api_srv
+    component [Audit Queue Worker Daemon (Multi-process capable)] as worker_daemon
+    
+    database "SQLite WAL Embedded DB (auditor_dev.db)" as db_store {
+        [WAL Journal File]
+        [Shared Memory (.shm)]
+    }
+    
+    folder "Thư Mục Mã Nguồn Tạm Thời (/tmp/auditor_ws_*)" as tmp_ws
+    folder "Kho Lưu Vết Suy Luận (data/results/*/units/)" as unit_fs
+}
+
+package "3. Cổng Dịch Vụ Mô Hình Ngôn Ngữ Lớn (LLM Gateway)" as pkg_llm {
+    component [Local Proxy Router (http://localhost:20128)] as proxy_router
+    component [Upstream LLM Provider (cx/gpt-6-luna API)] as upstream_llm
+}
+
+' Force vertical layering
+pkg_gh -[hidden]down-> pkg_host
+pkg_host -[hidden]down-> pkg_llm
+
+gh_wh --> api_srv : 1. Webhook Delivery (POST /webhook/github)
+api_srv --> db_store : 2. Ghi nhận hàng đợi SQLite WAL
+worker_daemon <--> db_store : 3. Atomic Claiming & Heartbeat
+worker_daemon --> gh_repo : 4. Fetch PR head_sha qua HTTPS Token
+worker_daemon --> tmp_ws : 5. Checkout mã vào thư mục cô lập
+worker_daemon --> unit_fs : 6. Lưu vết kết quả suy luận nguyên tử
+worker_daemon --> proxy_router : 7. Gửi yêu cầu rà soát bảo mật
+proxy_router --> upstream_llm : 8. Định tuyến suy luận an toàn
+worker_daemon --> gh_rest : 9. Xuất bản nhận xét an ninh tự động
+@enduml

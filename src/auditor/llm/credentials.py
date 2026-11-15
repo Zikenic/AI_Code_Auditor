@@ -36,6 +36,8 @@ def load_gateway_credentials(env_path: Path | None = None) -> GatewayCredentials
         target_path = env_path
     elif (REPO_ROOT / ".env").exists():
         target_path = REPO_ROOT / ".env"
+    elif (REPO_ROOT / ".env.env").exists():
+        target_path = REPO_ROOT / ".env.env"
     else:
         target_path = ENV_FILE_PATH
 

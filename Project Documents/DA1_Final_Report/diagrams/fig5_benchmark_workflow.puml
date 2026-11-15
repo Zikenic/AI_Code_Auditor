@@ -1,0 +1,64 @@
+@startuml fig5_benchmark_workflow
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam roundcorner 6
+skinparam shadowing false
+
+title Hình 3.5: Quy trình thực nghiệm và kiểm chuẩn Benchmark 100 ca
+
+start
+
+:Chuẩn bị Bộ dữ liệu Benchmark Manifest (100 ca);
+note right
+  - 50 ca lỗi (55 ground-truth defects)
+  - 50 ca sạch đối chứng (Clean Controls)
+  - Xác thực SHA-256 mã nguồn đóng băng
+end note
+
+:Khởi tạo Preflight & Kiểm tra Sổ cái Ngân sách;
+if (Kiểm tra Ngân sách và Hạn mức?) then (Hợp lệ (< $95 USD))
+    :Thiết lập môi trường đánh giá (evaluate_configs.py);
+else (Vượt ngưỡng an toàn)
+    :Dừng khẩn cấp (Budget Guard Triggered);
+    stop
+endif
+
+partition "Thực thi tuần tự 4 Cấu hình (400 lượt đánh giá)" {
+    :Cấu hình A (Static Baseline);
+    note right: 100 ca AST (Ruff/Bandit), Chi phí $0.00, 0.55s
+
+    :Cấu hình B (Direct LLM);
+    note right: 100 ca rà soát trực tiếp LLM (106 units), Chi phí $1.0932
+
+    :Cấu hình C (Static + Triage);
+    note right: 100 ca lọc cảnh báo tĩnh (100 units, max=32k), Chi phí $1.3507
+
+    :Cấu hình D (Contextual Hybrid);
+    note right: 100 ca rà soát kết hợp ngữ cảnh (106 units), Chi phí $1.3351
+}
+
+partition "Đối soát & Tính toán Chỉ số bằng Ghép Cặp Cực Đại" {
+    :Chuẩn hóa đường dẫn tương đối (Path Normalization);
+    :Kiểm tra ranh giới dung sai dòng mã (tol=±10 lines);
+    :So khớp nhãn CWE (Primary & Alternative CWE Sets);
+    :Áp dụng thuật toán Maximum Bipartite Matching;
+    
+    :Tính toán TP, Confirmed FP, Unadjudicated Predictions, FN;
+    :Tính toán Recall, Naive Precision, Naive F1;
+    :Tính toán Tỷ lệ báo động giả trên mã sạch (Clean Control FPR);
+    :Tính toán Chỉ số hiệu chỉnh (Adjusted Precision & F1);
+}
+
+:Sinh Artifacts và Báo cáo Tổng kết;
+note right
+  - Checkpoint files: A, B, C, D (.json)
+  - evaluation_summary.json / csv
+  - source_snapshot.zip (SHA-256 Verified)
+end note
+
+:Xác thực Integrity Gate (is_complete_benchmark=True);
+
+stop
+@enduml

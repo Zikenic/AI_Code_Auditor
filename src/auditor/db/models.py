@@ -57,6 +57,14 @@ class AuditRecord(Base):
     status: Mapped[str] = mapped_column(String(20), default="pending", nullable=False, index=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+    # Durable queue lease, worker ownership, claim fencing, and retry tracking
+    locked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
+    locked_by: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    claim_token: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    retry_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    max_retries: Mapped[int] = mapped_column(Integer, default=3, nullable=False)
+    last_heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
     # GitHub Webhook Delivery ID for idempotency deduplication
     delivery_id: Mapped[str | None] = mapped_column(String(64), unique=True, nullable=True, index=True)
 

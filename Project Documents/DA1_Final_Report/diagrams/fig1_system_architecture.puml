@@ -1,0 +1,98 @@
+@startuml fig1_system_architecture
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam roundcorner 6
+skinparam shadowing false
+skinparam packageTitleAlignment left
+
+skinparam node {
+    BackgroundColor #F8F9FA
+    BorderColor #1E293B
+}
+skinparam component {
+    BackgroundColor #F1F5F9
+    BorderColor #334155
+}
+skinparam database {
+    BackgroundColor #EFF6FF
+    BorderColor #1D4ED8
+}
+skinparam queue {
+    BackgroundColor #ECFDF5
+    BorderColor #047857
+}
+
+title Hình 3.1: Kiến trúc tổng thể hệ thống AI Code Auditor
+
+actor "Developer\n(CI/CD Workflow)" as dev
+actor "Security Lead\n(Audit Governance)" as sec
+
+package "1. GitHub Platform (Cloud Ecosystem)" {
+    [Pull Request Event\n(Webhook JSON Payload)] as pr_event
+    [Git Repository Server\n(Fetch refs/pull/{id}/head)] as gh_git
+    [GitHub REST API\n(PR Comment & Review Service)] as gh_api
+}
+
+package "2. AI Code Auditor Core System" {
+    package "Tầng Tiếp Nhận (FastAPI Webhook Intake Layer)" {
+        [Webhook Intake Controller\n(POST /api/v1/webhooks/github)] as wh_ctrl
+        [HMAC-SHA256 Security Guard\n(Constant-Time Digest Validation)] as hmac_guard
+        [Idempotency Filter\n(Delivery Deduplication)] as idemp_filter
+    }
+
+    package "Tầng Lưu Trữ & Hàng Đợi (Durable State Layer - SQLite WAL)" {
+        queue "Durable SQLite WAL Queue" as sq_queue {
+            [Atomic Claim Engine\n(BEGIN IMMEDIATE Transaction)] as claim_eng
+            [Worker Lease & Heartbeat Manager] as lease_mgr
+        }
+        database "SQLite WAL Database (auditor_dev.db)" as db {
+            [repositories table] as tbl_repo
+            [audits table] as tbl_audit
+            [findings table] as tbl_finding
+        }
+    }
+
+    package "Tầng Thực Thi & Điều Phối (Worker Node)" {
+        [Audit Queue Worker Loop] as worker_loop
+        [Git Workspace Provider\n(Isolated Temporary Sandbox)] as ws_prov
+        [PR Feedback Reporter\n(Markdown & Idempotent Update)] as fb_reporter
+    }
+
+    package "Tầng Động Cơ Phân Tích (Analysis Engines)" {
+        [Static Analysis Engine\n(Ruff / Bandit / AST Visitor)] as static_eng
+        [Context Extractor\n(Unified Diff & Scope Filter)] as ctx_ext
+        [Token & Budget Ledger Guard\n(Append-only ACID Store)] as budget_guard
+        [LLM Hybrid Engine\n(Contextual Security Auditor)] as llm_eng
+    }
+}
+
+cloud "3. External Upstream Gateway\n(cx/gpt-6-luna @ localhost:20128)" as llm_gw
+
+' Control and Data Flow
+dev --> pr_event : 1. Tạo / Cập nhật PR
+pr_event --> wh_ctrl : 2. POST Webhook Delivery
+wh_ctrl --> hmac_guard : 3. Xác thực HMAC digest
+hmac_guard --> idemp_filter : 4. Lọc trùng lặp delivery_id
+idemp_filter --> tbl_audit : 5. Ghi nhận tác vụ (status='queued')
+wh_ctrl ..> pr_event : 6. HTTP 202 Accepted (<50ms)
+
+worker_loop --> sq_queue : 7. Tranh chấp job nguyên tử
+claim_eng --> tbl_audit : 8. Khóa lease & sinh claim_token
+worker_loop --> ws_prov : 9. Yêu cầu nạp mã nguồn
+ws_prov --> gh_git : 10. Git fetch qua HTTPS Token
+ws_prov --> static_eng : 11. Mã nguồn & Unified Diff
+
+static_eng --> ctx_ext : 12. Phát hiện tĩnh thô
+ctx_ext --> llm_eng : 13. Ghép bối cảnh mã nguồn
+llm_eng <--> budget_guard : 14. Kiểm soát ngân sách & Unit Store
+llm_eng <--> llm_gw : 15. Suy luận bảo mật nâng cao
+
+llm_eng --> tbl_finding : 16. Lưu vết phát hiện (Atomic Fencing)
+worker_loop --> tbl_audit : 17. Chuyển trạng thái 'completed'
+worker_loop --> fb_reporter : 18. Kích hoạt báo cáo PR
+fb_reporter --> gh_api : 19. Đăng/Cập nhật nhận xét PR
+gh_api ..> dev : 20. Báo cáo trực quan trên Pull Request
+sec ..> db : Tra cứu audit log và báo cáo
+@enduml

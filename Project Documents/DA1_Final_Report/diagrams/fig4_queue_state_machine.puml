@@ -1,0 +1,42 @@
+@startuml fig4_queue_state_machine
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam roundcorner 6
+skinparam shadowing false
+
+title Hình 3.4: Sơ đồ máy trạng thái vòng đời tác vụ kiểm toán (Durable Queue State Machine)
+
+[*] --> PENDING : Webhook tiếp nhận thành công\n(Ghi nhận bản ghi Audit với delivery_id)
+
+state PENDING {
+    PENDING : worker_id = NULL
+    PENDING : claim_token = NULL
+    PENDING : retry_count = 0
+}
+
+PENDING --> RUNNING : Worker tranh chấp thành công (claim_next_job)\n[SQLite BEGIN IMMEDIATE Transaction]\nworker_id = current_pid\nclaim_token = new_uuid4()\nlease_expires_at = now + 300s\nretry_count++
+
+state RUNNING {
+    RUNNING : Đang tải mã nguồn vào thư mục tạm thời
+    RUNNING : Đang quét cú pháp tĩnh AST & gọi LLM
+    RUNNING : Heartbeat cập nhật lease_expires_at định kỳ
+}
+
+RUNNING --> RUNNING : Heartbeat gia hạn lease\n(lease_expires_at = now + 300s)
+
+RUNNING --> COMPLETED : Xử lý thành công hoàn toàn (status='completed')\nLưu vết findings với claim_token hợp lệ\ncompleted_at = now
+
+RUNNING --> FAILED : Lỗi thực thi nghiêm trọng không thể khắc phục\n(Lỗi cú pháp mã, crash hệ thống)
+
+state EXPIRED_LEASE <<choice>>
+
+RUNNING --> EXPIRED_LEASE : Worker bị sập nguồn (Crash / OOM)\nhoặc Phân mảnh mạng (now > lease_expires_at)
+
+EXPIRED_LEASE --> PENDING : retry_count < max_retries (3)\n[Recovery Sweeper thu hồi tác vụ an toàn]
+EXPIRED_LEASE --> FAILED : retry_count >= max_retries\n[Đánh dấu thất bại vĩnh viễn]
+
+COMPLETED --> [*] : Xuất bản phản hồi GitHub PR
+FAILED --> [*] : Lưu vết error_message vào CSDL
+@enduml

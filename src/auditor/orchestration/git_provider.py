@@ -199,6 +199,7 @@ class GitWorkspaceProvider:
         env = dict(os.environ)
         # Prevent git from interactively prompting for passwords or hanging
         env["GIT_TERMINAL_PROMPT"] = "0"
+        env["GCM_INTERACTIVE"] = "never"
         if extra_env:
             env.update(extra_env)
 
@@ -295,9 +296,12 @@ class GitWorkspaceProvider:
 
         # Prepare authorization arguments if GITHUB_TOKEN is available
         token = os.environ.get("GITHUB_TOKEN")
-        auth_args: list[str] = []
+        auth_args: list[str] = ["-c", "credential.helper="]
         if token:
-            auth_args = ["-c", f"http.extraHeader=AUTHORIZATION: bearer {token}"]
+            import base64
+
+            basic_token = base64.b64encode(f"x-access-token:{token}".encode()).decode("ascii")
+            auth_args.extend(["-c", f"http.extraHeader=Authorization: Basic {basic_token}"])
 
         # Fetch strategy:
         # If PR number is given, fetch PR head ref

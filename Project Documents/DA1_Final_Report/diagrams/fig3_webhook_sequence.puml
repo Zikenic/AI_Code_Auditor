@@ -1,0 +1,70 @@
+@startuml fig3_webhook_sequence
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+skinparam roundcorner 6
+skinparam shadowing false
+
+title Hình 3.3: Sơ đồ tuần tự tiếp nhận Webhook, xử lý bất đồng bộ và phản hồi PR
+
+actor "GitHub Webhook" as gh
+participant "FastAPI Intake" as wh
+participant "HMAC Guard" as sec
+participant "SQLite WAL DB" as db
+participant "Queue Worker" as wrk
+participant "Git Workspace" as git
+participant "Analysis Engine" as eng
+participant "Feedback Reporter" as rep
+participant "GitHub REST API" as gh_api
+
+== Pha 1: Tiếp nhận & Xác thực Webhook (Đồng bộ <50ms) ==
+gh -> wh : POST /webhook/github (Header HMAC, payload)
+activate wh
+wh -> sec : verify_github_signature(body, header)
+activate sec
+sec --> wh : Valid HMAC-SHA256 (Constant-time)
+deactivate sec
+
+wh -> db : get_audit_by_delivery(delivery_id)
+activate db
+db --> wh : None (Sự kiện mới)
+wh -> db : create_audit(PR, commit_sha, status='queued')
+db --> wh : audit_id
+deactivate db
+wh --> gh : HTTP 202 Accepted
+deactivate wh
+
+== Pha 2: Tranh chấp Hàng đợi & Khóa Phân tán ==
+activate wrk
+wrk -> db : claim_next_job(worker_id) [BEGIN IMMEDIATE]
+activate db
+db --> wrk : audit_record (claim_token=T1)
+deactivate db
+
+== Pha 3: Nạp Mã Cô lập & Kiểm toán Lai ==
+wrk -> git : materialize(repo, PR, commit_sha)
+activate git
+git --> wrk : temp_workspace & unified_diff
+deactivate git
+
+wrk -> eng : audit(workspace, diff, config=D)
+activate eng
+eng --> wrk : findings (status=SUCCESS)
+deactivate eng
+
+== Pha 4: Lưu Vết & Xuất bản Phản hồi PR ==
+wrk -> db : persist_findings(audit_id, findings, token=T1)
+activate db
+db --> wrk : Success (Status='completed')
+deactivate db
+
+wrk -> rep : publish(audit_id, findings)
+activate rep
+rep -> gh_api : POST /issues/{pr}/comments (Markdown report)
+gh_api --> rep : HTTP 201 Created
+deactivate rep
+wrk -> git : cleanup()
+deactivate wrk
+@enduml

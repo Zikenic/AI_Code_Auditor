@@ -29,7 +29,13 @@ class IAuditProcessor(ABC):
     """Abstract processing interface for executing enqueued audits."""
 
     @abstractmethod
-    def process_audit(self, audit_id: str, session: Session) -> None:
+    def process_audit(
+        self,
+        audit_id: str,
+        session: Session,
+        claim_token: str | None = None,
+        worker_id: str | None = None,
+    ) -> None:
         """Execute audit processing for the designated audit record."""
         pass
 
@@ -52,7 +58,13 @@ class DispatcherAuditProcessor(IAuditProcessor):
         self.workspace_provider = workspace_provider or GitWorkspaceProvider()
         self.feedback_reporter = feedback_reporter or GitHubPRFeedbackReporter()
 
-    def process_audit(self, audit_id: str, session: Session) -> None:
+    def process_audit(
+        self,
+        audit_id: str,
+        session: Session,
+        claim_token: str | None = None,
+        worker_id: str | None = None,
+    ) -> None:
         start_time = time.monotonic()
         repo = AuditRepository(session)
         audit = repo.get_audit(audit_id)
@@ -60,9 +72,13 @@ class DispatcherAuditProcessor(IAuditProcessor):
             logger.error("Audit not found for processing: %s", audit_id)
             return
 
-        # 1. Transition status to running
-        repo.update_audit_status(audit_id, status="running")
-        session.commit()
+        # 1. Transition status to running if not already claimed
+        if audit.status != "running":
+            upd = repo.update_audit_status(audit_id, status="running", claim_token=claim_token, worker_id=worker_id)
+            if not upd:
+                logger.warning("Fencing violation transitioning %s to running by worker %s", audit_id, worker_id)
+                return
+            session.commit()
 
         try:
             # 2. Map DB record to domain AuditRequest configuration
@@ -137,16 +153,40 @@ class DispatcherAuditProcessor(IAuditProcessor):
             provenance["analyzed_head_commit"] = audit.head_commit
             provenance["analyzed_base_commit"] = audit.base_commit
 
-            repo.update_audit_status(
+            # 4. Atomically persist findings and status with claim fencing
+            if result.findings:
+                persisted = repo.persist_findings(
+                    audit_id,
+                    result.findings,
+                    claim_token=claim_token,
+                    worker_id=worker_id,
+                )
+                if not persisted and result.findings:
+                    logger.warning(
+                        "Fencing rejection: Persist findings aborted for audit %s by worker %s (lost claim)",
+                        audit_id,
+                        worker_id,
+                    )
+                    session.rollback()
+                    return
+
+            upd = repo.update_audit_status(
                 audit_id=audit_id,
                 status=final_status,
                 duration_seconds=duration,
                 error_message=result.error_message,
                 provenance=provenance,
+                claim_token=claim_token,
+                worker_id=worker_id,
             )
-
-            if result.findings:
-                repo.persist_findings(audit_id, result.findings)
+            if not upd:
+                logger.warning(
+                    "Fencing rejection: Status update aborted for audit %s by worker %s (lost claim)",
+                    audit_id,
+                    worker_id,
+                )
+                session.rollback()
+                return
 
             session.commit()
 
@@ -171,5 +211,7 @@ class DispatcherAuditProcessor(IAuditProcessor):
                 status="failed",
                 duration_seconds=duration,
                 error_message=error_message,
+                claim_token=claim_token,
+                worker_id=worker_id,
             )
             session.commit()

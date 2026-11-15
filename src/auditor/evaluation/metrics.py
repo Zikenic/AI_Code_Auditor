@@ -273,6 +273,7 @@ def compute_configuration_metrics(
                     emitted_findings_count=len(preds),
                     metric_eligibility=elig,
                     exclusion_reasons=excl,
+                    failure_reason=prov_entry.get("failure_reason") if isinstance(prov_entry, dict) else None,
                     triage_summary=case_triage_counts,
                 )
             )
@@ -344,6 +345,7 @@ def compute_configuration_metrics(
                 unmatched_defect_ids=eval_res.unmatched_defect_ids,
                 metric_eligibility=elig,
                 exclusion_reasons=excl,
+                failure_reason=prov_entry.get("failure_reason") if isinstance(prov_entry, dict) else None,
                 triage_summary=case_triage_counts,
             )
         )

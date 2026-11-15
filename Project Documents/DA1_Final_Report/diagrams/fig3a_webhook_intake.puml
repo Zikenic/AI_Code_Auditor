@@ -1,0 +1,48 @@
+@startuml fig3a_webhook_intake
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+skinparam roundcorner 6
+skinparam shadowing false
+
+title Hình 3.3a: Sơ đồ tuần tự tiếp nhận Webhook, xác thực chữ ký và kiểm tra tính lũy đọng
+
+actor "GitHub Webhook" as gh
+participant "Webhook Intake\n(FastAPI / Uvicorn)" as wh
+participant "HMAC Security Guard\n(Constant-Time Digest)" as sec
+participant "Audit Repository\n(SQLite WAL Database)" as db
+participant "Queue Worker Daemon\n(Background Process)" as wrk
+
+== Giai đoạn 1: Tiếp nhận và Xác thực Chữ ký Mật mã (Đồng bộ, <50ms) ==
+gh -> wh : POST /api/v1/webhooks/github\n(Header: X-Hub-Signature-256, X-GitHub-Delivery)
+activate wh
+
+wh -> sec : verify_github_signature(raw_body, signature_header)
+activate sec
+alt Chữ ký sai hoặc không hợp lệ
+    sec --> wh : WebhookSecurityError(401)
+    wh --> gh : HTTP 401 Unauthorized ("Invalid HMAC signature")
+else Chữ ký hợp lệ (HMAC-SHA256 khớp)
+    sec --> wh : True (Constant-time matched via hmac.compare_digest)
+    deactivate sec
+end
+
+== Giai đoạn 2: Lọc Trùng Lặp và Ghi Nhận Hàng Đợi Bền Vững ==
+wh -> db : get_audit_by_delivery_id(delivery_id)
+activate db
+alt Sự kiện đã tiếp nhận trước đó (Duplicate Delivery)
+    db --> wh : Bản ghi audit hiện hữu
+    wh --> gh : HTTP 202 Accepted ("Duplicate delivery acknowledged")
+else Sự kiện mới hoàn toàn
+    db --> wh : None
+    wh -> db : create_audit(repo, PR, head_sha, status='queued')
+    db --> wh : audit_id (ví dụ: 'aud-7a8b9c1d')
+    deactivate db
+    
+    wh -> wrk : notify_worker_new_task()
+    wh --> gh : HTTP 202 Accepted (status='queued', audit_id)
+    deactivate wh
+end
+@enduml

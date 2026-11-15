@@ -137,7 +137,9 @@ def test_upstream_snapshots_integrity_and_locus_verification(manifest):
         assert target_file_path.exists(), f"Target file missing for {c.case_id} at {target_file_path}"
 
         raw_bytes = target_file_path.read_bytes()
-        computed_sha = hashlib.sha256(raw_bytes).hexdigest()
+        # Normalize CRLF to LF on Windows checkouts for Git blob SHA parity
+        normalized_bytes = raw_bytes.replace(b"\r\n", b"\n")
+        computed_sha = hashlib.sha256(normalized_bytes).hexdigest()
         assert computed_sha == prov["sha256"], f"SHA256 mismatch for {c.case_id}"
 
         # Verify ground truth locus lines extract valid non-empty text

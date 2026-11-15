@@ -23,6 +23,26 @@ from auditor.llm.credentials import GatewayCredentials, load_gateway_credentials
 from auditor.llm.engine import ILlmApiClient
 
 
+class LlmTruncationError(RuntimeError):
+    """Raised when LLM generation is truncated due to reaching max_tokens ceiling."""
+
+    def __init__(
+        self,
+        message: str,
+        stop_reason: str = "max_tokens",
+        p_tokens: int = 0,
+        c_tokens: int = 0,
+        max_tokens: int = 0,
+        partial_text: str = "",
+    ):
+        super().__init__(message)
+        self.stop_reason = stop_reason
+        self.p_tokens = p_tokens
+        self.c_tokens = c_tokens
+        self.max_tokens = max_tokens
+        self.partial_text = partial_text
+
+
 class AnthropicApiClient(ILlmApiClient):
     """Production Anthropic Messages API client for direct or gateway endpoints."""
 
@@ -83,8 +103,13 @@ class AnthropicApiClient(ILlmApiClient):
                         completion_text, p_tokens, c_tokens, stop_reason = self._parse_json_response(resp_data)
 
                     if stop_reason == "max_tokens":
-                        raise RuntimeError(
-                            f"LLM generation was truncated due to max_tokens limit (stop_reason={stop_reason})."
+                        raise LlmTruncationError(
+                            f"LLM generation was truncated due to max_tokens limit ({c_tokens}/{max_tokens} tokens, stop_reason={stop_reason}).",
+                            stop_reason=stop_reason,
+                            p_tokens=p_tokens,
+                            c_tokens=c_tokens,
+                            max_tokens=max_tokens,
+                            partial_text=completion_text,
                         )
 
                     return completion_text, p_tokens, c_tokens

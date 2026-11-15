@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 import uuid
 from typing import Any
 
@@ -11,6 +12,7 @@ from sqlalchemy.orm import Session
 from auditor.api.processor import DispatcherAuditProcessor, IAuditProcessor
 from auditor.api.schemas import ErrorResponse, WebhookAcceptedResponse, WebhookIgnoredResponse
 from auditor.api.security import WebhookSecurityError, verify_github_signature
+from auditor.api.worker import get_queue_worker
 from auditor.db.repository import AuditRepository
 from auditor.db.session import get_db
 
@@ -34,6 +36,9 @@ def set_audit_processor(processor: IAuditProcessor | None) -> None:
     """Override audit processor (used in testing)."""
     global _audit_processor
     _audit_processor = processor
+    worker = get_queue_worker()
+    if worker and processor is not None:
+        worker.processor = processor
 
 
 _session_provider = get_db
@@ -43,6 +48,10 @@ def set_session_provider(provider: Any) -> None:
     """Override session provider factory for background tasks."""
     global _session_provider
     _session_provider = provider
+    from auditor.api.worker import get_queue_worker
+    worker = get_queue_worker()
+    if worker:
+        worker.session_factory = provider
 
 
 def get_session_provider() -> Any:
@@ -51,6 +60,11 @@ def get_session_provider() -> Any:
 
 def execute_background_audit(audit_id: str, processor: IAuditProcessor) -> None:
     """Background task runner ensuring an isolated session is used for execution."""
+    from auditor.api.worker import get_queue_worker
+    worker = get_queue_worker()
+    if worker and worker.process_one_job():
+        return
+
     session_gen = _session_provider()
     session: Session = next(session_gen)
     try:
@@ -204,8 +218,14 @@ async def handle_github_webhook(
             },
         ) from db_err
 
-    # 9. Schedule background execution only after commit
-    background_tasks.add_task(execute_background_audit, audit_record.id, processor)
+    # 9. Notify durable worker of newly enqueued job
+    worker = get_queue_worker()
+    if worker:
+        worker.notify()
+
+    # In standard execution mode, schedule immediate task runner
+    if os.environ.get("AUDITOR_DISABLE_WORKER", "").lower() not in ("1", "true"):
+        background_tasks.add_task(execute_background_audit, audit_record.id, processor)
 
     return WebhookAcceptedResponse(
         audit_id=audit_record.id,

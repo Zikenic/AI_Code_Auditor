@@ -12,19 +12,32 @@ Orchestrates:
 
 from __future__ import annotations
 
+import datetime
+import hashlib
 import json
 import logging
 import tempfile
 import time
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
 from auditor.dataset.source_resolver import extract_target_file_content, resolve_case_repo_path
+from auditor.evaluation.budget_guard import (
+    BenchmarkBudgetGuard,
+    ResponseLostAfterReconciliationError,
+    UnresolvedAmbiguousInferenceError,
+)
 from auditor.evaluation.manifest import BenchmarkManifest, ManifestCase
 from auditor.evaluation.provenance import ResultProvenance
-from auditor.llm.anthropic_client import AnthropicApiClient
+from auditor.evaluation.unit_store import (
+    InferenceUnitRecord,
+    InferenceUnitStore,
+    compute_prompt_hash,
+    compute_unit_id,
+)
+from auditor.llm.anthropic_client import AnthropicApiClient, LlmTruncationError
 from auditor.llm.chunker import SourceChunker
 from auditor.llm.config import DEFAULT_CONFIG_B_PARAMS, DEFAULT_CONFIG_C_PARAMS, DEFAULT_CONFIG_D_PARAMS
 from auditor.llm.context_retriever import RepositoryContextRetriever, RepositoryIndex
@@ -94,11 +107,26 @@ class EvaluationRunner:
         mode: str = "offline",
         api_client: ILlmApiClient | None = None,
         use_frozen_fixture_fallback: bool = True,
+        unit_store: InferenceUnitStore | None = None,
+        budget_guard: BenchmarkBudgetGuard | None = None,
+        manifest_sha256: str | None = None,
+        run_id: str | None = None,
+        allow_retry_uncertain: bool = False,
+        allow_retry_lost_response: bool = False,
     ):
         self.manifest = manifest
         self.mode = mode.lower()
         self.api_client = api_client
         self.use_frozen_fixture_fallback = use_frozen_fixture_fallback
+        self.unit_store = unit_store
+        self.budget_guard = budget_guard
+        self.run_id = run_id
+        self.allow_retry_uncertain = allow_retry_uncertain
+        self.allow_retry_lost_response = allow_retry_lost_response
+        self.manifest_sha256 = manifest_sha256
+        if not self.manifest_sha256 and hasattr(self.manifest, "cases"):
+            m_text = "".join(f"{c.case_id}:{c.commit_hash}" for c in self.manifest.cases)
+            self.manifest_sha256 = hashlib.sha256(m_text.encode("utf-8")).hexdigest()
         self.static_engine = StaticAnalysisEngine()
 
         if self.mode == "live" and self.api_client is None:
@@ -140,9 +168,24 @@ class EvaluationRunner:
         start_time = time.monotonic()
         try:
             code_content = self._resolve_case_code(case)
-            client = self.api_client if self.mode == "live" else MockEvaluationLlmClient()
+            client = self.api_client if self.mode == "live" else (self.api_client or MockEvaluationLlmClient())
 
-            engine = ConfigBAuditEngine(api_client=client, config=DEFAULT_CONFIG_B_PARAMS)
+            active_model_id = getattr(getattr(client, "credentials", None), "model_id", None)
+            cfg_b = (
+                replace(DEFAULT_CONFIG_B_PARAMS, gateway_model_id=active_model_id)
+                if active_model_id
+                else DEFAULT_CONFIG_B_PARAMS
+            )
+            engine = ConfigBAuditEngine(
+                api_client=client,
+                config=cfg_b,
+                unit_store=self.unit_store,
+                budget_guard=self.budget_guard,
+                manifest_sha256=self.manifest_sha256,
+                run_id=self.run_id,
+                allow_retry_uncertain=self.allow_retry_uncertain,
+                allow_retry_lost_response=self.allow_retry_lost_response,
+            )
             status, findings, meta = engine.audit_source(
                 raw_source=code_content,
                 file_path=case.target_file,
@@ -153,6 +196,19 @@ class EvaluationRunner:
             return status, findings, duration, meta
         except Exception as e:
             duration = time.monotonic() - start_time
+            if isinstance(e, (UnresolvedAmbiguousInferenceError, ResponseLostAfterReconciliationError)):
+                fail_reason = (
+                    "response_lost_after_reconciliation"
+                    if isinstance(e, ResponseLostAfterReconciliationError)
+                    else "unresolved_ambiguous_inference"
+                )
+                logger.warning("Config B case %s execution blocked: %s", case.case_id, e)
+                return AuditStatus.FAILED, [], duration, {
+                    "error": str(e),
+                    "failure_reason": fail_reason,
+                    "requires_reconciliation": True,
+                    "is_complete": False,
+                }
             logger.warning("Config B failed for case %s: %s", case.case_id, e)
             return AuditStatus.FAILED, [], duration, {"error": str(e)}
 
@@ -164,25 +220,75 @@ class EvaluationRunner:
     ) -> tuple[AuditStatus, list[PredictedFinding], float, dict[str, Any]]:
         """Execute Configuration C (Hybrid review: static + LLM triage) on a single case."""
         start_time = time.monotonic()
+        client = self.api_client if self.mode == "live" else (self.api_client or MockEvaluationLlmClient())
+        active_model_id = getattr(getattr(client, "credentials", None), "model_id", None)
+        cfg_c = (
+            replace(DEFAULT_CONFIG_C_PARAMS, gateway_model_id=active_model_id)
+            if active_model_id
+            else DEFAULT_CONFIG_C_PARAMS
+        )
+        hybrid_engine = None
         try:
             code_content = self._resolve_case_code(case)
-            client = self.api_client if self.mode == "live" else MockEvaluationLlmClient()
-
-            hybrid_engine = ConfigCHybridReviewEngine(api_client=client, config=DEFAULT_CONFIG_C_PARAMS)
+            hybrid_engine = ConfigCHybridReviewEngine(
+                api_client=client,
+                config=cfg_c,
+                unit_store=self.unit_store,
+                budget_guard=self.budget_guard,
+                manifest_sha256=self.manifest_sha256,
+                run_id=self.run_id,
+                allow_retry_uncertain=self.allow_retry_uncertain,
+                allow_retry_lost_response=self.allow_retry_lost_response,
+            )
             findings = hybrid_engine.run_llm_review(
                 diff_content=code_content,
                 static_findings=static_findings,
                 repo_context=None,  # Invariant: zero repo context in Config C
                 workspace_path=str(workspace_dir),
                 changed_files=[case.target_file],
+                case_id=case.case_id,
             )
             duration = time.monotonic() - start_time
             return AuditStatus.SUCCESS, findings, duration, hybrid_engine.last_review_telemetry or {}
         except Exception as e:
             duration = time.monotonic() - start_time
-            logger.warning("Config C failed for case %s; returning static findings only: %s", case.case_id, e)
+            if isinstance(e, (UnresolvedAmbiguousInferenceError, ResponseLostAfterReconciliationError)):
+                fail_reason = (
+                    "response_lost_after_reconciliation"
+                    if isinstance(e, ResponseLostAfterReconciliationError)
+                    else "unresolved_ambiguous_inference"
+                )
+                logger.warning("Config C case %s execution blocked: %s", case.case_id, e)
+                telemetry = {
+                    "error": str(e),
+                    "failure_reason": fail_reason,
+                    "requires_reconciliation": True,
+                    "is_complete": False,
+                }
+                return AuditStatus.FAILED, [], duration, telemetry
+            is_truncation = isinstance(e, LlmTruncationError) or "max_tokens" in str(e)
+            fail_type = "truncation" if is_truncation else "llm_review_failed"
+            logger.warning(
+                "Config C %s for case %s; returning static findings only: %s",
+                "truncated" if is_truncation else "failed",
+                case.case_id,
+                e,
+            )
             # Graceful degradation preserves static findings with PARTIAL status
-            return AuditStatus.PARTIAL, list(static_findings), duration, {"error": str(e)}
+            telemetry: dict[str, Any] = {
+                "error": str(e),
+                "failure_reason": fail_type,
+                "stop_reason": getattr(e, "stop_reason", "max_tokens" if is_truncation else "error"),
+                "prompt_tokens": getattr(e, "p_tokens", 0),
+                "completion_tokens": getattr(e, "c_tokens", 0),
+                "max_tokens": getattr(e, "max_tokens", cfg_c.max_completion_tokens),
+                "fallback_applied": "static_only",
+                "is_complete": False,
+                "requires_recovery": True,
+            }
+            if hasattr(hybrid_engine, "last_review_telemetry") and hybrid_engine.last_review_telemetry:
+                telemetry.update(hybrid_engine.last_review_telemetry)
+            return AuditStatus.PARTIAL, list(static_findings), duration, telemetry
 
     def run_case_config_d(
         self,
@@ -194,7 +300,7 @@ class EvaluationRunner:
         start_time = time.monotonic()
         try:
             code_content = self._resolve_case_code(case)
-            client = self.api_client if self.mode == "live" else MockEvaluationLlmClient()
+            client = self.api_client if self.mode == "live" else (self.api_client or MockEvaluationLlmClient())
 
             # 1. Index repository or fixture directory
             if case.fixture_path:
@@ -219,13 +325,15 @@ class EvaluationRunner:
             system_prompt = get_system_prompt(config="D")
             parser = ConfigBResponseParser(model_name=DEFAULT_CONFIG_D_PARAMS.model_id)
 
-            if self.mode != "live":
-                # Deterministic mock offline mode
+            if self.mode != "live" and self.api_client is None:
+                # Deterministic mock offline mode without injected client
                 return AuditStatus.SUCCESS, [], time.monotonic() - start_time, {"chunks": len(chunks)}
 
             case_findings: list[PredictedFinding] = []
             total_p_tokens = 0
             total_c_tokens = 0
+            total_cost_usd = 0.0
+            reused_chunks = 0
             raw_responses = []
 
             from auditor.llm.cost_tracker import CostTracker
@@ -263,17 +371,106 @@ class EvaluationRunner:
                     or DEFAULT_CONFIG_D_PARAMS.gateway_model_id
                 )
 
-                response_text, p_tok, c_tok = client.generate(
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    max_tokens=DEFAULT_CONFIG_D_PARAMS.max_completion_tokens,
-                    model_id=model_target,
-                    thinking_type=DEFAULT_CONFIG_D_PARAMS.thinking_type,
-                    thinking_effort=DEFAULT_CONFIG_D_PARAMS.thinking_effort,
-                )
+                prompt_hash = compute_prompt_hash(system_prompt, user_prompt)
+                unit_id = compute_unit_id("D", case.case_id, chunk_idx)
+                cached_unit = None
+                if self.unit_store:
+                    cached_unit = self.unit_store.get(
+                        unit_id=unit_id,
+                        model_id=model_target,
+                        prompt_hash=prompt_hash,
+                        manifest_sha256=self.manifest_sha256,
+                    )
+
+                if cached_unit is not None:
+                    response_text = cached_unit.raw_response
+                    p_tok = cached_unit.prompt_tokens
+                    c_tok = cached_unit.completion_tokens
+                    reused_chunks += 1
+                    unit_cost = cached_unit.cost_usd
+                    if self.budget_guard:
+                        self.budget_guard.sync_persisted_unit_if_unreconciled(cached_unit)
+                        self.budget_guard.record_reused(
+                            unit_id=unit_id,
+                            configuration="D",
+                            case_id=case.case_id,
+                            chunk_index=chunk_idx,
+                            run_id=self.run_id or "resume",
+                        )
+                else:
+                    estimated_prompt_tokens = chunk.token_estimate + 1000
+                    ticket = None
+                    if self.budget_guard:
+                        ticket = self.budget_guard.reserve(
+                            reserved_prompt_tokens=estimated_prompt_tokens,
+                            max_completion_tokens=DEFAULT_CONFIG_D_PARAMS.max_completion_tokens,
+                            unit_id=unit_id,
+                            configuration="D",
+                            case_id=case.case_id,
+                            chunk_index=chunk_idx,
+                            run_id=self.run_id or "run",
+                            allow_retry_uncertain=self.allow_retry_uncertain,
+                            unit_store=self.unit_store,
+                            allow_retry_lost_response=self.allow_retry_lost_response,
+                        )
+                        self.budget_guard.mark_dispatch_started(ticket)
+
+                    try:
+                        response_text, p_tok, c_tok = client.generate(
+                            system_prompt=system_prompt,
+                            user_prompt=user_prompt,
+                            max_tokens=DEFAULT_CONFIG_D_PARAMS.max_completion_tokens,
+                            model_id=model_target,
+                            thinking_type=DEFAULT_CONFIG_D_PARAMS.thinking_type,
+                            thinking_effort=DEFAULT_CONFIG_D_PARAMS.thinking_effort,
+                        )
+                    except Exception as e:
+                        if self.budget_guard and ticket:
+                            self.budget_guard.record_outcome_unknown(
+                                ticket=ticket,
+                                error_message=str(e),
+                            )
+                        raise e
+
+                    unit_cost = (
+                        (p_tok / 1e6) * getattr(DEFAULT_CONFIG_D_PARAMS, "cost_per_input_million", 3.0)
+                        + (c_tok / 1e6) * getattr(DEFAULT_CONFIG_D_PARAMS, "cost_per_output_million", 15.0)
+                    )
+                    unit_cost = round(unit_cost, 6)
+
+                    # Safe persistence ordering: persist to unit store FIRST before ledger reconciliation
+                    if self.unit_store:
+                        self.unit_store.save(
+                            InferenceUnitRecord(
+                                unit_id=unit_id,
+                                run_id=self.run_id or "run",
+                                configuration="D",
+                                case_id=case.case_id,
+                                chunk_index=chunk_idx,
+                                model_id=model_target,
+                                manifest_sha256=self.manifest_sha256 or "",
+                                prompt_hash=prompt_hash,
+                                status="success",
+                                is_complete=True,
+                                raw_response=response_text,
+                                prompt_tokens=p_tok,
+                                completion_tokens=c_tok,
+                                cost_usd=unit_cost,
+                                duration_seconds=round(time.monotonic() - start_time, 3),
+                                completed_at=datetime.datetime.now(datetime.UTC).isoformat(),
+                            )
+                        )
+
+                    if self.budget_guard and ticket:
+                        self.budget_guard.reconcile_success(
+                            ticket=ticket,
+                            actual_prompt_tokens=p_tok,
+                            actual_completion_tokens=c_tok,
+                        )
 
                 total_p_tokens += p_tok
                 total_c_tokens += c_tok
+                total_cost_usd += unit_cost
                 raw_responses.append(response_text)
 
                 cost_tracker.record_usage(
@@ -299,13 +496,27 @@ class EvaluationRunner:
             telemetry = {
                 "prompt_tokens": total_p_tokens,
                 "completion_tokens": total_c_tokens,
-                "cost_usd": cost_tracker.total_cost(),
+                "cost_usd": round(total_cost_usd, 6),
+                "reused_chunks": reused_chunks,
                 "raw_responses": raw_responses,
                 "duration_seconds": duration,
             }
             return AuditStatus.SUCCESS, deduped, duration, telemetry
         except Exception as e:
             duration = time.monotonic() - start_time
+            if isinstance(e, (UnresolvedAmbiguousInferenceError, ResponseLostAfterReconciliationError)):
+                fail_reason = (
+                    "response_lost_after_reconciliation"
+                    if isinstance(e, ResponseLostAfterReconciliationError)
+                    else "unresolved_ambiguous_inference"
+                )
+                logger.warning("Config D case %s execution blocked: %s", case.case_id, e)
+                return AuditStatus.FAILED, [], duration, {
+                    "error": str(e),
+                    "failure_reason": fail_reason,
+                    "requires_reconciliation": True,
+                    "is_complete": False,
+                }
             logger.warning("Config D failed for case %s: %s", case.case_id, e)
             return AuditStatus.FAILED, [], duration, {"error": str(e)}
 
@@ -317,7 +528,8 @@ class EvaluationRunner:
     ) -> ConfigurationRunOutput:
         """Execute a full benchmark evaluation for the requested configuration."""
         cfg = config.upper()
-        rid = run_id or f"eval-{cfg.lower()}-{uuid.uuid4().hex[:8]}"
+        rid = run_id or self.run_id or f"eval-{cfg.lower()}-{uuid.uuid4().hex[:8]}"
+        self.run_id = rid
 
         # Select target cases
         cases_to_run = self.manifest.cases
@@ -450,6 +662,13 @@ class EvaluationRunner:
                         prov_entry["raw_response"] = telemetry["raw_response"]
                     elif "raw_responses" in telemetry:
                         prov_entry["raw_responses"] = telemetry["raw_responses"]
+
+                    if "failure_reason" in telemetry:
+                        prov_entry["failure_reason"] = telemetry["failure_reason"]
+                        prov_entry["stop_reason"] = telemetry.get("stop_reason")
+                        prov_entry["fallback_applied"] = telemetry.get("fallback_applied")
+                        prov_entry["is_complete"] = telemetry.get("is_complete", True)
+                        prov_entry["requires_recovery"] = telemetry.get("requires_recovery", False)
 
                 provenance_by_case[cid] = prov_entry
 

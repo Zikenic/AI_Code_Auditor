@@ -1,0 +1,93 @@
+@startuml fig2_benchmark_architecture
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam roundcorner 6
+skinparam shadowing false
+skinparam packageTitleAlignment left
+
+skinparam node {
+    BackgroundColor #F8F9FA
+    BorderColor #1E293B
+}
+skinparam component {
+    BackgroundColor #F1F5F9
+    BorderColor #334155
+}
+skinparam database {
+    BackgroundColor #EFF6FF
+    BorderColor #1D4ED8
+}
+skinparam file {
+    BackgroundColor #FEF3C7
+    BorderColor #B45309
+}
+
+title Hình 3.2: Kiến trúc bộ đánh giá đối chuẩn Benchmark đa cấu hình (A, B, C, D)
+
+package "1. Dữ Liệu Kiểm Chuẩn Đầu Vào (Input Manifest)" {
+    file "Canonical Benchmark Manifest (100 ca)\n50 ca lỗi + 50 ca đối chứng sạch" as manifest
+    file "Ground Truth Annotations\n55 lỗi an ninh chuẩn hóa (Vị trí dòng & mã CWE)" as gt
+}
+
+node "2. Bộ Điều Phối Đánh Giá Đối Chuẩn (evaluate_configs.py)" as harness {
+    [Manifest Loader & Validator] as loader
+    [Configuration Scheduler & Dispatcher] as sched
+    [Bipartite Matching Engine (Dung sai ±10 dòng & Họ CWE)] as matcher
+    [Metrics Calculator (Precision, Recall, F1, Clean FPR)] as metrics_calc
+}
+
+package "3. Bốn Cấu Hình Đánh Giá Đối Sánh (2x2 Matrix)" {
+    node "Cấu hình A: Static Baseline\n- Phân tích cú pháp AST (Ruff/Bandit)\n- Chi phí: $0.00 | Thời gian: 0.55s" as cfg_a
+    node "Cấu hình B: Direct LLM\n- Phân đoạn mã nguồn (106 units)\n- Suy luận trực tiếp không bối cảnh" as cfg_b
+    node "Cấu hình C: Static + Triage\n- Thẩm định cảnh báo tĩnh (100 units)\n- Max Completion Tokens = 32,768" as cfg_c
+    node "Cấu hình D: Contextual Hybrid\n- Kết hợp bối cảnh tĩnh & kho mã (106 units)\n- Kiến trúc lai tối ưu độ chính xác" as cfg_d
+}
+
+cfg_a -[hidden]right-> cfg_b
+cfg_a -[hidden]down-> cfg_c
+cfg_b -[hidden]down-> cfg_d
+cfg_c -[hidden]right-> cfg_d
+
+package "4. Quản Trị Ngân Sách & Bền Vững (Budget & Persistence Governance)" as gov {
+    database "Global Budget Ledger\n(.benchmark_budget_ledger.json)" as ledger
+    folder "Inference Unit Store\n(312 JSON Units nguyên tử)" as unit_store
+    [Benchmark Budget Guard\n(Trần an toàn $100.00 USD)] as guard
+}
+
+package "5. Tập Sản Phẩm Đánh Giá Kiểm Chứng (Verified Benchmark Artifacts)" as artifacts {
+    file "checkpoint_config_a.json" as cp_a
+    file "checkpoint_config_b.json" as cp_b
+    file "checkpoint_config_c.json" as cp_c
+    file "checkpoint_config_d.json" as cp_d
+    file "evaluation_summary.json (Toàn vẹn 400 ca)" as summary
+}
+
+manifest --> loader : Nạp 100 ca
+loader --> sched : Phân phối ca kiểm thử
+
+sched --> cfg_a : 100 ca A
+sched --> cfg_b : 100 ca B
+sched --> cfg_c : 100 ca C
+sched --> cfg_d : 100 ca D
+
+cfg_b ..> guard : Kiểm tra & Tạm ứng
+cfg_c ..> guard : Kiểm tra & Tạm ứng
+cfg_d ..> guard : Kiểm tra & Tạm ứng
+guard <--> ledger : Sổ cái bất biến (ACID)
+guard <--> unit_store : Tái sử dụng đơn vị suy luận
+
+cfg_a --> matcher : 151 dự đoán
+cfg_b --> matcher : 66 dự đoán
+cfg_c --> matcher : 185 dự đoán
+cfg_d --> matcher : 65 dự đoán
+gt --> matcher : 55 nhãn chân lý
+
+matcher --> metrics_calc : Ghép cặp cực đại hai phía
+metrics_calc --> cp_a : Checkpoint A
+metrics_calc --> cp_b : Checkpoint B
+metrics_calc --> cp_c : Checkpoint C
+metrics_calc --> cp_d : Checkpoint D
+metrics_calc --> summary : Báo cáo đối sánh 4 cấu hình
+@enduml

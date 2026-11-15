@@ -1,0 +1,75 @@
+@startuml fig3b_worker_execution
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+skinparam roundcorner 6
+skinparam shadowing false
+
+title Hình 3.3b: Sơ đồ tuần tự điều phối hàng đợi, kiểm toán an ninh và phản hồi PR
+
+participant "Queue Worker\n(Node Worker 1)" as wrk
+participant "SQLite WAL Queue\n(audits / findings)" as db
+participant "Git Workspace Provider\n(Isolated Sandbox)" as git
+participant "Analysis Engine\n(Contextual Hybrid)" as eng
+participant "Feedback Reporter\n(Markdown Builder)" as rep
+participant "GitHub REST API\n(PR Comments)" as gh_api
+
+== Giai đoạn 1: Tranh chấp Tác vụ và Khóa Phân tán (Lease Fencing) ==
+activate wrk
+wrk -> db : claim_next_job(worker_id, lease_duration=300s)
+activate db
+note over db : BEGIN IMMEDIATE\nChuyển status: 'queued' -> 'processing'\nSinh claim_token bảo vệ duy nhất (UUID)
+db --> wrk : audit_record (audit_id, claim_token=T1)
+deactivate db
+
+loop Định kỳ 30 giây trong suốt quá trình xử lý
+    wrk -> db : heartbeat(audit_id, claim_token=T1)
+end
+
+== Giai đoạn 2: Nạp Mã Nguồn Cô Lập và Phân Tích An Ninh ==
+wrk -> git : materialize_workspace(repo, PR, head_sha)
+activate git
+git -> git : git clone / fetch refs/pull/{id}/head qua HTTPS Token
+git -> git : git checkout --detach head_sha
+git -> git : Trích xuất Unified Diff & các dòng thay đổi
+git --> wrk : MaterializedWorkspace (Đường dẫn tạm thời)
+deactivate git
+
+wrk -> eng : audit_codebase(workspace, diff, config=D)
+activate eng
+eng -> eng : Quét cú pháp tĩnh AST (StaticEngine)
+eng -> eng : Kiểm soát ngân sách suy luận (BudgetGuard)
+eng -> eng : Suy luận ngữ cảnh nâng cao (LLMAuditor)
+eng --> wrk : AuditRunResult (Danh sách findings, status=SUCCESS)
+deactivate eng
+
+== Giai đoạn 3: Lưu Vết Nguyên Tử và Đăng Báo Cáo Pull Request ==
+wrk -> db : persist_findings(audit_id, findings, claim_token=T1)
+activate db
+alt claim_token không khớp (Worker bị mất quyền do quá hạn)
+    db --> wrk : FencingRejectedError (Từ chối ghi dữ liệu rác)
+    note right: Giao dịch bị rollback an toàn
+else claim_token hợp lệ
+    db --> wrk : True (Ghi nhận thành công)
+    wrk -> db : update_status(audit_id, status='completed', claim_token=T1)
+    deactivate db
+end
+
+wrk -> rep : publish_pr_feedback(audit_id, findings)
+activate rep
+rep -> gh_api : GET /issues/{pr}/comments
+gh_api --> rep : Danh sách nhận xét hiện hữu
+rep -> rep : Tìm kiếm mã định danh ẩn <!-- AI_CODE_AUDITOR_REPORT:{audit_id} -->
+alt Nhận xét đã tồn tại
+    rep -> gh_api : PATCH /issues/comments/{comment_id}
+else Nhận xét chưa tồn tại
+    rep -> gh_api : POST /issues/{pr}/comments
+    gh_api --> rep : HTTP 201 Created
+end
+deactivate rep
+
+wrk -> git : cleanup_workspace() (Xóa sạch thư mục tạm thời)
+deactivate wrk
+@enduml

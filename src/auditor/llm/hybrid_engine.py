@@ -11,6 +11,7 @@ Integrates:
 
 from __future__ import annotations
 
+import datetime
 import json
 import logging
 import re
@@ -21,6 +22,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
+from auditor.llm.anthropic_client import LlmTruncationError
 from auditor.llm.config import DEFAULT_CONFIG_C_PARAMS, ConfigCExecutionConfig
 from auditor.llm.cost_tracker import CostTracker
 from auditor.llm.engine import ILlmApiClient
@@ -311,9 +313,21 @@ class ConfigCHybridReviewEngine(ILlmReviewEngine):
         api_client: ILlmApiClient | None = None,
         config: ConfigCExecutionConfig = DEFAULT_CONFIG_C_PARAMS,
         cost_tracker: CostTracker | None = None,
+        unit_store: Any | None = None,
+        budget_guard: Any | None = None,
+        manifest_sha256: str | None = None,
+        run_id: str | None = None,
+        allow_retry_uncertain: bool = False,
+        allow_retry_lost_response: bool = False,
     ):
         self.api_client = api_client
         self.config = config
+        self.unit_store = unit_store
+        self.budget_guard = budget_guard
+        self.manifest_sha256 = manifest_sha256
+        self.run_id = run_id
+        self.allow_retry_uncertain = allow_retry_uncertain
+        self.allow_retry_lost_response = allow_retry_lost_response
         self.cost_tracker = cost_tracker or CostTracker(
             cost_per_input_million=config.cost_per_input_million,
             cost_per_output_million=config.cost_per_output_million,
@@ -330,6 +344,7 @@ class ConfigCHybridReviewEngine(ILlmReviewEngine):
         workspace_path: str | None = None,
         changed_files: list[str] | None = None,
         forbidden_leakage_terms: list[str] | None = None,
+        case_id: str = "config-c-review",
     ) -> list[PredictedFinding]:
         """Execute Config C hybrid review.
 
@@ -370,36 +385,176 @@ class ConfigCHybridReviewEngine(ILlmReviewEngine):
         # 4. Assert zero answer leakage
         assert_zero_answer_leakage(user_prompt, forbidden_leakage_terms)
 
-        # 5. Budget ceiling guard
-        estimated_prompt_tokens = len(user_prompt.split()) * 2
-        if self.cost_tracker.would_exceed_ceiling(
-            reserved_prompt_tokens=estimated_prompt_tokens,
-            reserved_completion_tokens=2048,
-        ):
-            raise RuntimeError(
-                f"Config C budget ceiling exceeded (${self.config.budget_ceiling_usd:.2f}) before LLM review dispatch."
-            )
+        from auditor.evaluation.unit_store import InferenceUnitRecord, compute_prompt_hash, compute_unit_id
 
-        # 6. Dispatch API call
-        call_start = time.time()
-        try:
-            response_text, p_tokens, c_tokens = self.api_client.generate(
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                max_tokens=self.config.max_completion_tokens,
+        # Check inference unit store for cached completed review
+        prompt_hash = compute_prompt_hash(system_prompt, user_prompt)
+        unit_id = compute_unit_id("C", case_id, None)
+        cached_unit = None
+        if self.unit_store:
+            cached_unit = self.unit_store.get(
+                unit_id=unit_id,
                 model_id=self.config.gateway_model_id,
-                thinking_type=self.config.thinking_type,
-                thinking_effort=self.config.thinking_effort,
+                prompt_hash=prompt_hash,
+                manifest_sha256=self.manifest_sha256,
             )
-        except Exception as e:
-            logger.exception("Config C LLM review API call failed: %s", str(e))
-            raise RuntimeError(f"Config C LLM review API call failed: {str(e)}") from e
 
-        call_duration = time.time() - call_start
+        is_reused = False
+        if cached_unit is not None:
+            response_text = cached_unit.raw_response
+            p_tokens = cached_unit.prompt_tokens
+            c_tokens = cached_unit.completion_tokens
+            is_reused = True
+            call_duration = cached_unit.duration_seconds
+            unit_cost = cached_unit.cost_usd
+            if self.budget_guard:
+                self.budget_guard.sync_persisted_unit_if_unreconciled(cached_unit)
+                self.budget_guard.record_reused(
+                    unit_id=unit_id,
+                    configuration="C",
+                    case_id=case_id,
+                    chunk_index=None,
+                    run_id=self.run_id or "resume",
+                )
+        else:
+            # 5. Budget ceiling guard
+            estimated_prompt_tokens = len(user_prompt.split()) * 2
+            if self.cost_tracker.would_exceed_ceiling(
+                reserved_prompt_tokens=estimated_prompt_tokens,
+                reserved_completion_tokens=2048,
+            ):
+                raise RuntimeError(
+                    f"Config C budget ceiling exceeded (${self.config.budget_ceiling_usd:.2f}) before LLM review dispatch."
+                )
+
+            ticket = None
+            if self.budget_guard:
+                ticket = self.budget_guard.reserve(
+                    reserved_prompt_tokens=estimated_prompt_tokens,
+                    max_completion_tokens=self.config.max_completion_tokens,
+                    unit_id=unit_id,
+                    configuration="C",
+                    case_id=case_id,
+                    chunk_index=None,
+                    run_id=self.run_id or "run",
+                    allow_retry_uncertain=self.allow_retry_uncertain,
+                    unit_store=self.unit_store,
+                    allow_retry_lost_response=self.allow_retry_lost_response,
+                )
+                self.budget_guard.mark_dispatch_started(ticket)
+
+            # 6. Dispatch API call
+            call_start = time.time()
+            try:
+                response_text, p_tokens, c_tokens = self.api_client.generate(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    max_tokens=self.config.max_completion_tokens,
+                    model_id=self.config.gateway_model_id,
+                    thinking_type=self.config.thinking_type,
+                    thinking_effort=self.config.thinking_effort,
+                )
+            except LlmTruncationError as e:
+                logger.warning("Config C LLM review API call was truncated: %s", str(e))
+                call_duration = time.time() - call_start
+                if self.budget_guard and ticket:
+                    self.budget_guard.reconcile_truncated(
+                        ticket=ticket,
+                        prompt_tokens=e.p_tokens,
+                        completion_tokens=e.c_tokens,
+                    )
+                # Persist truncated unit as incomplete so resume knows and does not reuse
+                if self.unit_store:
+                    self.unit_store.save(
+                        InferenceUnitRecord(
+                            unit_id=unit_id,
+                            run_id=self.run_id or "run",
+                            configuration="C",
+                            case_id=case_id,
+                            chunk_index=None,
+                            model_id=self.config.gateway_model_id,
+                            manifest_sha256=self.manifest_sha256 or "",
+                            prompt_hash=prompt_hash,
+                            status="truncated",
+                            is_complete=False,
+                            raw_response=e.partial_text,
+                            prompt_tokens=e.p_tokens,
+                            completion_tokens=e.c_tokens,
+                            cost_usd=round((e.p_tokens / 1e6) * self.config.cost_per_input_million + (e.c_tokens / 1e6) * self.config.cost_per_output_million, 6),
+                            duration_seconds=round(call_duration, 3),
+                            completed_at=datetime.datetime.now(datetime.UTC).isoformat(),
+                            failure_reason="truncation",
+                            stop_reason=e.stop_reason,
+                        )
+                    )
+                self.last_review_telemetry = {
+                    "failure_reason": "truncation",
+                    "stop_reason": e.stop_reason,
+                    "prompt_tokens": e.p_tokens,
+                    "completion_tokens": e.c_tokens,
+                    "max_tokens": e.max_tokens,
+                    "partial_response": e.partial_text,
+                    "call_duration": call_duration,
+                    "fallback_applied": "static_only",
+                    "is_complete": False,
+                    "requires_recovery": True,
+                }
+                raise
+            except Exception as e:
+                logger.exception("Config C LLM review API call failed: %s", str(e))
+                call_duration = time.time() - call_start
+                if self.budget_guard and ticket:
+                    self.budget_guard.record_outcome_unknown(
+                        ticket=ticket,
+                        error_message=str(e),
+                    )
+                self.last_review_telemetry = {
+                    "failure_reason": "llm_review_failed",
+                    "error": str(e),
+                    "call_duration": call_duration,
+                    "fallback_applied": "static_only",
+                    "is_complete": False,
+                    "requires_recovery": True,
+                }
+                raise RuntimeError(f"Config C LLM review API call failed: {str(e)}") from e
+
+            call_duration = time.time() - call_start
+            unit_cost = (p_tokens / 1e6) * self.config.cost_per_input_million + (c_tokens / 1e6) * self.config.cost_per_output_million
+            unit_cost = round(unit_cost, 6)
+
+            # Safe persistence ordering: persist to unit store FIRST before ledger reconciliation
+            if self.unit_store:
+                self.unit_store.save(
+                    InferenceUnitRecord(
+                        unit_id=unit_id,
+                        run_id=self.run_id or "run",
+                        configuration="C",
+                        case_id=case_id,
+                        chunk_index=None,
+                        model_id=self.config.gateway_model_id,
+                        manifest_sha256=self.manifest_sha256 or "",
+                        prompt_hash=prompt_hash,
+                        status="success",
+                        is_complete=True,
+                        raw_response=response_text,
+                        prompt_tokens=p_tokens,
+                        completion_tokens=c_tokens,
+                        cost_usd=unit_cost,
+                        duration_seconds=round(call_duration, 3),
+                        completed_at=datetime.datetime.now(datetime.UTC).isoformat(),
+                    )
+                )
+
+            if self.budget_guard and ticket:
+                self.budget_guard.reconcile_success(
+                    ticket=ticket,
+                    actual_prompt_tokens=p_tokens,
+                    actual_completion_tokens=c_tokens,
+                )
 
         # Record usage
         cost_rec = self.cost_tracker.record_usage(
-            case_id="config-c-review",
+            case_id=case_id,
             chunk_index=1,
             prompt_tokens=p_tokens,
             completion_tokens=c_tokens,
@@ -411,8 +566,9 @@ class ConfigCHybridReviewEngine(ILlmReviewEngine):
             "prompt_tokens": p_tokens,
             "completion_tokens": c_tokens,
             "call_duration": call_duration,
-            "cost_usd": cost_rec.cost_usd,
+            "cost_usd": unit_cost if is_reused else cost_rec.cost_usd,
             "raw_response": response_text,
+            "is_reused": is_reused,
         }
 
         # 7. Parse response

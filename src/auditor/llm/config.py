@@ -88,7 +88,7 @@ class ConfigCExecutionConfig:
     source_token_budget: int = 16_000
     static_token_budget: int = 2_000
     prompt_token_budget: int = 2_000
-    max_completion_tokens: int = 16_384
+    max_completion_tokens: int = 32_768
     thinking_type: str = "adaptive"
     thinking_effort: str = "medium"
     temperature: float | None = None
@@ -139,7 +139,7 @@ class ConfigDExecutionConfig:
     static_token_budget: int = 2_000
     context_token_budget: int = 4_000
     prompt_token_budget: int = 2_000
-    max_completion_tokens: int = 16_384
+    max_completion_tokens: int = 32_768
     thinking_type: str = "adaptive"
     thinking_effort: str = "medium"
     temperature: float | None = None

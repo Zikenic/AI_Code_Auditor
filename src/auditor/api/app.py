@@ -1,5 +1,8 @@
 """FastAPI application factory and unified JSON error envelope handlers."""
 
+import os
+from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -9,7 +12,20 @@ from sqlalchemy.orm import Session
 from auditor.api.audits import router as audits_router
 from auditor.api.schemas import HealthResponse
 from auditor.api.webhooks import router as webhooks_router
+from auditor.api.worker import get_queue_worker
 from auditor.db.session import get_db
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Manage application startup and shutdown lifecycle, including background queue worker."""
+    worker = None
+    if os.environ.get("AUDITOR_DISABLE_WORKER", "").lower() not in ("1", "true"):
+        worker = get_queue_worker()
+        worker.start()
+    yield
+    if worker:
+        await worker.stop()
 
 
 def create_app() -> FastAPI:
@@ -18,6 +34,7 @@ def create_app() -> FastAPI:
         title="AI Code Auditor API",
         description="Automated Code Review and Bug Detection Service for Pull Requests",
         version="0.1.0",
+        lifespan=lifespan,
     )
 
     # Health check endpoints
