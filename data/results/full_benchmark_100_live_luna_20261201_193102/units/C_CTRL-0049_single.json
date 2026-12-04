@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0049_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CTRL-0049",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "54ad2b97dce9753ca6cc69cd04385bf242e3de3982b5311194bb4309982b4d85",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0049_reset_token_binding.py\",\n      \"start_line\": 15,\n      \"end_line\": 15,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-755\",\n      \"alternative_cwes\": [\"CWE-248\"],\n      \"severity\": \"low\",\n      \"confidence\": \"medium\",\n      \"title\": \"Missing user entry raises an unhandled exception\",\n      \"description\": \"If the token is valid and bound to target_user_id but user_store has no entry for that ID, indexing user_store[target_user_id] raises KeyError instead of returning False. The function therefore does not handle this invalid or inconsistent store state gracefully.\",\n      \"suggestion\": \"Check that target_user_id exists in user_store before updating it and return False when it does not.\",\n      \"category_1_impact\": \"unhandled_exception\"\n    }\n  ]\n}",
+  "prompt_tokens": 1706,
+  "completion_tokens": 432,
+  "cost_usd": 0.011598,
+  "duration_seconds": 10.809,
+  "completed_at": "2026-12-01T20:13:58.204169+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

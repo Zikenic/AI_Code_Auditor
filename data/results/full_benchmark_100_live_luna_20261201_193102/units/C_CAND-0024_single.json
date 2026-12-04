@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0024_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0024",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8c798c1966d8f3bbe0341cee353c79c0ef10edadf8dc1de3c826aabb6a2b7b6f",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-b195b57a02\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The query inserts sort_column directly into SQL syntax using an f-string, and the function does not validate it against an allowlist. A caller who can control sort_column can alter the ORDER BY clause or append additional SQL syntax, potentially changing the query's behavior or causing an SQL error.\",\n      \"refined_title\": \"Unvalidated sort column is interpolated into SQL\",\n      \"refined_description\": \"At line 11, sort_column is interpolated directly into the SQL query. Because SQL parameters cannot safely represent identifiers, this value must be validated against a fixed set of permitted column names before it is included in the query.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1760,
+  "completion_tokens": 183,
+  "cost_usd": 0.008025,
+  "duration_seconds": 6.078,
+  "completed_at": "2026-12-01T20:01:05.700181+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

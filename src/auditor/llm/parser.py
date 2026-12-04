@@ -39,6 +39,7 @@ class ConfigBResponseParser:
         total_file_lines: int,
         chunk_start_line: int = 1,
         chunk_end_line: int | None = None,
+        file_line_bounds: dict[str, int] | None = None,
     ) -> list[PredictedFinding]:
         """Parse raw response text, validate JSON structure and coordinates, return valid findings."""
         if not raw_text or not raw_text.strip():
@@ -71,6 +72,7 @@ class ConfigBResponseParser:
                 expected_file_path=normalized_target_path,
                 total_file_lines=total_file_lines,
                 item_idx=idx,
+                file_line_bounds=file_line_bounds,
             )
             if parsed_finding is not None:
                 valid_findings.append(parsed_finding)
@@ -100,9 +102,10 @@ class ConfigBResponseParser:
         expected_file_path: str,
         total_file_lines: int,
         item_idx: int,
+        file_line_bounds: dict[str, int] | None = None,
     ) -> PredictedFinding | None:
         """Validate finding fields against domain requirements. Rejects invalid coordinates."""
-        # 1. Coordinate extraction and validation
+        # 1. Coordinate extraction and file path normalization
         start_line = item.get("start_line")
         end_line = item.get("end_line")
 
@@ -115,21 +118,26 @@ class ConfigBResponseParser:
         except (ValueError, TypeError):
             return None
 
-        # INV-06: 1 <= start_line <= end_line <= total_file_lines
-        if start_line < 1 or end_line < start_line or start_line > total_file_lines:
+        raw_path = item.get("file_path", expected_file_path)
+        normalized_path = normalize_repo_path(str(raw_path))
+        if file_line_bounds and normalized_path in file_line_bounds:
+            effective_total_lines = file_line_bounds[normalized_path]
+        else:
+            # Default to expected_file_path if LLM returned generic path or basename
+            if not normalized_path or normalized_path == "." or normalized_path not in expected_file_path:
+                normalized_path = expected_file_path
+            effective_total_lines = (
+                file_line_bounds.get(normalized_path, total_file_lines) if file_line_bounds else total_file_lines
+            )
+
+        # INV-06: 1 <= start_line <= end_line <= effective_total_lines
+        if start_line < 1 or end_line < start_line or start_line > effective_total_lines:
             # Out of bounds coordinates: rejected
             return None
 
-        # Clamp end_line to total_file_lines if minor overflow
-        if end_line > total_file_lines:
-            end_line = total_file_lines
-
-        # 2. File path normalization
-        raw_path = item.get("file_path", expected_file_path)
-        normalized_path = normalize_repo_path(str(raw_path))
-        # Default to expected_file_path if LLM returned generic path or basename
-        if not normalized_path or normalized_path == "." or normalized_path not in expected_file_path:
-            normalized_path = expected_file_path
+        # Clamp end_line to effective_total_lines if minor overflow
+        if end_line > effective_total_lines:
+            end_line = effective_total_lines
 
         # 3. Category validation
         cat_id = item.get("category_id")

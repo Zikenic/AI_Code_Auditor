@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0024_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "057eef0cf06796ace128da8c5d9491c7d2296428541a79fbdac35b054a8966e8",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0024_order_by_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled ORDER BY clause enables SQL injection\",\"description\":\"sort_column is interpolated directly into the SQL statement and executed without validation or parameterization. A caller who controls this value can alter the query structure, potentially injecting additional SQL or changing the query's behavior. SQL parameters cannot represent identifiers, so the column and any permitted sort direction should be checked against an allowlist before constructing the ORDER BY clause.\",\"suggestion\":\"Map accepted sort options to fixed, trusted SQL identifiers (and separately allowlist ASC/DESC if supported); reject values not in those allowlists.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1255,
+  "completion_tokens": 182,
+  "cost_usd": 0.006495,
+  "duration_seconds": 6.5,
+  "completed_at": "2026-12-01T20:18:10.624452+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

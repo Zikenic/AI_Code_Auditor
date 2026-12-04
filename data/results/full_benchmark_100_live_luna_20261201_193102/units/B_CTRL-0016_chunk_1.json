@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0016_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0016",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2d51fea96b4591583e0d95282c85da457569f448e1d3e9868f9791b5f1f2e02f",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0016_user_api_authz.py\",\"start_line\":25,\"end_line\":26,\"category_id\":6,\"primary_cwe\":\"CWE-862\",\"alternative_cwes\":[\"CWE-863\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Role membership grants profile modification for every user\",\"description\":\"Any caller whose roles include \\\"user_admin\\\" is authorized to modify any target user's profile, regardless of target_user_id. If this role is intended to permit only a limited user-administration scope, this check lacks the necessary target or permission restrictions and allows unauthorized profile changes, potentially including privilege escalation.\",\"suggestion\":\"Restrict this role's access to explicitly authorized profile fields and targets, or require an applicable scope/permission check before allowing modification of another user's profile.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1189,
+  "completion_tokens": 178,
+  "cost_usd": 0.006237,
+  "duration_seconds": 6.56,
+  "completed_at": "2026-12-01T19:43:06.397620+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

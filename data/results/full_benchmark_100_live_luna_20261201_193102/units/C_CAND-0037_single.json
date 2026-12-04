@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0037_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0037",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "46cc7a474ed8c1c25e5c1dbd1d96f3ea5bde335129dabc52acea07c322b0aa56",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0037_symlink_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-59\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"File access follows symlinks outside the sandbox\",\"description\":\"The function joins the caller-provided name to SANDBOX_DIR and opens the resulting path without checking its resolved destination. A name that is a symlink inside the sandbox pointing to a file outside it will cause open() to read that external file. Also, an absolute relative_name causes os.path.join() to discard SANDBOX_DIR, permitting direct access to an arbitrary readable path. This can expose files beyond the intended configuration directory.\",\"suggestion\":\"Reject absolute names and traversal components, resolve the candidate path and verify it remains within the sandbox, and prevent symlink escapes (for example, by opening relative to a trusted directory descriptor with appropriate no-follow protections).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1651,
+  "completion_tokens": 228,
+  "cost_usd": 0.008373,
+  "duration_seconds": 6.959,
+  "completed_at": "2026-12-01T20:04:10.298837+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

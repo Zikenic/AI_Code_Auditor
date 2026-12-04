@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0038_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0038",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a52988d468eebbf6abed869c98fa028642715f443f501f489daac0906666e9a6",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0038_file_upload_ext.py\",\n      \"start_line\": 13,\n      \"end_line\": 15,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-22\",\n      \"alternative_cwes\": [\"CWE-434\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Client filename enables path traversal and arbitrary file overwrite\",\n      \"description\": \"The code checks only whether the client-controlled filename ends with the case-sensitive string \\\".png\\\", then joins it to UPLOAD_DIR without restricting path components. A filename such as \\\"../../some/target.png\\\" can escape the upload directory, and opening the resulting path with \\\"wb\\\" can overwrite an existing writable file. The extension check also does not establish that the uploaded bytes are actually a PNG.\",\n      \"suggestion\": \"Generate a server-controlled filename and store uploads in the intended directory. If client filenames must be retained, reject path separators and traversal components, resolve the path and verify it remains within UPLOAD_DIR, and validate the file content rather than relying only on its extension.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1148,
+  "completion_tokens": 263,
+  "cost_usd": 0.007389,
+  "duration_seconds": 7.797,
+  "completed_at": "2026-12-01T20:20:21.680214+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

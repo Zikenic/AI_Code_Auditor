@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0015_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0015",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c104a1d0983f21f6d1c1b063f46c3d422e92df1b58164db64a10019c62306c01",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"django/contrib/postgres/aggregates/general.py\",\n      \"start_line\": 50,\n      \"end_line\": 53,\n      \"category_id\": 3,\n      \"primary_cwe\": \"CWE-89\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"StringAgg interpolates delimiter directly into SQL\",\n      \"description\": \"The delimiter is passed as an extra template value and interpolated into the SQL template inside single quotes. Django's template interpolation for aggregate extra context does not bind this value as a query parameter. If a caller supplies a delimiter containing a quote or SQL syntax, the generated query can be altered, resulting in SQL injection.\",\n      \"suggestion\": \"Represent the delimiter as a normal SQL expression/parameter rather than interpolating it into the template; ensure user-controlled values are passed through the database driver's parameter binding.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1818,
+  "completion_tokens": 749,
+  "cost_usd": 0.016689,
+  "duration_seconds": 17.649,
+  "completed_at": "2026-12-01T19:59:00.724600+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0023_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CTRL-0023",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b481fb690ec1d1c37cd972ba41d9c4db6b09cfaf95ea9b4a1f8fc1e330c5426f",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-a2137fe1f7\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The random value is used only to add jitter to a retry delay. The code does not use it for secrets, tokens, authentication, or another security-sensitive decision, so a cryptographically secure generator is not required for this behavior.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1821,
+  "completion_tokens": 122,
+  "cost_usd": 0.007293,
+  "duration_seconds": 5.212,
+  "completed_at": "2026-12-01T20:09:51.737906+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

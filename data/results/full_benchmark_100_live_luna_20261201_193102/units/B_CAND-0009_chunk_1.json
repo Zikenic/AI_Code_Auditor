@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0009_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0009",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f9d8fa6204a0362c99deb36b9d8eb13fc79aaaf0b19af93f0eba437475f6338c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":1058,\"end_line\":1058,\"category_id\":1,\"primary_cwe\":\"CWE-369\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"slice with zero slices raises ZeroDivisionError\",\"description\":\"The filter divides by `slices` before iterating. A template that calls `slice(0)` causes an unhandled `ZeroDivisionError` during rendering instead of producing a defined result or a filter argument error.\",\"suggestion\":\"Validate that `slices` is positive before dividing and raise `FilterArgumentError` for zero or negative values.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":1110,\"end_line\":1110,\"category_id\":1,\"primary_cwe\":\"CWE-835\",\"alternative_cwes\":[\"CWE-369\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"batch with zero linecount loops forever\",\"description\":\"When `linecount` is zero and `value` contains at least one item, `len(tmp) == linecount` is false while `tmp` is empty, so items are appended indefinitely. Rendering a template using `batch(0)` can consume unbounded memory and hang the process.\",\"suggestion\":\"Reject non-positive `linecount` values before iterating, using a filter argument error.\",\"category_1_impact\":\"denial_of_service\"}]}",
+  "prompt_tokens": 15155,
+  "completion_tokens": 311,
+  "cost_usd": 0.05013,
+  "duration_seconds": 8.479,
+  "completed_at": "2026-12-01T19:36:05.130535+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

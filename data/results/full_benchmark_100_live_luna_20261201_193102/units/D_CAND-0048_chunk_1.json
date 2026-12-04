@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0048_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0048",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a69e96a6e310a057ecdb0c48ee541259b31603f78050e4a7d02e2c1970cacf75",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0048_mass_assignment.py\",\"start_line\":11,\"end_line\":11,\"category_id\":6,\"primary_cwe\":\"CWE-915\",\"alternative_cwes\":[\"CWE-862\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unrestricted mass assignment allows modification of privileged fields\",\"description\":\"Every key in incoming_data is copied directly into user_record, with no allowlist or authorization checks. If request data can include fields such as role, permissions, or account status, a caller may modify security-sensitive attributes and gain privileges or alter account controls.\",\"suggestion\":\"Restrict updates to an explicit allowlist of user-editable profile fields, and separately authorize any security-sensitive changes.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1090,
+  "completion_tokens": 162,
+  "cost_usd": 0.0057,
+  "duration_seconds": 5.984,
+  "completed_at": "2026-12-01T20:22:14.390100+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

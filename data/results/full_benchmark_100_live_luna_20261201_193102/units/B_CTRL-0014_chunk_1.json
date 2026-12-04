@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0014_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0014",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "39abb773d663a14d58685060592300b0e6c77b96656bb846b569a9d94d7adbd0",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":21,\"end_line\":24,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-347\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Accepts symmetric key material without validating its encoding or type\",\"description\":\"For OCT keys, the function measures the byte length of the supplied `k` value, but does not decode or validate JOSE's base64url-encoded key representation. A sufficiently long string of invalid or noncanonical characters can therefore pass the minimum-length check even though it does not represent a valid key of that length. Non-string values are also accepted based solely on `len()`, so an unsuitable value such as a list can pass. If callers rely on this result before signature verification, malformed or undersized actual key material may bypass the intended validation.\",\"suggestion\":\"Require the expected JOSE key representation, strictly decode it (including rejecting invalid or noncanonical encodings), validate the decoded value's type and length, and ensure the verification routine uses that same validated key material.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1254,
+  "completion_tokens": 247,
+  "cost_usd": 0.007467,
+  "duration_seconds": 7.509,
+  "completed_at": "2026-12-01T19:42:56.868397+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

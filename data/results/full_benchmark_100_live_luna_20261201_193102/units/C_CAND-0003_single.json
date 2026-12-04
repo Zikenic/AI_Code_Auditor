@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0003_single",
+  "run_id": "eval-run-fb95c4ff",
+  "configuration": "C",
+  "case_id": "CAND-0003",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "1fb75fd0e42fe82d85e895fe72a1904c91c463f34b23de21ff6b48eae916e8de",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0003_pagination_offset.py\",\"start_line\":11,\"end_line\":13,\"category_id\":1,\"primary_cwe\":\"CWE-193\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Pagination slice starts one record too late\",\"description\":\"The start index adds 1 to the zero-based offset. For page 1, this skips records[0], and each subsequent page is shifted by one as well, causing records to be omitted or assigned to the wrong page. The end index then selects page_size elements beginning at that incorrect offset.\",\"suggestion\":\"Use start_index = (page - 1) * page_size, then set end_index = start_index + page_size.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1637,
+  "completion_tokens": 176,
+  "cost_usd": 0.007551,
+  "duration_seconds": 6.13,
+  "completed_at": "2026-12-01T19:33:30.939095+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

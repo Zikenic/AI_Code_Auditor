@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0033_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0033",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "89a7e795265cc780d3664c618ec247dc84c4abae3c1c1e0f8eaf99f012ff2590",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-ba53b2abc4\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The except block intentionally translates UserProfile.DoesNotExist into a JsonableError for an invalid user ID. Python implicitly chains the original exception; the finding identifies a missing explicit chaining choice, but the excerpt shows no functional or security flaw caused by that behavior.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 3121,
+  "completion_tokens": 291,
+  "cost_usd": 0.013728,
+  "duration_seconds": 9.689,
+  "completed_at": "2026-12-01T20:03:22.812738+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

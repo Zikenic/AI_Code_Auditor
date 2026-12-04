@@ -20,9 +20,11 @@ import hashlib
 import json
 import logging
 import os
+import shutil
 import subprocess
 import sys
 import uuid
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -40,6 +42,8 @@ from auditor.evaluation.metrics import ConfigurationMetrics, compute_configurati
 from auditor.evaluation.report_generator import EvaluationReportGenerator  # noqa: E402
 from auditor.evaluation.runner import ConfigurationRunOutput, EvaluationRunner  # noqa: E402
 from auditor.evaluation.unit_store import InferenceUnitStore  # noqa: E402
+from auditor.llm.anthropic_client import AnthropicApiClient  # noqa: E402
+from auditor.llm.credentials import load_gateway_credentials  # noqa: E402
 from auditor.models.finding import PredictedFinding  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -108,6 +112,8 @@ def _generate_and_persist_summary_artifacts(
     base_url: str,
     budget_guard: BenchmarkBudgetGuard | None = None,
     unit_store: InferenceUnitStore | None = None,
+    authorized_ceiling_usd: float = 100.00,
+    unpriced_cost: bool = False,
 ) -> tuple[bool, str, list[dict[str, Any]]]:
     """Generate and atomically persist evaluation reports, metadata, and cost summaries.
 
@@ -328,27 +334,38 @@ def _generate_and_persist_summary_artifacts(
         "financial_warnings": financial_warnings,
         "recovered_lost_responses": recovered_lost_responses,
         "configuration_completeness": config_completeness,
-        "pricing": {
-            "prompt_per_million_usd": 3.0,
-            "completion_per_million_usd": 15.0,
-        },
-        "authorized_spending_limit_usd": 100.00,
+        "pricing": (
+            "unknown/unpriced"
+            if unpriced_cost
+            else {
+                "prompt_per_million_usd": 3.0,
+                "completion_per_million_usd": 15.0,
+            }
+        ),
+        "authorized_spending_limit_usd": authorized_ceiling_usd,
     }
     _atomic_write_json(output_dir / "run_metadata.json", run_metadata_payload)
 
+    hard_stop_usd = round(authorized_ceiling_usd * 0.95, 2)
+    prior_spend = budget_guard.baseline_historical_spend_usd if budget_guard else 5.75
+    cum_eff = budget_guard.cumulative_effective_cost() if budget_guard else prior_spend
     cost_summary_payload: dict[str, Any] = {
         "run_id": run_id,
         "mode": mode,
-        "disclaimer": "Token-based application expenditure estimate. Not actual upstream provider billing.",
-        "authorized_ceiling_usd": 100.00,
-        "hard_stop_threshold_usd": 95.00,
-        "baseline_historical_spend_usd": budget_guard.baseline_historical_spend_usd if budget_guard else 5.75,
-        "historical_prior_spend_usd": budget_guard.baseline_historical_spend_usd if budget_guard else 5.75,
-        "project_reconciled_spend_usd": budget_guard.total_reconciled_usd if budget_guard else 0.0,
-        "project_uncertain_spend_usd": budget_guard.total_uncertain_usd if budget_guard else 0.0,
-        "project_active_reservations_usd": budget_guard.active_reservations_usd if budget_guard else 0.0,
-        "cumulative_effective_project_spend_usd": budget_guard.cumulative_effective_cost() if budget_guard else 5.75,
-        "remaining_safety_margin_usd": round(95.00 - (budget_guard.cumulative_effective_cost() if budget_guard else 5.75), 4),
+        "disclaimer": (
+            "Exact token counts logged; cost is unpriced for this model."
+            if unpriced_cost
+            else "Token-based application expenditure estimate. Not actual upstream provider billing."
+        ),
+        "authorized_ceiling_usd": authorized_ceiling_usd,
+        "hard_stop_threshold_usd": hard_stop_usd,
+        "baseline_historical_spend_usd": prior_spend,
+        "historical_prior_spend_usd": prior_spend,
+        "project_reconciled_spend_usd": "unknown/unpriced" if unpriced_cost else (budget_guard.total_reconciled_usd if budget_guard else 0.0),
+        "project_uncertain_spend_usd": "unknown/unpriced" if unpriced_cost else (budget_guard.total_uncertain_usd if budget_guard else 0.0),
+        "project_active_reservations_usd": "unknown/unpriced" if unpriced_cost else (budget_guard.active_reservations_usd if budget_guard else 0.0),
+        "cumulative_effective_project_spend_usd": "unknown/unpriced" if unpriced_cost else cum_eff,
+        "remaining_safety_margin_usd": "unknown/unpriced" if unpriced_cost else round(hard_stop_usd - cum_eff, 4),
         "has_uncertain_expenditure": budget_guard.has_uncertain_expenditure() if budget_guard else False,
         "configurations": {},
         "totals": {
@@ -356,9 +373,9 @@ def _generate_and_persist_summary_artifacts(
             "prompt_tokens": 0,
             "completion_tokens": 0,
             "total_tokens": 0,
-            "cost_usd_this_run": 0.0,
-            "cumulative_total_spend_usd": 0.0,
-            "remaining_authorized_budget_usd": 100.00,
+            "cost_usd_this_run": "unknown/unpriced" if unpriced_cost else 0.0,
+            "cumulative_total_spend_usd": "unknown/unpriced" if unpriced_cost else 0.0,
+            "remaining_authorized_budget_usd": "unknown/unpriced" if unpriced_cost else authorized_ceiling_usd,
             "budget_ceiling_breached": False,
         },
     }
@@ -393,7 +410,7 @@ def _generate_and_persist_summary_artifacts(
             "prompt_tokens": cfg_p_tok,
             "completion_tokens": cfg_c_tok,
             "total_tokens": cfg_p_tok + cfg_c_tok,
-            "cost_usd": round(cfg_cost, 4),
+            "cost_usd": "unknown/unpriced" if unpriced_cost else round(cfg_cost, 4),
             "total_duration_seconds": round(cfg_duration, 2),
             "mean_latency_seconds": round(cfg_duration / max(len(ro.durations_by_case), 1), 3),
         }
@@ -401,16 +418,17 @@ def _generate_and_persist_summary_artifacts(
         cost_summary_payload["totals"]["prompt_tokens"] += cfg_p_tok
         cost_summary_payload["totals"]["completion_tokens"] += cfg_c_tok
         cost_summary_payload["totals"]["total_tokens"] += (cfg_p_tok + cfg_c_tok)
-        cost_summary_payload["totals"]["cost_usd_this_run"] += cfg_cost
+        if not unpriced_cost:
+            cost_summary_payload["totals"]["cost_usd_this_run"] += cfg_cost
 
-    run_cost = round(cost_summary_payload["totals"]["cost_usd_this_run"], 4)
-    prior_cost = cost_summary_payload["historical_prior_spend_usd"]
-    total_cum_cost = round(prior_cost + run_cost, 4)
+    if not unpriced_cost:
+        run_cost = round(float(cost_summary_payload["totals"]["cost_usd_this_run"]), 4)
+        total_cum_cost = round(prior_spend + run_cost, 4)
 
-    cost_summary_payload["totals"]["cost_usd_this_run"] = run_cost
-    cost_summary_payload["totals"]["cumulative_total_spend_usd"] = total_cum_cost
-    cost_summary_payload["totals"]["remaining_authorized_budget_usd"] = round(100.00 - total_cum_cost, 4)
-    cost_summary_payload["totals"]["budget_ceiling_breached"] = total_cum_cost > 100.00
+        cost_summary_payload["totals"]["cost_usd_this_run"] = run_cost
+        cost_summary_payload["totals"]["cumulative_total_spend_usd"] = total_cum_cost
+        cost_summary_payload["totals"]["remaining_authorized_budget_usd"] = round(authorized_ceiling_usd - total_cum_cost, 4)
+        cost_summary_payload["totals"]["budget_ceiling_breached"] = total_cum_cost > authorized_ceiling_usd
 
     _atomic_write_json(output_dir / "cost_summary.json", cost_summary_payload)
     return is_complete_benchmark, benchmark_status, incomplete_reasons
@@ -509,6 +527,60 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         default=False,
         help="Perform non-destructive preflight recovery inspection of destination directory and budget ledger without executing inference.",
+    )
+    parser.add_argument(
+        "--env-path",
+        type=Path,
+        default=None,
+        help="Explicit .env file path for GatewayCredentials (bypasses implicit fallback).",
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default=None,
+        help="Explicit gateway model identifier override (e.g. cx/gpt-6-luna).",
+    )
+    parser.add_argument(
+        "--budget-ceiling",
+        type=float,
+        default=100.00,
+        help="Authorized cumulative budget ceiling in USD (default: 100.00).",
+    )
+    parser.add_argument(
+        "--baseline-spend",
+        type=float,
+        default=5.75,
+        help="Baseline historical spend USD for fresh ledgers (default: 5.75).",
+    )
+    parser.add_argument(
+        "--max-retries",
+        type=int,
+        default=3,
+        help="Maximum bounded HTTP retries per LLM request (default: 3).",
+    )
+    parser.add_argument(
+        "--token-log",
+        type=Path,
+        default=None,
+        help="Optional JSONL path to log per-request LLM token usage and HTTP metadata.",
+    )
+    parser.add_argument(
+        "--unpriced-cost",
+        action="store_true",
+        default=False,
+        help="Mark pricing and dollar totals as 'unknown/unpriced' while keeping exact token counts.",
+    )
+    parser.add_argument(
+        "--reuse-config-a-checkpoint",
+        type=Path,
+        default=None,
+        help="Copy an existing deterministic checkpoint_config_a.json into output_dir before execution.",
+    )
+    parser.add_argument(
+        "--allow-pilot-live",
+        action="store_true",
+        default=False,
+        help="Explicitly authorize bounded pilot live runs (<= 6 cases).",
     )
     return parser.parse_args()
 
@@ -627,15 +699,29 @@ def main() -> int:
         and len(selected_case_ids) <= 18
     )
 
+    is_authorized_pilot_run = (
+        args.allow_pilot_live
+        and selected_case_ids is not None
+        and len(selected_case_ids) <= 6
+    )
+
     is_authorized_full_run = (
         args.allow_full_benchmark_live
         and (selected_case_ids is None or len(selected_case_ids) == len(manifest.cases))
     )
 
-    if mode == "live" and not args.smoke_test and not is_authorized_clean_run and not is_authorized_full_run and (not selected_case_ids or len(selected_case_ids) > 2):
+    if (
+        mode == "live"
+        and not args.smoke_test
+        and not is_authorized_pilot_run
+        and not is_authorized_clean_run
+        and not is_authorized_full_run
+        and (not selected_case_ids or len(selected_case_ids) > 2)
+    ):
         logger.error(
             "LIVE INFERENCE SAFETY GUARD: Running live mode requires --smoke-test (for <= 2 cases), "
-            "--allow-clean-controls-live (for <= 18 clean controls), or --allow-full-benchmark-live (for all 100 cases with A B C D)."
+            "--allow-pilot-live (for <= 6 cases), --allow-clean-controls-live (for <= 18 clean controls), "
+            "or --allow-full-benchmark-live (for all 100 cases with A B C D)."
         )
         logger.error("To run full benchmark evaluation, specify: --configs A B C D --cases all --mode live --allow-full-benchmark-live")
         return 2
@@ -652,27 +738,47 @@ def main() -> int:
     manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    if args.reuse_config_a_checkpoint is not None:
+        dest_ckpt_a = output_dir / "checkpoint_config_a.json"
+        if not dest_ckpt_a.exists():
+            shutil.copy2(args.reuse_config_a_checkpoint, dest_ckpt_a)
+            logger.info("Reused deterministic Config A checkpoint: %s -> %s", args.reuse_config_a_checkpoint, dest_ckpt_a)
+
     unit_store = InferenceUnitStore(
         store_dir=output_dir / "units",
         manifest_sha256=manifest_sha256,
     )
     budget_guard = BenchmarkBudgetGuard(
-        authorized_ceiling_usd=100.00,
-        hard_stop_threshold_usd=95.00,
-        baseline_historical_spend_usd=5.75,
+        authorized_ceiling_usd=args.budget_ceiling,
+        hard_stop_threshold_usd=round(args.budget_ceiling * 0.95, 2),
+        baseline_historical_spend_usd=args.baseline_spend,
         ledger_path=args.ledger_path,
     )
 
     try:
+        explicit_client = None
+        if mode == "live" and (args.env_path is not None or args.model is not None or args.token_log is not None or args.max_retries != 1):
+            creds = load_gateway_credentials(env_path=args.env_path)
+            if args.model:
+                creds = replace(creds, model_id=args.model)
+            explicit_client = AnthropicApiClient(
+                credentials=creds,
+                timeout=180.0,
+                max_retries=args.max_retries,
+                token_log_path=args.token_log,
+            )
+
         runner = EvaluationRunner(
             manifest=manifest,
             mode=mode,
+            api_client=explicit_client,
             unit_store=unit_store,
             budget_guard=budget_guard,
             manifest_sha256=manifest_sha256,
             run_id=run_id,
             allow_retry_uncertain=args.allow_retry_uncertain,
             allow_retry_lost_response=args.allow_retry_lost_response,
+            budget_ceiling_usd=args.budget_ceiling if args.budget_ceiling != 100.00 else None,
         )
     except Exception as e:
         logger.error("Failed to initialize EvaluationRunner: %s", e)
@@ -771,6 +877,8 @@ def main() -> int:
             base_url=base_url,
             budget_guard=budget_guard,
             unit_store=unit_store,
+            authorized_ceiling_usd=args.budget_ceiling,
+            unpriced_cost=args.unpriced_cost,
         )
 
         # Hard spending ceiling safety check
@@ -867,6 +975,8 @@ def main() -> int:
         base_url=base_url,
         budget_guard=budget_guard,
         unit_store=unit_store,
+        authorized_ceiling_usd=args.budget_ceiling,
+        unpriced_cost=args.unpriced_cost,
     )
 
     # Only update Project Documents comparison report if running offline on default baseline data/results

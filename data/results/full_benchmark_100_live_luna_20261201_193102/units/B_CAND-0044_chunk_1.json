@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0044_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0044",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "66327abdb8c147b91219ea2114e238b64bd64adf68bb7357fd49b1960960e95b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0044_session_fixation.py\",\"start_line\":11,\"end_line\":13,\"category_id\":5,\"primary_cwe\":\"CWE-384\",\"alternative_cwes\":[\"CWE-613\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Authenticated identity is bound to the existing session without rotating its identifier\",\"description\":\"The function marks the supplied session as authenticated and returns the same session object, but does not invalidate or replace the pre-authentication session. If an attacker can cause a victim to use a session identifier known to the attacker, the attacker can reuse that identifier after the victim authenticates and inherit the authenticated session, enabling session fixation.\",\"suggestion\":\"After successful authentication, invalidate the pre-authentication session and issue a fresh, unpredictable session identifier before binding the authenticated identity. Ensure the old identifier can no longer access the authenticated session.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1057,
+  "completion_tokens": 193,
+  "cost_usd": 0.006066,
+  "duration_seconds": 6.384,
+  "completed_at": "2026-12-01T19:40:54.474355+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

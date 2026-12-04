@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0044_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0044",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b6769da696062c361cb6817c03b743bb99e2f66f71064f21e10cc4e0df4a11df",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0044_session_fixation.py\",\"start_line\":11,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-384\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Authentication reuses the existing session\",\"description\":\"After authentication, the function writes the authenticated identity and authentication flag into the supplied session without replacing or regenerating its session identifier. If an attacker can cause a victim to authenticate using a session identifier the attacker already knows, that identifier remains associated with the authenticated session, allowing the attacker to reuse it as the victim. The function provides no rotation or invalidation step before binding the identity.\",\"suggestion\":\"Regenerate the session identifier after successful authentication, invalidate the old session, and bind the identity only to the newly issued session.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1617,
+  "completion_tokens": 189,
+  "cost_usd": 0.007686,
+  "duration_seconds": 7.15,
+  "completed_at": "2026-12-01T20:05:32.833921+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

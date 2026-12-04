@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0010_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0010",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "184373356dcdec5c07ffd56ad3243020b364d7da9826ec932be8e7c8e3d8d73c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0010_ring_buffer_loop.py\",\n      \"start_line\": 19,\n      \"end_line\": 21,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-835\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Drain loop never clears the full-buffer condition\",\n      \"description\": \"When the buffer is full, `is_full` is true, so the loop continues even after `head` catches `tail`. The loop advances `head` but never clears `is_full` or otherwise changes the condition to false, causing an infinite loop. It also repeatedly appends buffer entries, potentially consuming unbounded memory until the process fails.\",\n      \"suggestion\": \"Track the number of elements remaining or clear `is_full` when draining the full buffer; ensure the loop condition becomes false after all elements are consumed.\",\n      \"category_1_impact\": \"denial_of_service\"\n    },\n    {\n      \"file_path\": \"cand_0010_ring_buffer_loop.py\",\n      \"start_line\": 20,\n      \"end_line\": 20,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-476\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Drain returns None values despite its integer element type\",\n      \"description\": \"The buffer is initialized with `None` entries, and this method does not check whether the slot at `head` contains an element before appending it. In particular, a newly constructed buffer has `head == tail` and `is_full == False`, so the loop is skipped; however, if the buffer is marked full without all slots having been populated, or its indices describe occupied slots containing `None`, the method appends `None` even though its declared return type is `list[int]`. The method also does not clear drained slots, so it cannot reliably distinguish consumed entries from valid values.\",\n      \"suggestion\": \"Represent occupied entries explicitly (or maintain a count), check slot occupancy before appending, and keep the implementation and return type consistent.\",\n      \"category_1_impact\": \"inconsistent_return\"\n    }\n  ]\n}",
+  "prompt_tokens": 1720,
+  "completion_tokens": 500,
+  "cost_usd": 0.01266,
+  "duration_seconds": 11.857,
+  "completed_at": "2026-12-01T19:57:50.432092+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0028_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0028",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8a881f9f63eb0b89cef6b9a89966b3146466756d22b196b49b22d170c9ac6a80",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0028_insecure_deserializer.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-704\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"JSON parsing can return a non-dictionary value\",\"description\":\"`json.loads` accepts any JSON value, including arrays, strings, numbers, booleans, and null, but the function declares that it returns a dictionary and does not validate the parsed value. A token containing valid base64-encoded non-object JSON therefore causes callers to receive a value that violates the function's return contract, potentially leading to incorrect behavior or exceptions when callers use it as a session dictionary.\",\"suggestion\":\"After parsing, verify that the result is a dictionary (and, if needed, validate its keys and values); reject other JSON values with a clear error.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 1121,
+  "completion_tokens": 480,
+  "cost_usd": 0.010563,
+  "duration_seconds": 11.657,
+  "completed_at": "2026-12-01T20:27:27.242879+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

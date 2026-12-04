@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0041_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0041",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5de711a0097480030a92349d745ac3f1cbfba9831ac1be661724f63961ad57d0",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0041_timing_attack_hmac.py\",\"start_line\":13,\"end_line\":13,\"category_id\":5,\"primary_cwe\":\"CWE-208\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Signature comparison is vulnerable to timing attacks\",\"description\":\"The `==` comparison of the expected HMAC and the attacker-supplied signature may stop at the first differing character, making comparison time dependent on the matching prefix. If an attacker can submit repeated signatures and measure verification response times, this can leak information about the valid signature and enable forgery.\",\"suggestion\":\"Use `hmac.compare_digest(expected_sig, provided_sig)` for a constant-time comparison, and ensure the surrounding request path does not introduce avoidable timing differences.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1071,
+  "completion_tokens": 176,
+  "cost_usd": 0.005853,
+  "duration_seconds": 6.265,
+  "completed_at": "2026-12-01T19:40:33.434712+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

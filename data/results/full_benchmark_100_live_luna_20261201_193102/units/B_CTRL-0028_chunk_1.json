@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0028_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0028",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "107d3300cb02b9ee826d8466ebc0a84db903f0f766fbb3b76a6830c0019c28a1",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0028_insecure_deserializer.py\",\"start_line\":15,\"end_line\":15,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-843\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Does not verify that decoded JSON is a dictionary\",\"description\":\"`json.loads` accepts any valid JSON value, including arrays, strings, numbers, booleans, and `null`. The function advertises a `dict[str, Any]` return type but returns the decoded value without checking its type. A token containing valid JSON of another type can therefore violate the function's contract and cause errors in callers that assume a dictionary.\",\"suggestion\":\"After parsing, verify the result is a dictionary (and validate any required keys or value types); reject other JSON types.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1087,
+  "completion_tokens": 403,
+  "cost_usd": 0.009306,
+  "duration_seconds": 10.158,
+  "completed_at": "2026-12-01T19:43:58.660207+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

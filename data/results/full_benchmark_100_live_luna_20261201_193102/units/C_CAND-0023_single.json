@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0023_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0023",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7b63b3c06586989130d231728748a14d7b3fc0c01a9170cf48ff4ac81cca54d4",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-2d0111ef15\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The command string interpolates the caller-provided target_host directly into a shell command and executes it with shell=True. Shell metacharacters in target_host can therefore execute additional commands.\",\n      \"refined_title\": \"Shell command injection through target_host\",\n      \"refined_description\": \"run_network_diagnostic incorporates target_host into a command string without validation or escaping, then passes that string to a shell. An attacker-controlled host value containing shell syntax can cause arbitrary commands to run with the process's privileges.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1748,
+  "completion_tokens": 159,
+  "cost_usd": 0.007629,
+  "duration_seconds": 6.972,
+  "completed_at": "2026-12-01T20:00:54.436360+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

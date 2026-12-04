@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0029_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0029",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "30d75c0bd6294919b3ca9b634259ff4ef09681feb1f9142440a673d4ac43cb0b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-6159004f07\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The department filter is interpolated directly into the SQL statement and then executed. A value containing SQL syntax can alter the query rather than being treated as data; the function argument provides the vulnerable input, regardless of whether its caller obtains it from a stored preference.\",\n      \"refined_title\": \"SQL injection through interpolated department filter\",\n      \"refined_description\": \"Line 11 embeds stored_department_filter in a SQL string without parameterization. If the value is attacker-controlled or otherwise contains SQL syntax, it can change the WHERE clause or the query's behavior.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1763,
+  "completion_tokens": 251,
+  "cost_usd": 0.009054,
+  "duration_seconds": 7.734,
+  "completed_at": "2026-12-01T20:02:08.844851+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

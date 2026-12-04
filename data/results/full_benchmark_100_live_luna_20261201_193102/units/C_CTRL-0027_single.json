@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0027_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CTRL-0027",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "3f56982c17a2ae745494c10eecf3b69d3bddfa0cc71136f5fce17ffaac2f93fe",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[{\"finding_id\":\"static-ruff-91be69ddef\",\"triage\":\"likely_false_positive\",\"rationale\":\"Before parsing, the function rejects input whose UTF-8-decoded, uppercased text contains either `<!DOCTYPE` or `<!ENTITY`. This blocks XML DTD and entity declarations, the mechanisms relevant to the reported XXE risk. The parser receives the original bytes, but for valid UTF-8 XML the declaration text is detected regardless of case. The broad recommendation to use defusedxml does not establish an exploitable issue in this code.\",\"refined_title\":null,\"refined_description\":null},{\"finding_id\":\"static-semgrep-e914757a69\",\"triage\":\"likely_false_positive\",\"rationale\":\"The native parser call is preceded by a check for DTD and entity declarations, which prevents those constructs from reaching `ET.fromstring` in valid UTF-8 XML. Thus the reported XXE and entity-expansion scenario is blocked by this function's visible validation. The scanner's library-based warning does not account for that check.\",\"refined_title\":null,\"refined_description\":null}],\"additional_findings\":[]}",
+  "prompt_tokens": 2001,
+  "completion_tokens": 242,
+  "cost_usd": 0.009633,
+  "duration_seconds": 7.249,
+  "completed_at": "2026-12-01T20:10:40.857497+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

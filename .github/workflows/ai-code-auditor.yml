@@ -1,0 +1,127 @@
+name: AI Code Auditor PR Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-code-auditor-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout PR code into isolated workspace
+        uses: actions/checkout@v4
+        with:
+          path: pr-workspace
+          fetch-depth: 0
+
+      - name: Checkout trusted auditor tooling at base commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: auditor-tool
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv and trusted auditor dependencies
+        run: |
+          pip install uv
+          uv --project auditor-tool sync --frozen --extra dev
+
+      - name: Select audit configuration
+        id: select_config
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo "config=D" >> "$GITHUB_OUTPUT"
+          else
+            echo "config=A" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run AI Code Auditor from trusted tooling checkout
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AUDITOR_LLM_BASE_URL: ${{ vars.AUDITOR_LLM_BASE_URL || 'https://api.anthropic.com' }}
+          AUDITOR_LLM_MODEL: ${{ vars.AUDITOR_LLM_MODEL || 'claude-sonnet-4-6' }}
+        run: |
+          uv --project auditor-tool run python auditor-tool/tools/run_ci_audit.py \
+            --workspace "${{ github.workspace }}/pr-workspace" \
+            --repo "${{ github.repository }}" \
+            --head-commit "${{ github.event.pull_request.head.sha }}" \
+            --base-commit "${{ github.event.pull_request.base.sha }}" \
+            --pr-number "${{ github.event.pull_request.number }}" \
+            --config "${{ steps.select_config.outputs.config }}" \
+            --output-json audit-report.json \
+            --output-markdown audit-report.md
+
+      - name: Upload audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-code-auditor-report-pr-${{ github.event.pull_request.number }}
+          path: |
+            audit-report.json
+            audit-report.md
+
+  comment:
+    needs: audit
+    if: always() && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Download audit artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ai-code-auditor-report-pr-${{ github.event.pull_request.number }}
+
+      - name: Post or update PR comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('audit-report.md')) return;
+            const body = fs.readFileSync('audit-report.md', 'utf8');
+            const marker = '<!-- ai-code-auditor-ci-report -->';
+            const fullBody = `${marker}\n${body}`;
+            try {
+              const { data: comments } = await github.rest.issues.listComments({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+              });
+              const existing = comments.find(c => c.body && c.body.includes(marker));
+              if (existing) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: existing.id,
+                  body: fullBody,
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: context.issue.number,
+                  body: fullBody,
+                });
+              }
+            } catch (err) {
+              if (err && err.status === 403) {
+                core.warning('Insufficient permission to comment on PR (fork or read-only token); skipping comment.');
+              } else {
+                throw err;
+              }
+            }

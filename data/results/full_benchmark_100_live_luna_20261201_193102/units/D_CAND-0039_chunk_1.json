@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0039_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0039",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "cb47f91d389ab7beb39c72f75f1400d3067d63550b66f672264e7e96f8d5907c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0039_insecure_tempfile.py\",\"start_line\":11,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-377\",\"alternative_cwes\":[\"CWE-362\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Temporary filename is created with a race-prone API\",\"description\":\"`tempfile.mktemp()` only generates and returns a name; it does not atomically create the file. An attacker able to access the temporary directory can create that path or replace it with a symlink between name generation and `open()`. The subsequent write can then overwrite an unintended file or target an attacker-chosen destination, depending on the process permissions.\",\"suggestion\":\"Use an API that creates the file atomically, such as `tempfile.NamedTemporaryFile` or `tempfile.mkstemp`, and write through the returned file descriptor rather than reopening a generated path.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1249,
+  "completion_tokens": 204,
+  "cost_usd": 0.006807,
+  "duration_seconds": 6.797,
+  "completed_at": "2026-12-01T20:20:33.382592+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

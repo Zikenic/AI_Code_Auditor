@@ -9,15 +9,18 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from auditor.api.schemas import (
     AuditCreateRequest,
+    AuditListItem,
+    AuditListResponse,
     AuditResponse,
     ErrorResponse,
     FindingDetail,
 )
+from auditor.api.security import require_api_token
 from auditor.api.webhooks import execute_background_audit, get_audit_processor
 from auditor.db.models import AuditRecord
 from auditor.db.repository import AuditRepository
@@ -25,7 +28,7 @@ from auditor.db.session import get_db
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/v1/audits", tags=["audits"])
+router = APIRouter(prefix="/api/v1/audits", tags=["audits"], dependencies=[Depends(require_api_token)])
 
 REPO_NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?$")
 COMMIT_REF_RE = re.compile(r"^[A-Za-z0-9_./-]{1,64}$")
@@ -109,6 +112,11 @@ def _serialize_audit(audit: AuditRecord) -> AuditResponse:
             severity=f.severity,
             title=f.title,
             description=f.description,
+            suggestion=f.suggestion,
+            verification_status=f.verification_status,
+            feedback_note=f.feedback_note,
+            feedback_by=f.feedback_by,
+            feedback_at=f.feedback_at.isoformat() if f.feedback_at else None,
         )
         for f in audit.findings
     ]
@@ -129,7 +137,56 @@ def _serialize_audit(audit: AuditRecord) -> AuditResponse:
         finding_count=len(findings),
         findings=findings,
         provenance=audit.provenance or {},
+        superseded_by_audit_id=audit.superseded_by_audit_id,
+        cache_hit_from_audit_id=audit.cache_hit_from_audit_id,
     )
+
+
+@router.get(
+    "",
+    response_model=AuditListResponse,
+    responses={
+        500: {"model": ErrorResponse, "description": "Internal server error."},
+    },
+)
+def list_audits(
+    repository: str | None = Query(default=None, description="Filter by repository full_name."),
+    pr_number: int | None = Query(default=None, description="Filter by Pull Request number."),
+    audit_status: str | None = Query(default=None, alias="status", description="Filter by audit status."),
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+    db: Session = Depends(get_db),  # noqa: B008
+) -> AuditListResponse:
+    """List audit scan history with optional filters and pagination."""
+    repo = AuditRepository(db)
+    records, total = repo.list_audits(
+        repository_full_name=repository,
+        pr_number=pr_number,
+        status=audit_status,
+        limit=limit,
+        offset=offset,
+    )
+    items = [
+        AuditListItem(
+            audit_id=a.id,
+            request_id=a.request_id,
+            status=a.status,
+            repository=a.repository.full_name if a.repository else "unknown",
+            head_commit=a.head_commit,
+            base_commit=a.base_commit,
+            pr_number=a.pr_number,
+            configuration=a.configuration,
+            created_at=a.created_at.isoformat(),
+            completed_at=a.completed_at.isoformat() if a.completed_at else None,
+            duration_seconds=a.duration_seconds,
+            error_message=a.error_message,
+            finding_count=len(a.findings),
+            superseded_by_audit_id=a.superseded_by_audit_id,
+            cache_hit_from_audit_id=a.cache_hit_from_audit_id,
+        )
+        for a in records
+    ]
+    return AuditListResponse(items=items, total=total, limit=limit, offset=offset)
 
 
 @router.post(

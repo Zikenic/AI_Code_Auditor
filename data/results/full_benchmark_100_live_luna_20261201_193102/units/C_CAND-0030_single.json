@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0030_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0030",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "07f12eb1c2d4bd1991d4425f0df8ed6a6a41328f9daab5f5e540773cb2d2c136",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0030_orm_raw_filter.py\",\n      \"start_line\": 11,\n      \"end_line\": 11,\n      \"category_id\": 3,\n      \"primary_cwe\": \"CWE-89\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"User-controlled status is interpolated into a raw SQL clause\",\n      \"description\": \"The function inserts `status_value` directly into a raw WHERE clause. If the value is attacker-controlled, quotes or SQL syntax can alter the query and potentially cause unauthorized data access or modification, depending on the database and query execution context.\",\n      \"suggestion\": \"Use a parameterized raw clause supported by the query builder, binding `status_value` as a parameter rather than interpolating it into the SQL string.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1603,
+  "completion_tokens": 271,
+  "cost_usd": 0.008874,
+  "duration_seconds": 7.837,
+  "completed_at": "2026-12-01T20:02:21.961255+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

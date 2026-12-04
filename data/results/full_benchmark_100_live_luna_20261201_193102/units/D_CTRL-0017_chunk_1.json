@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0017_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0017",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "54ef7ae0452122bd1c8282677fd1f88827efebce121d8085acb06a1f606d08f8",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[]}",
+  "prompt_tokens": 1237,
+  "completion_tokens": 9,
+  "cost_usd": 0.003846,
+  "duration_seconds": 3.156,
+  "completed_at": "2026-12-01T20:25:39.306738+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0024_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "cf79b9b3f12f00faa81764d18d43c289497363782fa05f490e641373c5099e1d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0024_order_by_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled ORDER BY expression enables SQL injection\",\"description\":\"sort_column is interpolated directly into the SQL statement and executed without validation. A caller can supply SQL syntax rather than a column name, potentially altering the query or executing additional operations depending on SQLite's accepted statement syntax and connection configuration.\",\"suggestion\":\"Map permitted sort options to fixed, known column names and reject any value not in that allowlist. SQL parameters cannot bind identifiers, so do not interpolate arbitrary input.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1075,
+  "completion_tokens": 163,
+  "cost_usd": 0.00567,
+  "duration_seconds": 5.807,
+  "completed_at": "2026-12-01T19:38:05.790131+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

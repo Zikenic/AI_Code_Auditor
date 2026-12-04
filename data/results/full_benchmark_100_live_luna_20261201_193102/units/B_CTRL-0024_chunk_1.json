@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0024_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7f5a7c93e52abf6d67eebfa31d36bddb4990aa2940fa0220d3eafcefb3aea01e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":27,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Redirects bypass the private-address check\",\"description\":\"The URL is checked before the request, but urllib.request.urlopen follows HTTP redirects by default. A publicly reachable URL can respond with a redirect to a loopback, private, or link-local address, and the redirected request is not passed through is_safe_webhook_url. This allows an attacker controlling the initial endpoint to make the server fetch internal resources.\",\"suggestion\":\"Disable automatic redirects or use a redirect handler that validates every redirect target, including its resolved addresses, before following it.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":21,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"DNS validation is vulnerable to rebinding and resolution mismatch\",\"description\":\"The code checks one IPv4 address returned by gethostbyname, then urlopen independently resolves the hostname when making the request. A hostname can return a public address during validation and a private or loopback address during the request, or have multiple records where the checked address differs from the connected address. The request can therefore reach an address that the validation intended to block.\",\"suggestion\":\"Resolve and validate all candidate addresses, then connect to a validated address while preserving the intended Host header and TLS hostname verification; ensure redirects receive the same validation.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1246,
+  "completion_tokens": 578,
+  "cost_usd": 0.012408,
+  "duration_seconds": 13.337,
+  "completed_at": "2026-12-01T19:43:38.804752+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

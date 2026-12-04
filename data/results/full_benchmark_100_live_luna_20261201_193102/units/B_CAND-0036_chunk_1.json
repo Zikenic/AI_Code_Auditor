@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0036_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0036",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6e8b41bd846e0dc9d9f5abf134b5fda697ae0f34db9f2f8522b2810911fdadc9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0036_zip_slip.py\",\"start_line\":12,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Archive extraction can write files outside the destination directory\",\"description\":\"The function extracts every archive member directly into `destination_dir` without validating its path. A crafted ZIP entry containing traversal components (such as `../../target`) can cause extraction to write or overwrite files outside the intended directory. Depending on the extraction environment and archive contents, this can enable arbitrary file overwrite.\",\"suggestion\":\"Validate each member's resolved extraction path is contained within the resolved destination directory before writing it; reject traversal and unsafe paths. Consider extracting through a controlled per-member process rather than calling `extractall` on untrusted archives.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1060,
+  "completion_tokens": 193,
+  "cost_usd": 0.006075,
+  "duration_seconds": 6.377,
+  "completed_at": "2026-12-01T19:39:59.838659+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

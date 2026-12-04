@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0028_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0028",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "43e32c34f720ac3915c7aafaecdca1264c7d0405b1af68d3dcd5b6f624e37856",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0028_raw_query_format.py\",\n      \"start_line\": 11,\n      \"end_line\": 13,\n      \"category_id\": 3,\n      \"primary_cwe\": \"CWE-89\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Email value is interpolated into SQL\",\n      \"description\": \"The email value is inserted directly into the SQL statement using an f-string. An attacker-controlled email containing SQL syntax can alter the query, potentially bypassing the intended email filter or exposing additional user records.\",\n      \"suggestion\": \"Use a parameterized query, for example: cursor.execute(\\\"SELECT id, email, role FROM users WHERE email = ?\\\", (email,)).\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1069,
+  "completion_tokens": 194,
+  "cost_usd": 0.006117,
+  "duration_seconds": 6.409,
+  "completed_at": "2026-12-01T19:38:48.903238+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

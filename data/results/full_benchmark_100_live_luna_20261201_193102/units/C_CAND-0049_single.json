@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0049_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0049",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "47d82c2a285201bc90a71c021cc5531e566f1b24c928709db3962fa2636560dd",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0049_reset_token_binding.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-862\",\n      \"alternative_cwes\": [\"CWE-639\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Password reset token is not bound to the target user\",\n      \"description\": \"The function authorizes a password change solely by checking whether the supplied token exists in token_store. It never verifies that the token is associated with target_user_id. A caller holding a valid reset token for one account can therefore supply another user's ID and replace that user's password, resulting in account takeover.\",\n      \"suggestion\": \"Store the user identity associated with each reset token and verify it matches target_user_id before changing the password. Reject mismatches without modifying either store.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1657,
+  "completion_tokens": 229,
+  "cost_usd": 0.008406,
+  "duration_seconds": 7.067,
+  "completed_at": "2026-12-01T20:06:30.430646+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

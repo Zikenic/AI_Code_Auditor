@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0016_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0016",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "06549c60bad1b1f99801d16835913a26eea3da3b2effbcf851b28634e86ad1ea",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0016_redos_email.py\",\"start_line\":9,\"end_line\":9,\"category_id\":2,\"primary_cwe\":\"CWE-1333\",\"alternative_cwes\":[\"CWE-400\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Regex permits catastrophic backtracking on crafted input\",\"description\":\"The repeated groups contain ambiguous nested quantifiers: a run of alphanumeric characters can be divided among repeated `[a-zA-Z0-9]+` matches in exponentially many ways. A long run followed by a character that makes the match fail can therefore cause catastrophic backtracking, allowing an attacker who can submit email strings to consume excessive CPU.\",\"suggestion\":\"Replace the nested repeated groups with a linear-time validation approach or an unambiguous regex, and impose a reasonable maximum input length before matching.\",\"category_1_impact\":null},{\"file_path\":\"cand_0016_redos_email.py\",\"start_line\":9,\"end_line\":9,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"End anchor accepts an email followed by a newline\",\"description\":\"In Python, `$` matches both at the end of the string and immediately before a final newline. Consequently, a string containing an otherwise valid email followed by `\\\\n` can pass validation, even though the entire input is not matched as intended.\",\"suggestion\":\"Use `\\\\Z` to require the true end of the string, or use `fullmatch()` with a pattern that does not rely on `$`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1098,
+  "completion_tokens": 554,
+  "cost_usd": 0.011604,
+  "duration_seconds": 12.75,
+  "completed_at": "2026-12-01T19:36:59.092145+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,8 +1,10 @@
-"""Security utilities for GitHub webhook signature validation."""
+"""Security utilities for GitHub webhook signature validation and API token authentication."""
 
 import hashlib
 import hmac
 import os
+
+from fastapi import Header, HTTPException, status
 
 
 class WebhookSecurityError(Exception):
@@ -66,3 +68,32 @@ def verify_github_signature(
         )
 
     return True
+
+
+def require_api_token(
+    authorization: str | None = Header(default=None),
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+) -> None:
+    """Enforce AUDITOR_API_TOKEN via Authorization: Bearer or X-API-Key when configured.
+
+    When AUDITOR_API_TOKEN is unset or blank, requests are permitted (development mode).
+    """
+    configured = os.environ.get("AUDITOR_API_TOKEN", "").strip()
+    if not configured:
+        return
+
+    provided = ""
+    if authorization and authorization.lower().startswith("bearer "):
+        provided = authorization[7:].strip()
+    elif x_api_key:
+        provided = x_api_key.strip()
+
+    if not provided or not hmac.compare_digest(provided, configured):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail={
+                "code": "UNAUTHORIZED",
+                "message": "Valid API token required via Authorization: Bearer or X-API-Key.",
+                "details": None,
+            },
+        )

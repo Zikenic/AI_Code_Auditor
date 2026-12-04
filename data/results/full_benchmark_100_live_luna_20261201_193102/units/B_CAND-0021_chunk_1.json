@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0021_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0021",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0861b8dfe8a69d8a51d3e9f21d176479c64815b7f380b1e14e2a68eb771a0967",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"starlette/staticfiles.py\",\"start_line\":172,\"end_line\":172,\"category_id\":4,\"primary_cwe\":\"CWE-1189\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Common-prefix check permits traversal into sibling directories\",\"description\":\"`os.path.commonprefix` compares characters rather than path components. If the configured static directory is `/srv/static`, a resolved request path such as `/srv/static-secret/secret.txt` has the same common prefix and passes this check. A request using a `..` path component can therefore serve files outside the intended directory when a sibling path exists.\",\"suggestion\":\"Use `os.path.commonpath([full_path, directory]) == directory` (with appropriate handling for different drives), or perform a path-component-aware containment check.\",\"category_1_impact\":null},{\"file_path\":\"starlette/staticfiles.py\",\"start_line\":167,\"end_line\":170,\"category_id\":4,\"primary_cwe\":\"CWE-59\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"follow_symlink bypasses resolved-path containment\",\"description\":\"With `follow_symlink=True`, `full_path` is only normalized with `abspath`, while the configured directory is resolved with `realpath`. A symlink inside the static directory pointing outside it leaves `full_path` lexically beneath the directory, so the containment check passes and `os.stat` serves the external target. This allows static requests to disclose files outside the configured root when symlinks are present.\",\"suggestion\":\"Resolve the candidate with `realpath` before checking containment even when following symlinks is enabled, or otherwise explicitly enforce the intended symlink policy.\",\"category_1_impact\":null},{\"file_path\":\"starlette/staticfiles.py\",\"start_line\":227,\"end_line\":230,\"category_id\":1,\"primary_cwe\":\"CWE-304\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"If-None-Match does not support standard conditional request syntax\",\"description\":\"The conditional request check only treats `If-None-Match` as a match when its entire value exactly equals the generated ETag. HTTP clients commonly send a list of entity tags or `*`; those valid conditions are not recognized, so the server returns the full file instead of a 304 response. This breaks cache revalidation and can cause unnecessary file transfers.\",\"suggestion\":\"Parse the `If-None-Match` value according to HTTP entity-tag list and wildcard rules, and compare each tag using the appropriate weak comparison semantics.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 3215,
+  "completion_tokens": 557,
+  "cost_usd": 0.018,
+  "duration_seconds": 12.882,
+  "completed_at": "2026-12-01T19:37:47.739918+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

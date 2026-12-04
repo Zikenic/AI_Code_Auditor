@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0017_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0017",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5c0c728e9e879c5f1e3c7eb6461f11e5cbb32c0125d3eb820400dbf1c9d24500",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"tortoise/backends/mysql/executor.py\",\"start_line\":19,\"end_line\":44,\"category_id\":2,\"primary_cwe\":\"CWE-155\",\"alternative_cwes\":[\"CWE-180\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"LIKE wildcard characters in values are treated as pattern operators\",\"description\":\"The contains, starts-with, ends-with, and case-insensitive variants interpolate the supplied value into a LIKE pattern without escaping LIKE metacharacters such as `%` and `_`. A value containing these characters therefore matches a broader set of rows than the literal substring or prefix/suffix it represents; for example, a contains search for `%` can match nearly every non-NULL value. This can produce incorrect filter results and, where these filters constrain access to records, broaden the records returned.\",\"suggestion\":\"Escape the LIKE escape character and the `%` and `_` characters in the user-supplied value, and declare/use the same escape character in the generated LIKE expression.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1706,
+  "completion_tokens": 667,
+  "cost_usd": 0.015123,
+  "duration_seconds": 14.812,
+  "completed_at": "2026-12-01T20:17:01.418232+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0012_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0012",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2f63e9ba10305de206ca02f7226e768482f2ef4da7b3778e8369bad2fd6e2da2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0012_ssrf_fetcher.py\",\"start_line\":11,\"end_line\":12,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[\"CWE-22\",\"CWE-939\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted URL enables server-side requests to arbitrary destinations\",\"description\":\"The function passes target_url directly to urllib.request.urlopen without validating its scheme, hostname, or resolved address. If an attacker can influence target_url, they can make the server issue requests to internal services or other restricted destinations (including cloud metadata endpoints). urllib also accepts file URLs, which can allow reading local files accessible to the process.\",\"suggestion\":\"Restrict URLs to explicitly permitted schemes (typically HTTPS) and trusted hosts. Resolve and validate destination IP addresses against private, loopback, link-local, and other disallowed ranges, and ensure redirects cannot bypass those checks. Reject file and other non-network schemes.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1367,
+  "completion_tokens": 214,
+  "cost_usd": 0.007311,
+  "duration_seconds": 6.719,
+  "completed_at": "2026-12-01T20:16:10.027786+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

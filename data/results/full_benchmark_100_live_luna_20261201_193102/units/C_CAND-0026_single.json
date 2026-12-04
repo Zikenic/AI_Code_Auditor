@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0026_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0026",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b79ec569e434e6a762654ffc5235446030b85476d3f25b2d5bcca30595eaa0e2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-c7bc725265\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The loop's `proto` variable is unused, but this has no effect on the connection logic: the code uses the other address-info fields to select a stream socket and attempt a connection.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-993b676f44\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The lambda captures `sock`, but `retry_on_signal` is called immediately within the same loop iteration, so the lambda is not deferred until after `sock` changes. The reported late-binding failure condition does not apply.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-731a47a1c9\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The `weakref.proxy(self)` default is created when `set_keepalive` defines the callback, not at module import or class definition. It intentionally lets the callback use a weak reference to the transport rather than keeping it alive.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-ad6b927e35\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The handler deliberately re-raises the original `BadAuthenticationType` after the fallback authentication attempt fails, preserving the exception expected by the method's behavior. The missing exception chaining is a diagnostic/style concern, not a concrete functional or security defect in this code.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-53a1cd013d\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"`show_input` is unused, but the loop still prints each prompt and collects an answer. Ignoring the echo flag does not break this implementation's documented dumb interactive behavior, which prints prompts and reads answers from standard input.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-12cf45548b\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"`setattr` receives the validated property name and value through `_set`; it assigns the configured preference tuple to the transport. Using ordinary attribute assignment instead would not correct a functional or security flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-2e481e6192\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The outer bare `raise` re-raises the active exception only when interpreter shutdown has not begun, preserving the original exception and traceback. No replacement exception is being raised that requires explicit chaining.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 24845,
+  "completion_tokens": 867,
+  "cost_usd": 0.08754,
+  "duration_seconds": 18.43,
+  "completed_at": "2026-12-01T20:01:42.243155+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

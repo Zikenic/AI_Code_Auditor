@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0006_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0006",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f2bfffa2b5c2db3f220800cdddfa45bb3cc33fc8a078d43324152c39717acfd0",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":18,\"end_line\":18,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Boundary marker can match inside unrelated parameter values\",\"description\":\"The unrestricted substring search accepts the text `boundary=` wherever it occurs in the header, rather than only as a parameter name. For example, a header containing `foo=\\\"boundary=abc\\\"` is parsed as boundary `abc\\\"`. This can return an incorrect boundary and cause multipart parsing to use a delimiter different from the one specified by the actual boundary parameter.\",\"suggestion\":\"Parse the Content-Type parameters and recognize `boundary` only as a complete parameter name following a parameter delimiter, while respecting quoted values.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1310,
+  "completion_tokens": 543,
+  "cost_usd": 0.012075,
+  "duration_seconds": 12.75,
+  "completed_at": "2026-12-01T19:41:57.706413+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

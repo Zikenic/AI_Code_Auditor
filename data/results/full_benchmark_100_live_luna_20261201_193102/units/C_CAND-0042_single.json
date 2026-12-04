@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0042_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0042",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "852bdf0f9a784318555b2db9406ae8f1f285ca25a95523fd00f3c27fa652016c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0042_missing_token_expiration.py\",\"start_line\":9,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-613\",\"alternative_cwes\":[\"CWE-345\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Token validation ignores expiration\",\"description\":\"The validator returns true whenever the claims contain a subject, without checking an expiration claim or whether the token has expired. If callers rely on this function to validate tokens, an expired token with a `sub` claim remains accepted, allowing authentication to persist beyond the intended token lifetime.\",\"suggestion\":\"Require a valid expiration claim and reject tokens whose expiration time has passed; ensure this check is part of the token validation path.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1604,
+  "completion_tokens": 172,
+  "cost_usd": 0.007392,
+  "duration_seconds": 7.357,
+  "completed_at": "2026-12-01T20:05:08.455130+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

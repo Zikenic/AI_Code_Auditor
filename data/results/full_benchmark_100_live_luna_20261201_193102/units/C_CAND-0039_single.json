@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0039_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0039",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "9c0fb55e759a4f8605912ac8cc6d2bec0bcd9e7e432183d0c5ddffbdb76d86f8",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-115931e830\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"tempfile.mktemp() returns a pathname without creating or reserving the file. The subsequent open(temp_path, \\\"w\\\") creates it in a separate operation, leaving a race window in which another process can create the same path or redirect the write through a symlink. This can cause the function to overwrite an unintended file or expose the written content.\",\n      \"refined_title\": \"Race-prone temporary file creation with tempfile.mktemp\",\n      \"refined_description\": \"The name returned by tempfile.mktemp() is not reserved. Between obtaining the name and opening it for writing, another process can create that path or make it a symlink, so open() may write to an unintended file.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1753,
+  "completion_tokens": 196,
+  "cost_usd": 0.008199,
+  "duration_seconds": 6.387,
+  "completed_at": "2026-12-01T20:04:33.862870+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

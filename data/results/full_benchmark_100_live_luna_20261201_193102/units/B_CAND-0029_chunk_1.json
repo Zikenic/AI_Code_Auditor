@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0029_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0029",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6eaccfb14d82989a8a068962c5706d62fe889ddedbfde302fa9c5d3509b6149d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0029_second_order_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Stored department filter is interpolated into SQL\",\"description\":\"The stored_department_filter value is inserted directly into a SQL statement using an f-string. If the stored preference contains SQL syntax, it can alter the query when this report runs, enabling second-order SQL injection. For example, a crafted value can change the WHERE condition or append another statement, depending on SQLite execution behavior.\",\"suggestion\":\"Use a parameterized query: `cur.execute(\\\"SELECT employee_name, salary FROM payroll WHERE department = ?\\\", (stored_department_filter,))`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1078,
+  "completion_tokens": 177,
+  "cost_usd": 0.005889,
+  "duration_seconds": 5.997,
+  "completed_at": "2026-12-01T19:38:54.910242+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

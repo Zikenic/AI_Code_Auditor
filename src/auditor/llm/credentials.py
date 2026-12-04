@@ -26,37 +26,63 @@ class GatewayCredentials:
 
 
 def load_gateway_credentials(env_path: Path | None = None) -> GatewayCredentials:
-    """Safely load API credentials from .env.txt.
+    """Safely load API credentials from an env file and/or process environment.
 
     Raises:
-        FileNotFoundError: If .env.txt is missing.
-        ValueError: If required keys are missing or malformed.
+        FileNotFoundError: If an explicit env_path is missing, or no env file exists and
+            no gateway credentials are present in os.environ.
+        ValueError: If required keys are missing or empty.
     """
+    file_exists = False
     if env_path is not None:
         target_path = env_path
-    elif (REPO_ROOT / ".env").exists():
-        target_path = REPO_ROOT / ".env"
-    elif (REPO_ROOT / ".env.env").exists():
-        target_path = REPO_ROOT / ".env.env"
+        if not target_path.exists():
+            raise FileNotFoundError(
+                f"Credential file not found at {target_path}. Stop and verify .env or .env.txt presence."
+            )
+        file_exists = True
+        vals = dotenv_values(target_path)
     else:
-        target_path = ENV_FILE_PATH
+        for candidate in (REPO_ROOT / ".env", REPO_ROOT / ".env.env", ENV_FILE_PATH):
+            if candidate.exists():
+                file_exists = True
+                vals = dotenv_values(candidate)
+                break
+        else:
+            vals = {}
 
-    if not target_path.exists():
-        raise FileNotFoundError(f"Credential file not found at {target_path}. Stop and verify .env or .env.txt presence.")
-
-    # Load values without polluting os.environ unless missing
-    vals = dotenv_values(target_path)
-
-    api_key = (vals.get("OPENAI_API_KEY") or os.environ.get("OPENAI_API_KEY") or "").strip()
-    base_url = (vals.get("OPENAI_BASE_URL") or os.environ.get("OPENAI_BASE_URL") or "").strip()
-    model_id = (vals.get("OPEN_AI_MODEL") or os.environ.get("OPEN_AI_MODEL") or "ag/claude-sonnet-4-6").strip()
+    api_key = (
+        vals.get("OPENAI_API_KEY")
+        or os.environ.get("OPENAI_API_KEY")
+        or vals.get("ANTHROPIC_API_KEY")
+        or os.environ.get("ANTHROPIC_API_KEY")
+        or ""
+    ).strip()
+    base_url = (
+        vals.get("OPENAI_BASE_URL")
+        or os.environ.get("OPENAI_BASE_URL")
+        or vals.get("AUDITOR_LLM_BASE_URL")
+        or os.environ.get("AUDITOR_LLM_BASE_URL")
+        or ""
+    ).strip()
+    model_id = (
+        vals.get("OPEN_AI_MODEL")
+        or os.environ.get("OPEN_AI_MODEL")
+        or vals.get("AUDITOR_LLM_MODEL")
+        or os.environ.get("AUDITOR_LLM_MODEL")
+        or "ag/claude-sonnet-4-6"
+    ).strip()
     if model_id == "ag/claude-sonnet-4.6":
         model_id = "ag/claude-sonnet-4-6"
 
+    if not api_key and not base_url and not file_exists:
+        raise FileNotFoundError(
+            f"Credential file not found at {ENV_FILE_PATH} and no gateway credentials found in environment."
+        )
     if not api_key:
-        raise ValueError("OPENAI_API_KEY is missing or empty in .env.txt.")
+        raise ValueError("OPENAI_API_KEY (or ANTHROPIC_API_KEY) is missing or empty.")
     if not base_url:
-        raise ValueError("OPENAI_BASE_URL is missing or empty in .env.txt.")
+        raise ValueError("OPENAI_BASE_URL (or AUDITOR_LLM_BASE_URL) is missing or empty.")
 
     # Normalize base_url to ensure proper endpoint prefixing
     clean_base_url = base_url.rstrip("/")

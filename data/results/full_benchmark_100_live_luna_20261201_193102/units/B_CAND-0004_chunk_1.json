@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0004_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0004",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8e9e8f72d92ed1de22a0e009510a0d6013b50cbe56067db30a85946b77e1e9aa",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0004_token_bucket.py\",\"start_line\":16,\"end_line\":18,\"category_id\":1,\"primary_cwe\":\"CWE-682\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Failed token consumption still reduces the bucket balance\",\"description\":\"The method subtracts the requested amount before checking whether enough tokens were available. If the request exceeds the balance, it returns False but leaves self.tokens negative. Subsequent valid requests can also fail until enough tokens are added, but this class never replenishes tokens, so the bucket can become permanently unusable after one rejected request.\",\"suggestion\":\"Check that amount is positive and no greater than the current token balance before subtracting; only mutate self.tokens when consumption succeeds.\",\"category_1_impact\":\"state_corruption\"}]}",
+  "prompt_tokens": 1098,
+  "completion_tokens": 174,
+  "cost_usd": 0.005904,
+  "duration_seconds": 6.156,
+  "completed_at": "2026-12-01T19:35:05.374001+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

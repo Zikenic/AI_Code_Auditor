@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0014_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0014",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "01f8b826ea9b7627797a9f1e4c83ab0945271553035511ae9a607b82e63a55d4",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":18,\"end_line\":24,\"category_id\":1,\"primary_cwe\":\"CWE-704\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"OCT key validation accepts non-byte values based on their length\",\"description\":\"The OCT branch only converts strings to bytes, then treats the length of any other value as the secret's byte length. For example, a list or tuple of 32 arbitrary elements passes the minimum-length check without being a valid cryptographic key, while an integer raises TypeError at len(). This can cause malformed key material to be accepted or an unhandled exception during validation.\",\"suggestion\":\"Require the key material to be bytes or a string in the expected JOSE encoding, decode and validate that encoding explicitly, and reject all other types before checking its bit length.\",\"category_1_impact\":\"incorrect_computation\"},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":21,\"end_line\":24,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-704\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"JOSE OCT key is not decoded from its Base64url representation\",\"description\":\"JOSE `k` values are Base64url-encoded strings. Encoding the supplied text as UTF-8 measures the number of characters in the encoded representation rather than the decoded secret bytes. An encoded value can therefore pass the 256-bit threshold even though its decoded key is shorter than 256 bits, allowing undersized symmetric keys through validation.\",\"suggestion\":\"Decode `k` using strict Base64url decoding, reject malformed encodings, and apply the minimum-bit check to the decoded bytes.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":16,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-347\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Only OCT and RSA key types are validated\",\"description\":\"The function returns false for every key type other than OCT and RSA, including JOSE public-key types such as EC and OKP. Consequently, callers cannot use this validator to validate curve parameters for those key types before signature verification; if they proceed with verification despite the false result, invalid or unsupported curve parameters are not screened by this function.\",\"suggestion\":\"Either explicitly constrain callers to OCT and RSA and require them to reject false results, or implement parameter and curve validation for each supported JOSE key type before verification.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1660,
+  "completion_tokens": 567,
+  "cost_usd": 0.013485,
+  "duration_seconds": 13.454,
+  "completed_at": "2026-12-01T20:25:16.162414+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

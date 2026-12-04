@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0036_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0036",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "80a1cbe335d8a43c130f34c497b8d539cacf7138c76e84332ed957fffc5f0ede",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0036_zip_slip.py\",\"start_line\":12,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Archive extraction permits path traversal\",\"description\":\"The function extracts archive members directly into the caller-provided destination without validating member paths. A crafted ZIP entry containing traversal components (such as `../`) or an absolute path can resolve outside the destination directory and overwrite files accessible to the process.\",\"suggestion\":\"Validate every member's resolved output path is contained within the resolved destination directory before extraction, and reject absolute paths and traversal components. Avoid extracting untrusted archives with `extractall` unless equivalent containment checks are enforced.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1094,
+  "completion_tokens": 175,
+  "cost_usd": 0.005907,
+  "duration_seconds": 6.312,
+  "completed_at": "2026-12-01T20:19:56.623381+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

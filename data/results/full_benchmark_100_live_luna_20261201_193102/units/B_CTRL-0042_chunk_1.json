@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0042_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0042",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "068698a0c4d6bb9097a23c4b9bd27a0eb4b0b3dd478bcfc2ec518c735b44f689",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0042_missing_token_expiration.py\",\"start_line\":16,\"end_line\":16,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-704\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Expiration claim type is not validated\",\"description\":\"The code compares the untrusted `exp` claim directly with an integer timestamp. If `exp` is a string or another non-comparable value, the comparison raises `TypeError` instead of rejecting the claims. A malformed token can therefore trigger an unhandled exception in callers that rely on this validator to return a boolean.\",\"suggestion\":\"Validate that `exp` is an accepted numeric timestamp before comparing it with `now`, and return `False` for invalid claim types.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1091,
+  "completion_tokens": 387,
+  "cost_usd": 0.009078,
+  "duration_seconds": 10.679,
+  "completed_at": "2026-12-01T19:45:01.523940+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

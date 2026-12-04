@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0002_chunk_1",
+  "run_id": "eval-run-fb95c4ff",
+  "configuration": "B",
+  "case_id": "CAND-0002",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "538a5dc1d981b54c78d8b0ec6ffb459bc31cea05c01e5bd08487c6cd52919b97",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"fastapi/routing.py\",\"start_line\":499,\"end_line\":501,\"category_id\":6,\"primary_cwe\":\"CWE-862\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"WebSocket routes drop the router's dependency override provider\",\"description\":\"Unlike HTTP route registration, this method constructs APIWebSocketRoute without passing self.dependency_overrides_provider. Consequently, websocket dependencies are solved without the router's configured overrides. In applications relying on overrides to replace or secure a dependency, WebSocket endpoints may execute the original dependency instead of the intended override, potentially bypassing the configured authorization behavior.\",\"suggestion\":\"Pass dependency_overrides_provider=self.dependency_overrides_provider when constructing APIWebSocketRoute, and verify that router-level overrides are applied to WebSocket dependencies.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 10965,
+  "completion_tokens": 181,
+  "cost_usd": 0.03561,
+  "duration_seconds": 6.655,
+  "completed_at": "2026-12-01T19:32:11.027175+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

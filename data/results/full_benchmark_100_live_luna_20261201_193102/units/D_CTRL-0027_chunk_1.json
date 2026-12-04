@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0027_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0027",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "bd141be1b4f5d414015c72acfb85506e36b9c15b5f5969f77d324a6581794536",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0027_xxe_parser.py\",\"start_line\":12,\"end_line\":15,\"category_id\":2,\"primary_cwe\":\"CWE-776\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"DTD rejection can be bypassed with non-UTF-8 XML\",\"description\":\"The pre-parse check decodes the input as UTF-8 with replacement, then searches for ASCII DTD markers. XML can instead be encoded as UTF-16, in which those marker bytes decode with interspersed NUL characters and are not detected. ElementTree then parses the original bytes, accepts the DTD, and can expand declared internal entities. This violates the stated rejection behavior and allows attacker-controlled entity expansion (subject to the parser's resource limits).\",\"suggestion\":\"Use a hardened parser such as defusedxml configured to forbid DTDs and entities, rather than relying on a text-substring check before parsing. If retaining a pre-check, it must operate on the actual parsed encoding and XML syntax, but should not be the security boundary.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1431,
+  "completion_tokens": 558,
+  "cost_usd": 0.012663,
+  "duration_seconds": 12.938,
+  "completed_at": "2026-12-01T20:27:11.319980+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

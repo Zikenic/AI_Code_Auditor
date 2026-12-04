@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0049_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0049",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8ebfa92558fa0d1092a9d4d3ce04ea379e4639257c3dc91acc645e9d4a2575c7",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0049_reset_token_binding.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-476\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Missing target user causes an unhandled exception\",\"description\":\"The function checks that the token is bound to target_user_id, but does not verify that target_user_id exists in user_store before indexing it. A valid token bound to an absent user therefore raises KeyError instead of returning False. This can interrupt the reset flow and leave the token unconsumed.\",\"suggestion\":\"Look up the user with user_store.get(target_user_id) and return False if absent before updating its password.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1544,
+  "completion_tokens": 167,
+  "cost_usd": 0.007137,
+  "duration_seconds": 6.172,
+  "completed_at": "2026-12-01T20:30:42.238664+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0043_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0043",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ca62a3e42ca0c325255eee739e5fdc0b7bd04baebebe556a16386102f3ad3f47",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0043_weak_hash_md5.py\",\"start_line\":11,\"end_line\":11,\"category_id\":5,\"primary_cwe\":\"CWE-327\",\"alternative_cwes\":[\"CWE-916\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Password digest uses unsalted MD5\",\"description\":\"The function hashes passwords with MD5, a fast, collision-broken general-purpose hash, and does not use a salt or password-hashing scheme. If these digests are used for password storage, an attacker who obtains them can efficiently test guesses offline, including against precomputed password data, making weak and reused passwords especially vulnerable to recovery.\",\"suggestion\":\"Store passwords using a dedicated password-hashing function such as Argon2id, scrypt, or bcrypt, with a unique salt per password and appropriately configured work factors. Migrate existing MD5 digests through a secure password-reset or rehash-on-login process.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1228,
+  "completion_tokens": 210,
+  "cost_usd": 0.006834,
+  "duration_seconds": 6.922,
+  "completed_at": "2026-12-01T20:21:19.769672+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

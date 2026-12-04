@@ -1,0 +1,3119 @@
+{
+  "configuration": "D",
+  "run_id": "eval-run-7601cbae",
+  "mode": "live",
+  "predictions_by_case": {
+    "CAND-0001": [],
+    "CAND-0002": [],
+    "CAND-0003": [
+      {
+        "finding_id": "llm-499782b144",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-193",
+        "alternative_cwes": [],
+        "file_path": "cand_0003_pagination_offset.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Pagination slice skips the first record of every page",
+        "description": "The starting index adds 1 after calculating the zero-based page offset. For page 1, the slice starts at index 1 and omits the first record; subsequent pages likewise skip the first record in their intended ranges, causing records to be omitted from pagination results.",
+        "suggestion": "Use `start_index = (page - 1) * page_size` and retain `end_index = start_index + page_size`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CAND-0004": [
+      {
+        "finding_id": "llm-c43336d911",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-682",
+        "alternative_cwes": [
+          "CWE-840"
+        ],
+        "file_path": "cand_0004_token_bucket.py",
+        "start_line": 16,
+        "end_line": 18,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Failed consumption permanently subtracts tokens",
+        "description": "The method subtracts the requested amount before checking whether enough tokens were available. If the subtraction makes the balance negative, it returns False but leaves the negative balance in place. Subsequent valid consumption attempts can then fail until enough tokens are added, but this class has no refill mechanism. For example, consuming more than the capacity leaves the bucket permanently unable to accept any positive consumption.",
+        "suggestion": "Check that the amount is valid and no greater than the current token balance before mutating state; only subtract after the check succeeds.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "state_corruption"
+        }
+      }
+    ],
+    "CAND-0005": [
+      {
+        "finding_id": "llm-7f303c15c0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-125",
+        "alternative_cwes": [
+          "CWE-129"
+        ],
+        "file_path": "cand_0005_bisect_boundary.py",
+        "start_line": 11,
+        "end_line": 14,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Binary search can read beyond the end of the list",
+        "description": "`high` is initialized to `len(sorted_arr)`, but the loop treats it as an inclusive upper bound (`low <= high`). If the target is greater than every element, the search can set `low` to `len(sorted_arr)` and then access `sorted_arr[mid]` at line 14, raising `IndexError`. An empty list also enters the loop and attempts to read index 0.",
+        "suggestion": "Use an exclusive upper bound with `while low < high` and `high = len(sorted_arr)`, or retain an inclusive bound by initializing `high = len(sorted_arr) - 1` and using `while low <= high`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CAND-0006": [
+      {
+        "finding_id": "llm-71470c999d",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-476",
+        "alternative_cwes": [
+          "CWE-670"
+        ],
+        "file_path": "scrapy/utils/datatypes.py",
+        "start_line": 317,
+        "end_line": 320,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Default LocalCache cannot accept items",
+        "description": "The default limit is None, but __setitem__ compares len(self) >= self.limit. On the first insertion, Python raises TypeError because an integer cannot be compared with None. A zero or negative limit similarly makes the loop attempt to pop from an empty cache, raising KeyError. Thus constructing LocalCache() (or one with a nonpositive limit) and inserting an item fails rather than providing a usable cache.",
+        "suggestion": "Define and enforce the intended limit semantics: use a valid default, and handle None as unbounded (or reject it during initialization); reject or safely handle nonpositive limits.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      },
+      {
+        "finding_id": "llm-5f3f579ae8",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-400",
+        "alternative_cwes": [
+          "CWE-670"
+        ],
+        "file_path": "scrapy/utils/datatypes.py",
+        "start_line": 317,
+        "end_line": 320,
+        "severity": "low",
+        "confidence": "high",
+        "title": "Replacing an existing cache entry evicts an unrelated entry",
+        "description": "When the cache is at its limit, assigning to a key that is already present still enters the eviction loop before performing the assignment. It therefore removes the oldest entry even though replacing the existing key would not increase the cache size, causing unnecessary loss of cached data and potentially reducing cache effectiveness.",
+        "suggestion": "Only evict when inserting a new key that would exceed the limit; handle replacement without removing another entry.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "data_loss"
+        }
+      }
+    ],
+    "CAND-0007": [],
+    "CAND-0008": [
+      {
+        "finding_id": "llm-fa12b5f6bb",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-73"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 423,
+        "end_line": 426,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Untrusted upload filename can escape the upload directory",
+        "description": "When UPLOAD_DIR and UPLOAD_KEEP_FILENAME are enabled, the client-controlled filename base is joined directly to the configured directory and opened for writing. A filename containing path separators and traversal components (or an absolute path, depending on platform path semantics) can cause the upload to overwrite or create files outside the intended upload directory. The option parsing only strips certain Windows full-path forms and does not provide general path containment.",
+        "suggestion": "Sanitize the filename to a safe basename, reject traversal and absolute paths, and verify the resolved destination remains beneath the configured upload directory. Use exclusive creation where appropriate to avoid overwriting existing files.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-7abebb8318",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-682",
+        "alternative_cwes": [
+          "CWE-835"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 763,
+        "end_line": 778,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Querystring size accounting counts only bytes before an exception",
+        "description": "The size limit is enforced using _current_size, but that counter is incremented by the value returned from _internal_write only in the finally block. If parsing raises after consuming part of a chunk, _internal_write never returns and l remains zero, so none of that chunk is charged. A caller that catches a QuerystringParseError and continues writing can repeatedly submit data without advancing the size counter, bypassing max_size and causing unbounded parsing and callback work.",
+        "suggestion": "Account for the consumed input bytes even when parsing raises, or make the parser terminal after a parse error so subsequent writes cannot bypass the limit.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      },
+      {
+        "finding_id": "llm-31c56cbe48",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-807",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1811,
+        "end_line": 1812,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "trust_x_headers is ignored when accepting X-File-Name",
+        "description": "The function exposes trust_x_headers to control whether X-* headers are trusted, but never checks it. It unconditionally reads X-File-Name and passes the value to FormParser. Callers that set trust_x_headers=False therefore still accept this client-controlled filename for octet-stream uploads, contrary to the parameter's stated security purpose; downstream code may use the supplied name when retaining upload filenames.",
+        "suggestion": "Only read and pass X-File-Name when trust_x_headers is true; otherwise ignore the header.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-c9a2684b6f",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-770",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1867,
+        "end_line": 1867,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "parse_form drops configuration limits",
+        "description": "parse_form accepts arbitrary keyword arguments but creates its parser without forwarding them to create_form_parser. In particular, callers cannot configure MAX_BODY_SIZE or file-storage limits through this convenience API, so the parser uses its default unlimited body size. An application relying on parse_form kwargs to enforce a request-size limit can consequently process an unbounded request body.",
+        "suggestion": "Forward supported parser configuration (for example, config=kwargs.get('config', {})) to create_form_parser, or explicitly expose and pass the configuration parameter.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "denial_of_service"
+        }
+      }
+    ],
+    "CAND-0009": [
+      {
+        "finding_id": "llm-99cbdd8224",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-369",
+        "alternative_cwes": [],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 1056,
+        "end_line": 1059,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "slice with zero slices raises ZeroDivisionError",
+        "description": "The `slices` argument is used as the divisor in both `length // slices` and `length % slices` without checking that it is nonzero. Calling the filter with `slice(0)` therefore raises `ZeroDivisionError` during template rendering rather than returning a controlled error.",
+        "suggestion": "Validate that `slices` is greater than zero and raise a clear `FilterArgumentError` for invalid values.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CAND-0010": [
+      {
+        "finding_id": "llm-06310b296a",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-835",
+        "alternative_cwes": [],
+        "file_path": "cand_0010_ring_buffer_loop.py",
+        "start_line": 19,
+        "end_line": 21,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Full-buffer flag keeps the drain loop running indefinitely",
+        "description": "When `is_full` is true, the loop continues even after `head` catches `tail`. Because `drain_all` never clears `is_full`, the condition remains true and the method repeatedly appends buffer entries and advances `head` forever, consuming unbounded time and memory instead of returning.",
+        "suggestion": "Clear `is_full` when the buffer has been drained, or use a bounded element count so the loop terminates after processing the buffer contents.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "denial_of_service"
+        }
+      }
+    ],
+    "CAND-0011": [
+      {
+        "finding_id": "llm-dda70ea13f",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "cand_0011_retry_backoff_jitter.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Unvalidated delay parameters can produce negative backoff intervals",
+        "description": "The function accepts negative `base_delay` and `max_delay` values without validation. With a negative `base_delay`, `exp_delay` is negative and the jitter calculation can produce a negative result; with a negative `max_delay`, `min` can also make the returned delay negative. Passing that result to a sleep operation raises an error rather than performing a retry delay.",
+        "suggestion": "Validate that `base_delay` is nonnegative and `max_delay` is nonnegative, and reject configurations where `max_delay` is less than `base_delay` if that is not an intended configuration.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0012": [
+      {
+        "finding_id": "llm-60ee7c0a92",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-918",
+        "alternative_cwes": [
+          "CWE-22",
+          "CWE-939"
+        ],
+        "file_path": "cand_0012_ssrf_fetcher.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Untrusted URL enables server-side requests to arbitrary destinations",
+        "description": "The function passes target_url directly to urllib.request.urlopen without validating its scheme, hostname, or resolved address. If an attacker can influence target_url, they can make the server issue requests to internal services or other restricted destinations (including cloud metadata endpoints). urllib also accepts file URLs, which can allow reading local files accessible to the process.",
+        "suggestion": "Restrict URLs to explicitly permitted schemes (typically HTTPS) and trusted hosts. Resolve and validate destination IP addresses against private, loopback, link-local, and other disallowed ranges, and ensure redirects cannot bypass those checks. Reject file and other non-network schemes.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0013": [
+      {
+        "finding_id": "llm-0fa02dfa27",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-601",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "cand_0013_open_redirect.py",
+        "start_line": 10,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Scheme-relative URLs bypass the redirect check",
+        "description": "The check accepts any value beginning with `/`, including scheme-relative URLs such as `//attacker.example`. Returning that value as the redirect target can cause the browser to navigate to an external site, enabling phishing or other open-redirect abuse after login.",
+        "suggestion": "Validate the parsed URL’s scheme and authority, and allow only relative paths rooted on the application’s own origin. Reject values beginning with `//` and consider normalizing backslashes before validation.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0014": [],
+    "CAND-0015": [],
+    "CAND-0016": [
+      {
+        "finding_id": "llm-087c9fd5aa",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-1333",
+        "alternative_cwes": [],
+        "file_path": "cand_0016_redos_email.py",
+        "start_line": 9,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Email regex is vulnerable to catastrophic backtracking",
+        "description": "The repeated groups contain overlapping quantifiers, such as `([a-zA-Z0-9]+[._-]?)+`. On long attacker-controlled strings that nearly match but fail near the end, the regex engine can explore exponentially many partitions before returning, allowing a regular-expression denial of service when this validator processes the input.",
+        "suggestion": "Replace the nested ambiguous repetition with a linear-time pattern or a non-backtracking parser, and impose a reasonable maximum input length.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-f5401dea51",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "cand_0016_redos_email.py",
+        "start_line": 9,
+        "end_line": 13,
+        "severity": "low",
+        "confidence": "high",
+        "title": "Trailing newline is accepted as part of a valid email input",
+        "description": "In Python regular expressions, `$` matches immediately before a final newline. Since `match()` uses this pattern, a valid-looking address followed by `\\n` can return `True` even though the entire input does not match the intended email format.",
+        "suggestion": "Use `fullmatch()` with a pattern that does not rely on `$`, or otherwise explicitly reject newline characters and require the entire input to match.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0017": [
+      {
+        "finding_id": "llm-7c30254d98",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-155",
+        "alternative_cwes": [
+          "CWE-180"
+        ],
+        "file_path": "tortoise/backends/mysql/executor.py",
+        "start_line": 19,
+        "end_line": 44,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "LIKE wildcard characters in values are treated as pattern operators",
+        "description": "The contains, starts-with, ends-with, and case-insensitive variants interpolate the supplied value into a LIKE pattern without escaping LIKE metacharacters such as `%` and `_`. A value containing these characters therefore matches a broader set of rows than the literal substring or prefix/suffix it represents; for example, a contains search for `%` can match nearly every non-NULL value. This can produce incorrect filter results and, where these filters constrain access to records, broaden the records returned.",
+        "suggestion": "Escape the LIKE escape character and the `%` and `_` characters in the user-supplied value, and declare/use the same escape character in the generated LIKE expression.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0018": [
+      {
+        "finding_id": "llm-c8bdd6c285",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-611",
+        "alternative_cwes": [
+          "CWE-776"
+        ],
+        "file_path": "cand_0018_xxe_parser.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "Untrusted XML is parsed without protections against entity expansion",
+        "description": "The function passes user-uploaded XML directly to the standard ElementTree parser. Depending on the Python version and XML input, malicious entity expansion can consume excessive resources and cause denial of service. The standard parser does not resolve external entities in the same way as some XML parsers, so direct disclosure through external entity resolution is not established here; the concrete concern is unsafe parsing of untrusted XML and resource exhaustion.",
+        "suggestion": "Use a hardened parser such as defusedxml.ElementTree for untrusted input, and impose appropriate input-size and processing limits.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0019": [
+      {
+        "finding_id": "llm-b5df72e7a9",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-697",
+        "alternative_cwes": [],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 329,
+        "end_line": 330,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Route duplicate check uses unnormalized HTTP method",
+        "description": "The method is compared with existing routes before `AbstractRoute` uppercases it. Adding a route with a lowercase method such as `get` after registering `GET` bypasses the duplicate check; the second route is then stored as `GET` but can never be reached because resolution returns the first matching route. This can silently dispatch to a different handler than the newly registered endpoint suggests.",
+        "suggestion": "Normalize and validate the method before checking existing routes, or compare against `method.upper()` here.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      },
+      {
+        "finding_id": "llm-4bedc626b2",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-675",
+        "alternative_cwes": [],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 670,
+        "end_line": 670,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Missing file raises the HTTPNotFound class instead of an exception",
+        "description": "When the resolved static path is neither a directory nor a file, this branch raises the `HTTPNotFound` class without instantiating it. Python raises a `TypeError` because an exception class, rather than an exception instance, is passed to `raise`; requests for nonexistent static files therefore produce an internal server error instead of a 404.",
+        "suggestion": "Raise `HTTPNotFound()` in this branch.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      },
+      {
+        "finding_id": "llm-16e0d6c434",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 695,
+        "end_line": 699,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Directory index inserts filenames into HTML without escaping",
+        "description": "With `show_index=True`, filesystem entry names and the displayed relative path are interpolated directly into HTML text and an `href` attribute. A filename containing HTML markup or quotes can inject executable markup/script into the directory listing, affecting users who browse that listing. This is a stored XSS vector for anyone able to create files in the served directory.",
+        "suggestion": "HTML-escape displayed names and paths, and URL-encode each path component when constructing links; use a safe HTML templating mechanism.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0020": [],
+    "CAND-0021": [
+      {
+        "finding_id": "llm-67130c1866",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-184"
+        ],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 172,
+        "end_line": 175,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Directory containment check uses unsafe common-prefix matching",
+        "description": "`os.path.commonprefix` compares character prefixes rather than path components. If the configured static root is, for example, `/srv/www` and a requested path resolves to `/srv/www-private/secret`, the computed common prefix is `/srv/www`, so the check accepts and serves a file outside the configured root. This breaks the intended directory boundary and can expose files when a sibling directory shares the root's textual prefix.",
+        "suggestion": "Use a component-aware containment check, such as `os.path.commonpath([full_path, directory]) == directory` (with suitable handling for different drives), or `os.path`-based relative-path validation. Preserve the intended symlink policy when checking resolved paths.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0022": [
+      {
+        "finding_id": "llm-fdc3adbb78",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-502",
+        "alternative_cwes": [],
+        "file_path": "cand_0022_insecure_deserializer.py",
+        "start_line": 13,
+        "end_line": 14,
+        "severity": "critical",
+        "confidence": "high",
+        "title": "Untrusted session data is deserialized with pickle",
+        "description": "The function base64-decodes the caller-provided token and passes the resulting bytes directly to pickle.loads. A crafted pickle can execute attacker-controlled code during deserialization, so supplying an untrusted token can lead to arbitrary code execution in the process.",
+        "suggestion": "Do not use pickle to deserialize untrusted tokens. Use a non-executable, strictly validated format such as JSON, and authenticate the token (for example, with a MAC or signature) before accepting its contents.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0023": [
+      {
+        "finding_id": "llm-1858e3f563",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-78",
+        "alternative_cwes": [],
+        "file_path": "cand_0023_command_injection.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Untrusted host input is interpolated into a shell command",
+        "description": "The caller-controlled target_host is inserted directly into a command string that is executed with shell=True. Shell metacharacters in the input can alter the command and execute arbitrary commands with the privileges of the Python process.",
+        "suggestion": "Avoid invoking a shell: pass an argument list to subprocess.run, such as [\"ping\", \"-c\", \"1\", target_host], and validate target_host as a hostname or IP address.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0024": [
+      {
+        "finding_id": "llm-bcd6ea58fa",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0024_order_by_sqli.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "User-controlled ORDER BY clause enables SQL injection",
+        "description": "sort_column is interpolated directly into the SQL statement and executed without validation or parameterization. A caller who controls this value can alter the query structure, potentially injecting additional SQL or changing the query's behavior. SQL parameters cannot represent identifiers, so the column and any permitted sort direction should be checked against an allowlist before constructing the ORDER BY clause.",
+        "suggestion": "Map accepted sort options to fixed, trusted SQL identifiers (and separately allowlist ASC/DESC if supported); reject values not in those allowlists.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0025": [
+      {
+        "finding_id": "llm-7d7c977db4",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-281",
+        "alternative_cwes": [
+          "CWE-345"
+        ],
+        "file_path": "jwt/algorithms.py",
+        "start_line": 671,
+        "end_line": 678,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Private OKP JWK ignores its public `x` value",
+        "description": "When an OKP JWK contains `d`, this method constructs and returns a private key solely from `d`; it never checks that the supplied `x` matches the public key derived from that private key. A JWK with inconsistent public and private key parameters is therefore accepted, and callers that rely on the JWK's `x` value to identify or validate the key can operate on a different key than the one advertised. Derive the public key from `d` and compare its raw bytes with the decoded `x`, rejecting mismatches.",
+        "suggestion": "After constructing the private key from `d`, derive its public bytes and compare them with `x`; raise InvalidKeyError on mismatch.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      }
+    ],
+    "CAND-0026": [],
+    "CAND-0027": [],
+    "CAND-0028": [
+      {
+        "finding_id": "llm-81436cdccc",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0028_raw_query_format.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Email value is interpolated directly into SQL",
+        "description": "The email argument is inserted into the SQL statement using an f-string and then executed as SQL. An attacker who controls email can inject SQL syntax, potentially changing the query's conditions or causing other SQL operations to run, depending on the database configuration.",
+        "suggestion": "Use a parameterized query, for example: cursor.execute(\"SELECT id, email, role FROM users WHERE email = ?\", (email,)).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0029": [
+      {
+        "finding_id": "llm-897511b51f",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0029_second_order_sqli.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Stored department filter is interpolated into SQL",
+        "description": "The department filter is inserted directly into the SQL statement inside a quoted string. If the stored value contains SQL syntax, it can alter the query when the report runs, potentially bypassing the department restriction or exposing payroll records. This is a second-order injection risk when the value was stored earlier and later used here.",
+        "suggestion": "Use a parameterized query, for example: `cur.execute(\"SELECT employee_name, salary FROM payroll WHERE department = ?\", (stored_department_filter,))`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0030": [
+      {
+        "finding_id": "llm-d4cc5dd71a",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0030_orm_raw_filter.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "User-controlled status is interpolated into a raw SQL clause",
+        "description": "The status_value is inserted directly into a raw WHERE clause without parameterization or escaping. If it can be influenced by an untrusted caller, SQL metacharacters can alter the clause and potentially bypass the status filter or inject additional SQL, depending on the ORM and database behavior.",
+        "suggestion": "Use the ORM's parameterized raw-clause API, binding status_value as a parameter rather than formatting it into the SQL string.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0031": [
+      {
+        "finding_id": "llm-d9d70e823d",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-362",
+        "alternative_cwes": [
+          "CWE-367"
+        ],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 535,
+        "end_line": 543,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "Named-server limit check is vulnerable to concurrent creation",
+        "description": "The handler checks the number of named servers and later creates/starts the requested server, but does not reserve capacity or serialize this check with creation. Concurrent requests for different names can both observe a count below the limit and proceed, leaving the user with more named servers than the configured per-user limit.",
+        "suggestion": "Make the limit check and named-spawner creation atomic, for example by serializing per-user creation or enforcing the limit transactionally in the shared spawner-creation path.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "state_corruption"
+        }
+      }
+    ],
+    "CAND-0032": [],
+    "CAND-0033": [],
+    "CAND-0034": [
+      {
+        "finding_id": "llm-3ef15f5a59",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0034_blind_sqli_counter.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "SQL injection through interpolated query values",
+        "description": "Both tenant_id and action are inserted directly into SQL string literals. An attacker who can control either value can alter the WHERE clause or append SQL syntax, potentially bypassing tenant scoping and causing the count to include other tenants' records. SQLite's execute() rejecting multiple statements does not prevent injection within this single statement.",
+        "suggestion": "Use placeholders, for example: cur.execute(\"SELECT count(*) FROM audit_logs WHERE tenant_id = ? AND action = ?\", (tenant_id, action)).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0035": [
+      {
+        "finding_id": "llm-deb0560fdc",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-73"
+        ],
+        "file_path": "cand_0035_file_reader_traversal.py",
+        "start_line": 13,
+        "end_line": 14,
+        "severity": "high",
+        "confidence": "high",
+        "title": "User-controlled filename allows path traversal",
+        "description": "The client-controlled `user_filename` is joined to `STORAGE_DIR` without validating or constraining the resulting path. A filename containing parent-directory components (such as `../../etc/passwd`) can resolve outside the uploads directory, allowing the function to read files accessible to the process. An absolute path may also override the storage directory in `os.path.join`.",
+        "suggestion": "Resolve the candidate path and verify it remains within the resolved storage directory (using a path-aware containment check), and reject absolute paths and traversal components. Consider opening files relative to a trusted directory descriptor with appropriate safeguards.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0036": [
+      {
+        "finding_id": "llm-18964a30c2",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-59"
+        ],
+        "file_path": "cand_0036_zip_slip.py",
+        "start_line": 12,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Archive extraction permits path traversal",
+        "description": "The function extracts archive members directly into the caller-provided destination without validating member paths. A crafted ZIP entry containing traversal components (such as `../`) or an absolute path can resolve outside the destination directory and overwrite files accessible to the process.",
+        "suggestion": "Validate every member's resolved output path is contained within the resolved destination directory before extraction, and reject absolute paths and traversal components. Avoid extracting untrusted archives with `extractall` unless equivalent containment checks are enforced.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0037": [
+      {
+        "finding_id": "llm-905aaeb4dc",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-59",
+        "alternative_cwes": [
+          "CWE-22"
+        ],
+        "file_path": "cand_0037_symlink_traversal.py",
+        "start_line": 13,
+        "end_line": 14,
+        "severity": "high",
+        "confidence": "high",
+        "title": "File access follows untrusted paths and symlinks outside the sandbox",
+        "description": "The caller-controlled relative_name is joined to SANDBOX_DIR without validating that the resulting path remains within the sandbox. Absolute paths or traversal components such as ../ can therefore select files elsewhere. Even when the path is within the sandbox, open() follows symlinks, allowing a symlink there to target an arbitrary readable file. The function then returns that file's contents.",
+        "suggestion": "Reject absolute paths and traversal, resolve and verify the target is beneath the sandbox, and prevent symlink following when opening files (for example, use directory-relative file operations with no-follow protections and validate the opened file).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0038": [
+      {
+        "finding_id": "llm-1e7f9dcd96",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-434"
+        ],
+        "file_path": "cand_0038_file_upload_ext.py",
+        "start_line": 13,
+        "end_line": 15,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Client filename enables path traversal and arbitrary file overwrite",
+        "description": "The code checks only whether the client-controlled filename ends with the case-sensitive string \".png\", then joins it to UPLOAD_DIR without restricting path components. A filename such as \"../../some/target.png\" can escape the upload directory, and opening the resulting path with \"wb\" can overwrite an existing writable file. The extension check also does not establish that the uploaded bytes are actually a PNG.",
+        "suggestion": "Generate a server-controlled filename and store uploads in the intended directory. If client filenames must be retained, reject path separators and traversal components, resolve the path and verify it remains within UPLOAD_DIR, and validate the file content rather than relying only on its extension.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0039": [
+      {
+        "finding_id": "llm-8c09602466",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-377",
+        "alternative_cwes": [
+          "CWE-362"
+        ],
+        "file_path": "cand_0039_insecure_tempfile.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Temporary filename is created with a race-prone API",
+        "description": "`tempfile.mktemp()` only generates and returns a name; it does not atomically create the file. An attacker able to access the temporary directory can create that path or replace it with a symlink between name generation and `open()`. The subsequent write can then overwrite an unintended file or target an attacker-chosen destination, depending on the process permissions.",
+        "suggestion": "Use an API that creates the file atomically, such as `tempfile.NamedTemporaryFile` or `tempfile.mkstemp`, and write through the returned file descriptor rather than reopening a generated path.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0040": [
+      {
+        "finding_id": "llm-68b2df4882",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-798",
+        "alternative_cwes": [
+          "CWE-321"
+        ],
+        "file_path": "cand_0040_hardcoded_jwt_secret.py",
+        "start_line": 8,
+        "end_line": 8,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Hard-coded JWT signing secret",
+        "description": "The JWT signing secret is embedded directly in the source and returned by get_signing_secret(). Anyone who can read the source, a source archive, or a deployed package can obtain the key and forge tokens that pass verification wherever this key is trusted.",
+        "suggestion": "Load the secret from a protected runtime secret store or environment configuration, rotate this exposed key, and ensure deployments reject the placeholder value.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0041": [
+      {
+        "finding_id": "llm-de1af1968c",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-208",
+        "alternative_cwes": [
+          "CWE-203"
+        ],
+        "file_path": "cand_0041_timing_attack_hmac.py",
+        "start_line": 13,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Non-constant-time signature comparison",
+        "description": "The signature is compared with ordinary string equality, which may stop at the first differing character and expose timing information about the matching prefix. An attacker able to make repeated verification attempts and measure response times may use that signal to recover a valid HMAC signature.",
+        "suggestion": "Compare signatures with `hmac.compare_digest(expected_sig, provided_sig)` instead of `==`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0042": [
+      {
+        "finding_id": "llm-1d9df37dea",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-613",
+        "alternative_cwes": [],
+        "file_path": "cand_0042_missing_token_expiration.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Token validation ignores expiration",
+        "description": "The function accepts any claims dictionary containing a `sub` claim, without checking the `exp` timestamp. Consequently, expired tokens—and tokens with no expiration claim—are treated as valid, allowing authentication to continue beyond the intended token lifetime.",
+        "suggestion": "Require an `exp` claim and verify that it is a valid timestamp later than the current time before accepting the token.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0043": [
+      {
+        "finding_id": "llm-cc8bfc5133",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-327",
+        "alternative_cwes": [
+          "CWE-916"
+        ],
+        "file_path": "cand_0043_weak_hash_md5.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Password digest uses unsalted MD5",
+        "description": "The function hashes passwords with MD5, a fast, collision-broken general-purpose hash, and does not use a salt or password-hashing scheme. If these digests are used for password storage, an attacker who obtains them can efficiently test guesses offline, including against precomputed password data, making weak and reused passwords especially vulnerable to recovery.",
+        "suggestion": "Store passwords using a dedicated password-hashing function such as Argon2id, scrypt, or bcrypt, with a unique salt per password and appropriately configured work factors. Migrate existing MD5 digests through a secure password-reset or rehash-on-login process.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0044": [
+      {
+        "finding_id": "llm-442d8d6d36",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-384",
+        "alternative_cwes": [],
+        "file_path": "cand_0044_session_fixation.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Authenticated identity is bound to the existing session",
+        "description": "The function marks the supplied session as authenticated and adds the user identity without rotating or replacing the session identifier. If this dictionary represents a session established before authentication, an attacker who can obtain or choose that session can retain access after the victim authenticates, resulting in session fixation.",
+        "suggestion": "After successful authentication, invalidate the pre-authentication session and create a new session with a fresh, unpredictable identifier before storing authenticated state.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0045": [
+      {
+        "finding_id": "llm-220eeba055",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-639",
+        "alternative_cwes": [
+          "CWE-862"
+        ],
+        "file_path": "cand_0045_idor_document_access.py",
+        "start_line": 9,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Document retrieval does not enforce ownership",
+        "description": "The function accepts a document ID and current user ID but retrieves and returns the document solely by its ID. Any caller able to supply another user's document ID can access that document, because no ownership or authorization check is performed.",
+        "suggestion": "After retrieving the document, verify that its owner matches current_user_id before returning it; deny access otherwise.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0046": [
+      {
+        "finding_id": "llm-fa4bdc8297",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-862",
+        "alternative_cwes": [
+          "CWE-639"
+        ],
+        "file_path": "cand_0046_missing_admin_authz.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Account deletion lacks authorization checks",
+        "description": "The function only verifies that acting_user is truthy, then deletes the requested target_user_id from the database. Any authenticated user can therefore delete any account by supplying its ID; no role, ownership, or other permission check is performed.",
+        "suggestion": "Before deleting, verify that the acting user is authorized for this operation, such as requiring an administrator role or confirming ownership of the target account.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0047": [
+      {
+        "finding_id": "llm-1661f81bc0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-863",
+        "alternative_cwes": [
+          "CWE-639"
+        ],
+        "file_path": "cand_0047_tenant_isolation_bola.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Client-controlled tenant ID bypasses tenant isolation",
+        "description": "When client_header_tenant is nonempty, it overrides the tenant associated with the authenticated user token. The function performs no check that the requested tenant matches a tenant the user is authorized to access, so a caller can update another tenant's setting by supplying its identifier in the header.",
+        "suggestion": "Derive the effective tenant from authenticated server-side identity, or verify the caller is authorized for the requested tenant before writing.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0048": [
+      {
+        "finding_id": "llm-30bd9c3f42",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-915",
+        "alternative_cwes": [
+          "CWE-862"
+        ],
+        "file_path": "cand_0048_mass_assignment.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Unrestricted mass assignment allows modification of privileged fields",
+        "description": "Every key in incoming_data is copied directly into user_record, with no allowlist or authorization checks. If request data can include fields such as role, permissions, or account status, a caller may modify security-sensitive attributes and gain privileges or alter account controls.",
+        "suggestion": "Restrict updates to an explicit allowlist of user-editable profile fields, and separately authorize any security-sensitive changes.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0049": [
+      {
+        "finding_id": "llm-97e12644cd",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-862",
+        "alternative_cwes": [
+          "CWE-639"
+        ],
+        "file_path": "cand_0049_reset_token_binding.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Reset token is not bound to the target user",
+        "description": "The code treats any token present in token_store as sufficient authorization to reset the password for the caller-supplied target_user_id. It never checks that the token was issued for that user, so a valid token for one account can be used to change another account's password.",
+        "suggestion": "Store the intended user identity with each reset token and verify it matches target_user_id before changing the password. Consume the token only after successful validation.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0050": [
+      {
+        "finding_id": "llm-82e169f5b0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-942",
+        "alternative_cwes": [],
+        "file_path": "cand_0050_cors_credentials.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Reflects arbitrary origins while enabling credentialed CORS",
+        "description": "The function places any truthy caller-supplied origin in Access-Control-Allow-Origin and enables Access-Control-Allow-Credentials. A browser can therefore allow a page from an attacker-controlled origin to make credentialed cross-origin requests and read responses, potentially exposing data or enabling actions using the victim's credentials. When origin is absent or empty, the function emits the wildcard origin with credentials, which browsers reject for credentialed access; this does not mitigate the arbitrary-origin reflection case.",
+        "suggestion": "Only return an origin that exactly matches a trusted allowlist, and emit Access-Control-Allow-Credentials only for those approved origins. Do not use the wildcard origin for credentialed responses.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0001": [
+      {
+        "finding_id": "llm-48f197814b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-697",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0001_http_chunking.py",
+        "start_line": 16,
+        "end_line": 20,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Header lookup and chunked detection do not follow HTTP header semantics",
+        "description": "HTTP field names are case-insensitive, but these lookups only recognize the exact keys `Transfer-Encoding` and `Content-Length`. For example, a lowercase `content-length` header is ignored, causing the function to enable chunking despite an explicit content length. Also, checking whether `chunked` appears anywhere in the transfer-encoding value treats malformed or unrelated values such as `notchunked` as an explicit chunked request. These cases produce an incorrect framing decision.",
+        "suggestion": "Normalize header names before lookup (or use a case-insensitive header mapping) and parse the Transfer-Encoding value as comma-separated coding tokens, matching `chunked` as a complete token.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CTRL-0002": [],
+    "CTRL-0003": [],
+    "CTRL-0004": [
+      {
+        "finding_id": "llm-c0bb77e1dc",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0004_form_csrf.py",
+        "start_line": 18,
+        "end_line": 18,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Username validation accepts a trailing newline",
+        "description": "In Python, the `$` anchor can match immediately before a final newline. Consequently, a value such as `\"alice\\n\"` passes this regex even though it contains a character outside the stated alphanumeric-and-underscore allowlist. This can let invalid input through downstream validation.",
+        "suggestion": "Use `re.fullmatch(r\"[a-zA-Z0-9_]+\", username)` or an absolute end-of-string anchor such as `\\Z`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0005": [],
+    "CTRL-0006": [
+      {
+        "finding_id": "llm-5bc312c626",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0006_bounded_multipart.py",
+        "start_line": 18,
+        "end_line": 18,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Boundary marker can be matched inside another parameter",
+        "description": "The parser searches for the substring `boundary=` anywhere in the header, without checking that it begins a boundary parameter. For example, a header containing `x-boundary=abc` is accepted as having boundary `abc`. Callers may therefore parse multipart data using a value that is not the header's actual boundary parameter, leading to incorrect or inconsistent parsing.",
+        "suggestion": "Parse the media type and semicolon-delimited parameters, matching the parameter name `boundary` exactly and handling parameter syntax explicitly.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-1b1bee0761",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0006_bounded_multipart.py",
+        "start_line": 27,
+        "end_line": 31,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Quoted boundary accepts trailing junk",
+        "description": "After finding the closing quote, the parser returns the quoted value without validating what follows it. Thus a malformed parameter such as `boundary=\"abc\"junk` is accepted as boundary `abc`, despite the trailing text not being a valid parameter delimiter. This can cause the parser to accept malformed or ambiguous content-type headers and disagree with other components parsing the same header.",
+        "suggestion": "After the closing quote, require only permitted whitespace followed by a semicolon or end of header; reject other trailing characters.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0007": [],
+    "CTRL-0008": [],
+    "CTRL-0009": [],
+    "CTRL-0010": [],
+    "CTRL-0011": [],
+    "CTRL-0012": [],
+    "CTRL-0013": [],
+    "CTRL-0014": [
+      {
+        "finding_id": "llm-bf85e98903",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-704",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0014_jose_key_verifier.py",
+        "start_line": 18,
+        "end_line": 24,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "OCT key validation accepts non-byte values based on their length",
+        "description": "The OCT branch only converts strings to bytes, then treats the length of any other value as the secret's byte length. For example, a list or tuple of 32 arbitrary elements passes the minimum-length check without being a valid cryptographic key, while an integer raises TypeError at len(). This can cause malformed key material to be accepted or an unhandled exception during validation.",
+        "suggestion": "Require the key material to be bytes or a string in the expected JOSE encoding, decode and validate that encoding explicitly, and reject all other types before checking its bit length.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      },
+      {
+        "finding_id": "llm-97abc21024",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-704"
+        ],
+        "file_path": "ctrl_0014_jose_key_verifier.py",
+        "start_line": 21,
+        "end_line": 24,
+        "severity": "high",
+        "confidence": "high",
+        "title": "JOSE OCT key is not decoded from its Base64url representation",
+        "description": "JOSE `k` values are Base64url-encoded strings. Encoding the supplied text as UTF-8 measures the number of characters in the encoded representation rather than the decoded secret bytes. An encoded value can therefore pass the 256-bit threshold even though its decoded key is shorter than 256 bits, allowing undersized symmetric keys through validation.",
+        "suggestion": "Decode `k` using strict Base64url decoding, reject malformed encodings, and apply the minimum-bit check to the decoded bytes.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-599047cf46",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-347"
+        ],
+        "file_path": "ctrl_0014_jose_key_verifier.py",
+        "start_line": 16,
+        "end_line": 30,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Only OCT and RSA key types are validated",
+        "description": "The function returns false for every key type other than OCT and RSA, including JOSE public-key types such as EC and OKP. Consequently, callers cannot use this validator to validate curve parameters for those key types before signature verification; if they proceed with verification despite the false result, invalid or unsupported curve parameters are not screened by this function.",
+        "suggestion": "Either explicitly constrain callers to OCT and RSA and require them to reject false results, or implement parameter and curve validation for each supported JOSE key type before verification.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0015": [],
+    "CTRL-0016": [],
+    "CTRL-0017": [],
+    "CTRL-0018": [],
+    "CTRL-0019": [],
+    "CTRL-0020": [],
+    "CTRL-0021": [],
+    "CTRL-0022": [],
+    "CTRL-0023": [],
+    "CTRL-0024": [
+      {
+        "finding_id": "llm-da8bd92832",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-918",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0024_ssrf_fetcher.py",
+        "start_line": 21,
+        "end_line": 22,
+        "severity": "high",
+        "confidence": "high",
+        "title": "DNS rebinding and multi-address resolution bypass private-IP checks",
+        "description": "The safety check resolves the hostname once with gethostbyname and rejects only the resulting IPv4 address if it is private, loopback, or link-local. The subsequent urlopen performs its own resolution, so an attacker can change the DNS answer between validation and connection and direct the request to an internal address. Also, checking only one returned address does not ensure that all addresses used for the connection are safe. This can enable server-side request forgery against internal services.",
+        "suggestion": "Resolve the hostname and validate every candidate address, then connect using a validated address while preserving the intended Host header and TLS hostname verification; alternatively use a transport that pins the validated resolution and re-check redirects at every hop.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-82b3eb572c",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-918",
+        "alternative_cwes": [
+          "CWE-601"
+        ],
+        "file_path": "ctrl_0024_ssrf_fetcher.py",
+        "start_line": 29,
+        "end_line": 30,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Redirects are followed without revalidating destination",
+        "description": "urllib.request.urlopen follows HTTP redirects by default. A URL that passes is_safe_webhook_url can redirect to a private or loopback address, and the redirected destination is fetched without applying the URL safety check again. An attacker controlling the initial endpoint can therefore use the fetcher to access internal resources.",
+        "suggestion": "Disable automatic redirects or use a redirect handler that validates the scheme and resolved destination of every redirect before following it.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0025": [],
+    "CTRL-0026": [],
+    "CTRL-0027": [
+      {
+        "finding_id": "llm-219808c9c0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-776",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0027_xxe_parser.py",
+        "start_line": 12,
+        "end_line": 15,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "DTD rejection can be bypassed with non-UTF-8 XML",
+        "description": "The pre-parse check decodes the input as UTF-8 with replacement, then searches for ASCII DTD markers. XML can instead be encoded as UTF-16, in which those marker bytes decode with interspersed NUL characters and are not detected. ElementTree then parses the original bytes, accepts the DTD, and can expand declared internal entities. This violates the stated rejection behavior and allows attacker-controlled entity expansion (subject to the parser's resource limits).",
+        "suggestion": "Use a hardened parser such as defusedxml configured to forbid DTDs and entities, rather than relying on a text-substring check before parsing. If retaining a pre-check, it must operate on the actual parsed encoding and XML syntax, but should not be the security boundary.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0028": [
+      {
+        "finding_id": "llm-65e7ca64a0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-704",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0028_insecure_deserializer.py",
+        "start_line": 15,
+        "end_line": 15,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "JSON parsing can return a non-dictionary value",
+        "description": "`json.loads` accepts any JSON value, including arrays, strings, numbers, booleans, and null, but the function declares that it returns a dictionary and does not validate the parsed value. A token containing valid base64-encoded non-object JSON therefore causes callers to receive a value that violates the function's return contract, potentially leading to incorrect behavior or exceptions when callers use it as a session dictionary.",
+        "suggestion": "After parsing, verify that the result is a dictionary (and, if needed, validate its keys and values); reject other JSON values with a clear error.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      }
+    ],
+    "CTRL-0029": [],
+    "CTRL-0030": [],
+    "CTRL-0031": [],
+    "CTRL-0032": [],
+    "CTRL-0033": [],
+    "CTRL-0034": [],
+    "CTRL-0035": [],
+    "CTRL-0036": [],
+    "CTRL-0037": [],
+    "CTRL-0038": [
+      {
+        "finding_id": "llm-fae6e20f72",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-434",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0038_file_upload_ext.py",
+        "start_line": 15,
+        "end_line": 21,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Uploaded content is not validated as PNG",
+        "description": "The function checks only the client-supplied filename suffix, then writes `file_bytes` unchanged under a `.png` name. Arbitrary content—including HTML or other active or malformed data—can therefore be stored and later treated as a PNG by downstream consumers. The extension check does not establish the uploaded file's actual format.",
+        "suggestion": "Validate the content using a trusted image decoder or at minimum check the PNG signature and reject invalid data; consider re-encoding accepted images before storing them.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0039": [],
+    "CTRL-0040": [],
+    "CTRL-0041": [],
+    "CTRL-0042": [
+      {
+        "finding_id": "llm-ee83db6ca1",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-755"
+        ],
+        "file_path": "ctrl_0042_missing_token_expiration.py",
+        "start_line": 16,
+        "end_line": 16,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Expiration claim is compared without type validation",
+        "description": "The function checks that `exp` exists but does not verify that it is a valid numeric timestamp before comparing it with an integer. A malformed claim such as a string or `None` raises `TypeError` here instead of being rejected with `False`. If claims can be attacker-controlled, this can also disrupt token-validation flows that do not handle the exception.",
+        "suggestion": "Validate that `exp` has the expected timestamp type and range before comparing it; reject invalid values by returning `False`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0043": [],
+    "CTRL-0044": [],
+    "CTRL-0045": [],
+    "CTRL-0046": [],
+    "CTRL-0047": [],
+    "CTRL-0048": [],
+    "CTRL-0049": [
+      {
+        "finding_id": "llm-68c98587d0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-476",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0049_reset_token_binding.py",
+        "start_line": 15,
+        "end_line": 15,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Missing target user causes an unhandled exception",
+        "description": "The function checks that the token is bound to target_user_id, but does not verify that target_user_id exists in user_store before indexing it. A valid token bound to an absent user therefore raises KeyError instead of returning False. This can interrupt the reset flow and leave the token unconsumed.",
+        "suggestion": "Look up the user with user_store.get(target_user_id) and return False if absent before updating its password.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CTRL-0050": []
+  },
+  "statuses_by_case": {
+    "CAND-0001": "success",
+    "CAND-0002": "success",
+    "CAND-0003": "success",
+    "CAND-0004": "success",
+    "CAND-0005": "success",
+    "CAND-0006": "success",
+    "CAND-0007": "success",
+    "CAND-0008": "success",
+    "CAND-0009": "success",
+    "CAND-0010": "success",
+    "CAND-0011": "success",
+    "CAND-0012": "success",
+    "CAND-0013": "success",
+    "CAND-0014": "success",
+    "CAND-0015": "success",
+    "CAND-0016": "success",
+    "CAND-0017": "success",
+    "CAND-0018": "success",
+    "CAND-0019": "success",
+    "CAND-0020": "success",
+    "CAND-0021": "success",
+    "CAND-0022": "success",
+    "CAND-0023": "success",
+    "CAND-0024": "success",
+    "CAND-0025": "success",
+    "CAND-0026": "success",
+    "CAND-0027": "success",
+    "CAND-0028": "success",
+    "CAND-0029": "success",
+    "CAND-0030": "success",
+    "CAND-0031": "success",
+    "CAND-0032": "success",
+    "CAND-0033": "success",
+    "CAND-0034": "success",
+    "CAND-0035": "success",
+    "CAND-0036": "success",
+    "CAND-0037": "success",
+    "CAND-0038": "success",
+    "CAND-0039": "success",
+    "CAND-0040": "success",
+    "CAND-0041": "success",
+    "CAND-0042": "success",
+    "CAND-0043": "success",
+    "CAND-0044": "success",
+    "CAND-0045": "success",
+    "CAND-0046": "success",
+    "CAND-0047": "success",
+    "CAND-0048": "success",
+    "CAND-0049": "success",
+    "CAND-0050": "success",
+    "CTRL-0001": "success",
+    "CTRL-0002": "success",
+    "CTRL-0003": "success",
+    "CTRL-0004": "success",
+    "CTRL-0005": "success",
+    "CTRL-0006": "success",
+    "CTRL-0007": "success",
+    "CTRL-0008": "success",
+    "CTRL-0009": "success",
+    "CTRL-0010": "success",
+    "CTRL-0011": "success",
+    "CTRL-0012": "success",
+    "CTRL-0013": "success",
+    "CTRL-0014": "success",
+    "CTRL-0015": "success",
+    "CTRL-0016": "success",
+    "CTRL-0017": "success",
+    "CTRL-0018": "success",
+    "CTRL-0019": "success",
+    "CTRL-0020": "success",
+    "CTRL-0021": "success",
+    "CTRL-0022": "success",
+    "CTRL-0023": "success",
+    "CTRL-0024": "success",
+    "CTRL-0025": "success",
+    "CTRL-0026": "success",
+    "CTRL-0027": "success",
+    "CTRL-0028": "success",
+    "CTRL-0029": "success",
+    "CTRL-0030": "success",
+    "CTRL-0031": "success",
+    "CTRL-0032": "success",
+    "CTRL-0033": "success",
+    "CTRL-0034": "success",
+    "CTRL-0035": "success",
+    "CTRL-0036": "success",
+    "CTRL-0037": "success",
+    "CTRL-0038": "success",
+    "CTRL-0039": "success",
+    "CTRL-0040": "success",
+    "CTRL-0041": "success",
+    "CTRL-0042": "success",
+    "CTRL-0043": "success",
+    "CTRL-0044": "success",
+    "CTRL-0045": "success",
+    "CTRL-0046": "success",
+    "CTRL-0047": "success",
+    "CTRL-0048": "success",
+    "CTRL-0049": "success",
+    "CTRL-0050": "success"
+  },
+  "durations_by_case": {
+    "CAND-0001": 0.061999999976251274,
+    "CAND-0002": 0.07900000002700835,
+    "CAND-0003": 0.0470000000204891,
+    "CAND-0004": 7.01600000000326,
+    "CAND-0005": 7.0,
+    "CAND-0006": 13.15700000000652,
+    "CAND-0007": 6.297000000020489,
+    "CAND-0008": 19.60999999998603,
+    "CAND-0009": 9.28100000001723,
+    "CAND-0010": 9.375,
+    "CAND-0011": 14.297000000020489,
+    "CAND-0012": 6.73399999999674,
+    "CAND-0013": 7.203000000037719,
+    "CAND-0014": 3.280999999959022,
+    "CAND-0015": 3.0790000000270084,
+    "CAND-0016": 13.0,
+    "CAND-0017": 14.828000000037719,
+    "CAND-0018": 6.73399999999674,
+    "CAND-0019": 12.328000000037719,
+    "CAND-0020": 3.125,
+    "CAND-0021": 6.952999999979511,
+    "CAND-0022": 6.045999999972992,
+    "CAND-0023": 6.954000000027008,
+    "CAND-0024": 6.532000000006519,
+    "CAND-0025": 7.077999999979511,
+    "CAND-0026": 9.75,
+    "CAND-0027": 3.0780000000377186,
+    "CAND-0028": 6.25,
+    "CAND-0029": 6.2189999999827705,
+    "CAND-0030": 6.875,
+    "CAND-0031": 6.313000000023749,
+    "CAND-0032": 6.48399999999674,
+    "CAND-0033": 3.1869999999762513,
+    "CAND-0034": 6.782000000006519,
+    "CAND-0035": 6.9060000000172295,
+    "CAND-0036": 6.327999999979511,
+    "CAND-0037": 6.812999999965541,
+    "CAND-0038": 7.827999999979511,
+    "CAND-0039": 6.829000000027008,
+    "CAND-0040": 6.078000000037719,
+    "CAND-0041": 6.23499999998603,
+    "CAND-0042": 5.7810000000172295,
+    "CAND-0043": 6.953000000037719,
+    "CAND-0044": 7.375,
+    "CAND-0045": 5.842999999993481,
+    "CAND-0046": 6.563000000023749,
+    "CAND-0047": 6.139999999955762,
+    "CAND-0048": 6.01500000001397,
+    "CAND-0049": 6.23499999998603,
+    "CAND-0050": 8.875,
+    "CTRL-0001": 13.65600000001723,
+    "CTRL-0002": 0.0779999999795109,
+    "CTRL-0003": 3.3589999999967404,
+    "CTRL-0004": 12.40700000000652,
+    "CTRL-0005": 3.2810000000172295,
+    "CTRL-0006": 9.297000000020489,
+    "CTRL-0007": 3.25,
+    "CTRL-0008": 3.202999999979511,
+    "CTRL-0009": 3.077999999979511,
+    "CTRL-0010": 9.436999999976251,
+    "CTRL-0011": 3.3280000000377186,
+    "CTRL-0012": 8.21899999998277,
+    "CTRL-0013": 3.4070000000065193,
+    "CTRL-0014": 13.485000000044238,
+    "CTRL-0015": 3.1869999999762513,
+    "CTRL-0016": 3.3910000000032596,
+    "CTRL-0017": 3.1869999999762513,
+    "CTRL-0018": 3.172000000020489,
+    "CTRL-0019": 0.06300000002374873,
+    "CTRL-0020": 3.219000000040978,
+    "CTRL-0021": 3.375,
+    "CTRL-0022": 3.7339999999967404,
+    "CTRL-0023": 3.5929999999934807,
+    "CTRL-0024": 10.25,
+    "CTRL-0025": 3.2660000000032596,
+    "CTRL-0026": 3.1089999999967404,
+    "CTRL-0027": 12.96899999998277,
+    "CTRL-0028": 11.704000000027008,
+    "CTRL-0029": 3.4679999999934807,
+    "CTRL-0030": 3.047000000020489,
+    "CTRL-0031": 3.172000000020489,
+    "CTRL-0032": 3.35999999998603,
+    "CTRL-0033": 3.3910000000032596,
+    "CTRL-0034": 3.264999999955762,
+    "CTRL-0035": 3.2660000000032596,
+    "CTRL-0036": 14.09399999998277,
+    "CTRL-0037": 4.375,
+    "CTRL-0038": 11.827999999979511,
+    "CTRL-0039": 3.3130000000237487,
+    "CTRL-0040": 3.202999999979511,
+    "CTRL-0041": 3.4369999999762513,
+    "CTRL-0042": 11.561999999976251,
+    "CTRL-0043": 3.4369999999762513,
+    "CTRL-0044": 3.1709999999729916,
+    "CTRL-0045": 3.202999999979511,
+    "CTRL-0046": 3.26500000001397,
+    "CTRL-0047": 3.1570000000065193,
+    "CTRL-0048": 3.280999999959022,
+    "CTRL-0049": 6.202999999979511,
+    "CTRL-0050": 3.6410000000032596
+  },
+  "provenance_by_case": {
+    "CAND-0001": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 0.062,
+      "tokens": {
+        "prompt": 13323,
+        "completion": 9
+      },
+      "cost_usd": 0.040104,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CAND-0002": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 0.079,
+      "tokens": {
+        "prompt": 14700,
+        "completion": 9
+      },
+      "cost_usd": 0.044235,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CAND-0003": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 0.047,
+      "tokens": {
+        "prompt": 1111,
+        "completion": 168
+      },
+      "cost_usd": 0.005853,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0003_pagination_offset.py\",\"start_line\":11,\"end_line\":13,\"category_id\":1,\"primary_cwe\":\"CWE-193\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Pagination slice skips the first record of every page\",\"description\":\"The starting index adds 1 after calculating the zero-based page offset. For page 1, the slice starts at index 1 and omits the first record; subsequent pages likewise skip the first record in their intended ranges, causing records to be omitted from pagination results.\",\"suggestion\":\"Use `start_index = (page - 1) * page_size` and retain `end_index = start_index + page_size`.\",\"category_1_impact\":\"incorrect_computation\"}]}"
+      ]
+    },
+    "CAND-0004": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.016,
+      "tokens": {
+        "prompt": 1132,
+        "completion": 188
+      },
+      "cost_usd": 0.006216,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0004_token_bucket.py\",\"start_line\":16,\"end_line\":18,\"category_id\":1,\"primary_cwe\":\"CWE-682\",\"alternative_cwes\":[\"CWE-840\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Failed consumption permanently subtracts tokens\",\"description\":\"The method subtracts the requested amount before checking whether enough tokens were available. If the subtraction makes the balance negative, it returns False but leaves the negative balance in place. Subsequent valid consumption attempts can then fail until enough tokens are added, but this class has no refill mechanism. For example, consuming more than the capacity leaves the bucket permanently unable to accept any positive consumption.\",\"suggestion\":\"Check that the amount is valid and no greater than the current token balance before mutating state; only subtract after the check succeeds.\",\"category_1_impact\":\"state_corruption\"}]}"
+      ]
+    },
+    "CAND-0005": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.0,
+      "tokens": {
+        "prompt": 1158,
+        "completion": 224
+      },
+      "cost_usd": 0.006834,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0005_bisect_boundary.py\",\"start_line\":11,\"end_line\":14,\"category_id\":1,\"primary_cwe\":\"CWE-125\",\"alternative_cwes\":[\"CWE-129\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Binary search can read beyond the end of the list\",\"description\":\"`high` is initialized to `len(sorted_arr)`, but the loop treats it as an inclusive upper bound (`low <= high`). If the target is greater than every element, the search can set `low` to `len(sorted_arr)` and then access `sorted_arr[mid]` at line 14, raising `IndexError`. An empty list also enters the loop and attempts to read index 0.\",\"suggestion\":\"Use an exclusive upper bound with `while low < high` and `high = len(sorted_arr)`, or retain an inclusive bound by initializing `high = len(sorted_arr) - 1` and using `while low <= high`.\",\"category_1_impact\":\"unhandled_exception\"}]}"
+      ]
+    },
+    "CAND-0006": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.157,
+      "tokens": {
+        "prompt": 7356,
+        "completion": 570
+      },
+      "cost_usd": 0.030618,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":317,\"end_line\":320,\"category_id\":1,\"primary_cwe\":\"CWE-476\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Default LocalCache cannot accept items\",\"description\":\"The default limit is None, but __setitem__ compares len(self) >= self.limit. On the first insertion, Python raises TypeError because an integer cannot be compared with None. A zero or negative limit similarly makes the loop attempt to pop from an empty cache, raising KeyError. Thus constructing LocalCache() (or one with a nonpositive limit) and inserting an item fails rather than providing a usable cache.\",\"suggestion\":\"Define and enforce the intended limit semantics: use a valid default, and handle None as unbounded (or reject it during initialization); reject or safely handle nonpositive limits.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":317,\"end_line\":320,\"category_id\":1,\"primary_cwe\":\"CWE-400\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Replacing an existing cache entry evicts an unrelated entry\",\"description\":\"When the cache is at its limit, assigning to a key that is already present still enters the eviction loop before performing the assignment. It therefore removes the oldest entry even though replacing the existing key would not increase the cache size, causing unnecessary loss of cached data and potentially reducing cache effectiveness.\",\"suggestion\":\"Only evict when inserting a new key that would exceed the limit; handle replacement without removing another entry.\",\"category_1_impact\":\"data_loss\"}]}"
+      ]
+    },
+    "CAND-0007": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.297,
+      "tokens": {
+        "prompt": 20945,
+        "completion": 18
+      },
+      "cost_usd": 0.063105,
+      "raw_responses": [
+        "{\"findings\":[]}",
+        "{\"findings\":[]}"
+      ]
+    },
+    "CAND-0008": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 19.61,
+      "tokens": {
+        "prompt": 29628,
+        "completion": 760
+      },
+      "cost_usd": 0.100284,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"multipart/multipart.py\",\"start_line\":423,\"end_line\":426,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-73\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted upload filename can escape the upload directory\",\"description\":\"When UPLOAD_DIR and UPLOAD_KEEP_FILENAME are enabled, the client-controlled filename base is joined directly to the configured directory and opened for writing. A filename containing path separators and traversal components (or an absolute path, depending on platform path semantics) can cause the upload to overwrite or create files outside the intended upload directory. The option parsing only strips certain Windows full-path forms and does not provide general path containment.\",\"suggestion\":\"Sanitize the filename to a safe basename, reject traversal and absolute paths, and verify the resolved destination remains beneath the configured upload directory. Use exclusive creation where appropriate to avoid overwriting existing files.\",\"category_1_impact\":null},{\"file_path\":\"multipart/multipart.py\",\"start_line\":763,\"end_line\":778,\"category_id\":1,\"primary_cwe\":\"CWE-682\",\"alternative_cwes\":[\"CWE-835\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Querystring size accounting counts only bytes before an exception\",\"description\":\"The size limit is enforced using _current_size, but that counter is incremented by the value returned from _internal_write only in the finally block. If parsing raises after consuming part of a chunk, _internal_write never returns and l remains zero, so none of that chunk is charged. A caller that catches a QuerystringParseError and continues writing can repeatedly submit data without advancing the size counter, bypassing max_size and causing unbounded parsing and callback work.\",\"suggestion\":\"Account for the consumed input bytes even when parsing raises, or make the parser terminal after a parse error so subsequent writes cannot bypass the limit.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+        "{\"findings\":[{\"file_path\":\"multipart/multipart.py\",\"start_line\":1811,\"end_line\":1812,\"category_id\":2,\"primary_cwe\":\"CWE-807\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"trust_x_headers is ignored when accepting X-File-Name\",\"description\":\"The function exposes trust_x_headers to control whether X-* headers are trusted, but never checks it. It unconditionally reads X-File-Name and passes the value to FormParser. Callers that set trust_x_headers=False therefore still accept this client-controlled filename for octet-stream uploads, contrary to the parameter's stated security purpose; downstream code may use the supplied name when retaining upload filenames.\",\"suggestion\":\"Only read and pass X-File-Name when trust_x_headers is true; otherwise ignore the header.\",\"category_1_impact\":null},{\"file_path\":\"multipart/multipart.py\",\"start_line\":1867,\"end_line\":1867,\"category_id\":1,\"primary_cwe\":\"CWE-770\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"parse_form drops configuration limits\",\"description\":\"parse_form accepts arbitrary keyword arguments but creates its parser without forwarding them to create_form_parser. In particular, callers cannot configure MAX_BODY_SIZE or file-storage limits through this convenience API, so the parser uses its default unlimited body size. An application relying on parse_form kwargs to enforce a request-size limit can consequently process an unbounded request body.\",\"suggestion\":\"Forward supported parser configuration (for example, config=kwargs.get('config', {})) to create_form_parser, or explicitly expose and pass the configuration parameter.\",\"category_1_impact\":\"denial_of_service\"}]}"
+      ]
+    },
+    "CAND-0009": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.281,
+      "tokens": {
+        "prompt": 24720,
+        "completion": 177
+      },
+      "cost_usd": 0.076815,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":1056,\"end_line\":1059,\"category_id\":1,\"primary_cwe\":\"CWE-369\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"slice with zero slices raises ZeroDivisionError\",\"description\":\"The `slices` argument is used as the divisor in both `length // slices` and `length % slices` without checking that it is nonzero. Calling the filter with `slice(0)` therefore raises `ZeroDivisionError` during template rendering rather than returning a controlled error.\",\"suggestion\":\"Validate that `slices` is greater than zero and raise a clear `FilterArgumentError` for invalid values.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+        "{\"findings\": []}"
+      ]
+    },
+    "CAND-0010": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.375,
+      "tokens": {
+        "prompt": 1176,
+        "completion": 337
+      },
+      "cost_usd": 0.008583,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0010_ring_buffer_loop.py\",\"start_line\":19,\"end_line\":21,\"category_id\":1,\"primary_cwe\":\"CWE-835\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Full-buffer flag keeps the drain loop running indefinitely\",\"description\":\"When `is_full` is true, the loop continues even after `head` catches `tail`. Because `drain_all` never clears `is_full`, the condition remains true and the method repeatedly appends buffer entries and advances `head` forever, consuming unbounded time and memory instead of returning.\",\"suggestion\":\"Clear `is_full` when the buffer has been drained, or use a bounded element count so the loop terminates after processing the buffer contents.\",\"category_1_impact\":\"denial_of_service\"}]}"
+      ]
+    },
+    "CAND-0011": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 14.297,
+      "tokens": {
+        "prompt": 1281,
+        "completion": 619
+      },
+      "cost_usd": 0.013128,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0011_retry_backoff_jitter.py\",\"start_line\":11,\"end_line\":13,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Unvalidated delay parameters can produce negative backoff intervals\",\"description\":\"The function accepts negative `base_delay` and `max_delay` values without validation. With a negative `base_delay`, `exp_delay` is negative and the jitter calculation can produce a negative result; with a negative `max_delay`, `min` can also make the returned delay negative. Passing that result to a sleep operation raises an error rather than performing a retry delay.\",\"suggestion\":\"Validate that `base_delay` is nonnegative and `max_delay` is nonnegative, and reject configurations where `max_delay` is less than `base_delay` if that is not an intended configuration.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0012": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.734,
+      "tokens": {
+        "prompt": 1367,
+        "completion": 214
+      },
+      "cost_usd": 0.007311,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0012_ssrf_fetcher.py\",\"start_line\":11,\"end_line\":12,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[\"CWE-22\",\"CWE-939\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted URL enables server-side requests to arbitrary destinations\",\"description\":\"The function passes target_url directly to urllib.request.urlopen without validating its scheme, hostname, or resolved address. If an attacker can influence target_url, they can make the server issue requests to internal services or other restricted destinations (including cloud metadata endpoints). urllib also accepts file URLs, which can allow reading local files accessible to the process.\",\"suggestion\":\"Restrict URLs to explicitly permitted schemes (typically HTTPS) and trusted hosts. Resolve and validate destination IP addresses against private, loopback, link-local, and other disallowed ranges, and ensure redirects cannot bypass those checks. Reject file and other non-network schemes.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0013": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.203,
+      "tokens": {
+        "prompt": 1083,
+        "completion": 238
+      },
+      "cost_usd": 0.006819,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0013_open_redirect.py\",\"start_line\":10,\"end_line\":11,\"category_id\":2,\"primary_cwe\":\"CWE-601\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Scheme-relative URLs bypass the redirect check\",\"description\":\"The check accepts any value beginning with `/`, including scheme-relative URLs such as `//attacker.example`. Returning that value as the redirect target can cause the browser to navigate to an external site, enabling phishing or other open-redirect abuse after login.\",\"suggestion\":\"Validate the parsed URL’s scheme and authority, and allow only relative paths rooted on the application’s own origin. Reject values beginning with `//` and consider normalizing backslashes before validation.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0014": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.281,
+      "tokens": {
+        "prompt": 7510,
+        "completion": 10
+      },
+      "cost_usd": 0.02268,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CAND-0015": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.079,
+      "tokens": {
+        "prompt": 1708,
+        "completion": 10
+      },
+      "cost_usd": 0.005274,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CAND-0016": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.0,
+      "tokens": {
+        "prompt": 1132,
+        "completion": 531
+      },
+      "cost_usd": 0.011361,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0016_redos_email.py\",\"start_line\":9,\"end_line\":13,\"category_id\":2,\"primary_cwe\":\"CWE-1333\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Email regex is vulnerable to catastrophic backtracking\",\"description\":\"The repeated groups contain overlapping quantifiers, such as `([a-zA-Z0-9]+[._-]?)+`. On long attacker-controlled strings that nearly match but fail near the end, the regex engine can explore exponentially many partitions before returning, allowing a regular-expression denial of service when this validator processes the input.\",\"suggestion\":\"Replace the nested ambiguous repetition with a linear-time pattern or a non-backtracking parser, and impose a reasonable maximum input length.\",\"category_1_impact\":null},{\"file_path\":\"cand_0016_redos_email.py\",\"start_line\":9,\"end_line\":13,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Trailing newline is accepted as part of a valid email input\",\"description\":\"In Python regular expressions, `$` matches immediately before a final newline. Since `match()` uses this pattern, a valid-looking address followed by `\\\\n` can return `True` even though the entire input does not match the intended email format.\",\"suggestion\":\"Use `fullmatch()` with a pattern that does not rely on `$`, or otherwise explicitly reject newline characters and require the entire input to match.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0017": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 14.828,
+      "tokens": {
+        "prompt": 1706,
+        "completion": 667
+      },
+      "cost_usd": 0.015123,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"tortoise/backends/mysql/executor.py\",\"start_line\":19,\"end_line\":44,\"category_id\":2,\"primary_cwe\":\"CWE-155\",\"alternative_cwes\":[\"CWE-180\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"LIKE wildcard characters in values are treated as pattern operators\",\"description\":\"The contains, starts-with, ends-with, and case-insensitive variants interpolate the supplied value into a LIKE pattern without escaping LIKE metacharacters such as `%` and `_`. A value containing these characters therefore matches a broader set of rows than the literal substring or prefix/suffix it represents; for example, a contains search for `%` can match nearly every non-NULL value. This can produce incorrect filter results and, where these filters constrain access to records, broaden the records returned.\",\"suggestion\":\"Escape the LIKE escape character and the `%` and `_` characters in the user-supplied value, and declare/use the same escape character in the generated LIKE expression.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0018": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.734,
+      "tokens": {
+        "prompt": 1359,
+        "completion": 196
+      },
+      "cost_usd": 0.007017,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0018_xxe_parser.py\",\"start_line\":11,\"end_line\":11,\"category_id\":2,\"primary_cwe\":\"CWE-611\",\"alternative_cwes\":[\"CWE-776\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"Untrusted XML is parsed without protections against entity expansion\",\"description\":\"The function passes user-uploaded XML directly to the standard ElementTree parser. Depending on the Python version and XML input, malicious entity expansion can consume excessive resources and cause denial of service. The standard parser does not resolve external entities in the same way as some XML parsers, so direct disclosure through external entity resolution is not established here; the concrete concern is unsafe parsing of untrusted XML and resource exhaustion.\",\"suggestion\":\"Use a hardened parser such as defusedxml.ElementTree for untrusted input, and impose appropriate input-size and processing limits.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0019": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.328,
+      "tokens": {
+        "prompt": 17603,
+        "completion": 516
+      },
+      "cost_usd": 0.060549,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":329,\"end_line\":330,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Route duplicate check uses unnormalized HTTP method\",\"description\":\"The method is compared with existing routes before `AbstractRoute` uppercases it. Adding a route with a lowercase method such as `get` after registering `GET` bypasses the duplicate check; the second route is then stored as `GET` but can never be reached because resolution returns the first matching route. This can silently dispatch to a different handler than the newly registered endpoint suggests.\",\"suggestion\":\"Normalize and validate the method before checking existing routes, or compare against `method.upper()` here.\",\"category_1_impact\":\"inconsistent_return\"},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":670,\"end_line\":670,\"category_id\":1,\"primary_cwe\":\"CWE-675\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Missing file raises the HTTPNotFound class instead of an exception\",\"description\":\"When the resolved static path is neither a directory nor a file, this branch raises the `HTTPNotFound` class without instantiating it. Python raises a `TypeError` because an exception class, rather than an exception instance, is passed to `raise`; requests for nonexistent static files therefore produce an internal server error instead of a 404.\",\"suggestion\":\"Raise `HTTPNotFound()` in this branch.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":695,\"end_line\":699,\"category_id\":2,\"primary_cwe\":\"CWE-79\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Directory index inserts filenames into HTML without escaping\",\"description\":\"With `show_index=True`, filesystem entry names and the displayed relative path are interpolated directly into HTML text and an `href` attribute. A filename containing HTML markup or quotes can inject executable markup/script into the directory listing, affecting users who browse that listing. This is a stored XSS vector for anyone able to create files in the served directory.\",\"suggestion\":\"HTML-escape displayed names and paths, and URL-encode each path component when constructing links; use a safe HTML templating mechanism.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0020": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.125,
+      "tokens": {
+        "prompt": 3287,
+        "completion": 9
+      },
+      "cost_usd": 0.009996,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CAND-0021": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.953,
+      "tokens": {
+        "prompt": 5782,
+        "completion": 222
+      },
+      "cost_usd": 0.020676,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"starlette/staticfiles.py\",\"start_line\":172,\"end_line\":175,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-184\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Directory containment check uses unsafe common-prefix matching\",\"description\":\"`os.path.commonprefix` compares character prefixes rather than path components. If the configured static root is, for example, `/srv/www` and a requested path resolves to `/srv/www-private/secret`, the computed common prefix is `/srv/www`, so the check accepts and serves a file outside the configured root. This breaks the intended directory boundary and can expose files when a sibling directory shares the root's textual prefix.\",\"suggestion\":\"Use a component-aware containment check, such as `os.path.commonpath([full_path, directory]) == directory` (with suitable handling for different drives), or `os.path`-based relative-path validation. Preserve the intended symlink policy when checking resolved paths.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0022": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.046,
+      "tokens": {
+        "prompt": 1256,
+        "completion": 176
+      },
+      "cost_usd": 0.006408,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0022_insecure_deserializer.py\",\"start_line\":13,\"end_line\":14,\"category_id\":2,\"primary_cwe\":\"CWE-502\",\"alternative_cwes\":[],\"severity\":\"critical\",\"confidence\":\"high\",\"title\":\"Untrusted session data is deserialized with pickle\",\"description\":\"The function base64-decodes the caller-provided token and passes the resulting bytes directly to pickle.loads. A crafted pickle can execute attacker-controlled code during deserialization, so supplying an untrusted token can lead to arbitrary code execution in the process.\",\"suggestion\":\"Do not use pickle to deserialize untrusted tokens. Use a non-executable, strictly validated format such as JSON, and authenticate the token (for example, with a MAC or signature) before accepting its contents.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0023": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.954,
+      "tokens": {
+        "prompt": 1248,
+        "completion": 210
+      },
+      "cost_usd": 0.006894,
+      "raw_responses": [
+        "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0023_command_injection.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-78\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Untrusted host input is interpolated into a shell command\",\n      \"description\": \"The caller-controlled target_host is inserted directly into a command string that is executed with shell=True. Shell metacharacters in the input can alter the command and execute arbitrary commands with the privileges of the Python process.\",\n      \"suggestion\": \"Avoid invoking a shell: pass an argument list to subprocess.run, such as [\\\"ping\\\", \\\"-c\\\", \\\"1\\\", target_host], and validate target_host as a hostname or IP address.\",\n      \"category_1_impact\": null\n    }\n  ]\n}"
+      ]
+    },
+    "CAND-0024": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.532,
+      "tokens": {
+        "prompt": 1255,
+        "completion": 182
+      },
+      "cost_usd": 0.006495,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0024_order_by_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled ORDER BY clause enables SQL injection\",\"description\":\"sort_column is interpolated directly into the SQL statement and executed without validation or parameterization. A caller who controls this value can alter the query structure, potentially injecting additional SQL or changing the query's behavior. SQL parameters cannot represent identifiers, so the column and any permitted sort direction should be checked against an allowlist before constructing the ORDER BY clause.\",\"suggestion\":\"Map accepted sort options to fixed, trusted SQL identifiers (and separately allowlist ASC/DESC if supported); reject values not in those allowlists.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0025": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.078,
+      "tokens": {
+        "prompt": 8990,
+        "completion": 228
+      },
+      "cost_usd": 0.03039,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"jwt/algorithms.py\",\"start_line\":671,\"end_line\":678,\"category_id\":1,\"primary_cwe\":\"CWE-281\",\"alternative_cwes\":[\"CWE-345\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Private OKP JWK ignores its public `x` value\",\"description\":\"When an OKP JWK contains `d`, this method constructs and returns a private key solely from `d`; it never checks that the supplied `x` matches the public key derived from that private key. A JWK with inconsistent public and private key parameters is therefore accepted, and callers that rely on the JWK's `x` value to identify or validate the key can operate on a different key than the one advertised. Derive the public key from `d` and compare its raw bytes with the decoded `x`, rejecting mismatches.\",\"suggestion\":\"After constructing the private key from `d`, derive its public bytes and compare them with `x`; raise InvalidKeyError on mismatch.\",\"category_1_impact\":\"inconsistent_return\"}]}"
+      ]
+    },
+    "CAND-0026": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.75,
+      "tokens": {
+        "prompt": 45523,
+        "completion": 27
+      },
+      "cost_usd": 0.136974,
+      "raw_responses": [
+        "{\"findings\":[]}",
+        "{\"findings\":[]}",
+        "{\"findings\":[]}"
+      ]
+    },
+    "CAND-0027": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.078,
+      "tokens": {
+        "prompt": 1665,
+        "completion": 10
+      },
+      "cost_usd": 0.005145,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CAND-0028": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.25,
+      "tokens": {
+        "prompt": 1249,
+        "completion": 162
+      },
+      "cost_usd": 0.006177,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0028_raw_query_format.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Email value is interpolated directly into SQL\",\"description\":\"The email argument is inserted into the SQL statement using an f-string and then executed as SQL. An attacker who controls email can inject SQL syntax, potentially changing the query's conditions or causing other SQL operations to run, depending on the database configuration.\",\"suggestion\":\"Use a parameterized query, for example: cursor.execute(\\\"SELECT id, email, role FROM users WHERE email = ?\\\", (email,)).\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0029": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.219,
+      "tokens": {
+        "prompt": 1258,
+        "completion": 179
+      },
+      "cost_usd": 0.006459,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0029_second_order_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Stored department filter is interpolated into SQL\",\"description\":\"The department filter is inserted directly into the SQL statement inside a quoted string. If the stored value contains SQL syntax, it can alter the query when the report runs, potentially bypassing the department restriction or exposing payroll records. This is a second-order injection risk when the value was stored earlier and later used here.\",\"suggestion\":\"Use a parameterized query, for example: `cur.execute(\\\"SELECT employee_name, salary FROM payroll WHERE department = ?\\\", (stored_department_filter,))`.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0030": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.875,
+      "tokens": {
+        "prompt": 1082,
+        "completion": 221
+      },
+      "cost_usd": 0.006561,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0030_orm_raw_filter.py\",\"start_line\":11,\"end_line\":11,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled status is interpolated into a raw SQL clause\",\"description\":\"The status_value is inserted directly into a raw WHERE clause without parameterization or escaping. If it can be influenced by an untrusted caller, SQL metacharacters can alter the clause and potentially bypass the status filter or inject additional SQL, depending on the ORM and database behavior.\",\"suggestion\":\"Use the ORM's parameterized raw-clause API, binding status_value as a parameter rather than formatting it into the SQL string.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0031": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.313,
+      "tokens": {
+        "prompt": 13947,
+        "completion": 185
+      },
+      "cost_usd": 0.044616,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"jupyterhub/apihandlers/users.py\",\"start_line\":535,\"end_line\":543,\"category_id\":1,\"primary_cwe\":\"CWE-362\",\"alternative_cwes\":[\"CWE-367\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"Named-server limit check is vulnerable to concurrent creation\",\"description\":\"The handler checks the number of named servers and later creates/starts the requested server, but does not reserve capacity or serialize this check with creation. Concurrent requests for different names can both observe a count below the limit and proceed, leaving the user with more named servers than the configured per-user limit.\",\"suggestion\":\"Make the limit check and named-spawner creation atomic, for example by serializing per-user creation or enforcing the limit transactionally in the shared spawner-creation path.\",\"category_1_impact\":\"state_corruption\"}]}"
+      ]
+    },
+    "CAND-0032": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.484,
+      "tokens": {
+        "prompt": 25317,
+        "completion": 20
+      },
+      "cost_usd": 0.076251,
+      "raw_responses": [
+        "{\"findings\": []}",
+        "{\"findings\": []}"
+      ]
+    },
+    "CAND-0033": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.187,
+      "tokens": {
+        "prompt": 3541,
+        "completion": 10
+      },
+      "cost_usd": 0.010773,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CAND-0034": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.782,
+      "tokens": {
+        "prompt": 1280,
+        "completion": 179
+      },
+      "cost_usd": 0.006525,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0034_blind_sqli_counter.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"SQL injection through interpolated query values\",\"description\":\"Both tenant_id and action are inserted directly into SQL string literals. An attacker who can control either value can alter the WHERE clause or append SQL syntax, potentially bypassing tenant scoping and causing the count to include other tenants' records. SQLite's execute() rejecting multiple statements does not prevent injection within this single statement.\",\"suggestion\":\"Use placeholders, for example: cur.execute(\\\"SELECT count(*) FROM audit_logs WHERE tenant_id = ? AND action = ?\\\", (tenant_id, action)).\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0035": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.906,
+      "tokens": {
+        "prompt": 1124,
+        "completion": 203
+      },
+      "cost_usd": 0.006417,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0035_file_reader_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-73\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled filename allows path traversal\",\"description\":\"The client-controlled `user_filename` is joined to `STORAGE_DIR` without validating or constraining the resulting path. A filename containing parent-directory components (such as `../../etc/passwd`) can resolve outside the uploads directory, allowing the function to read files accessible to the process. An absolute path may also override the storage directory in `os.path.join`.\",\"suggestion\":\"Resolve the candidate path and verify it remains within the resolved storage directory (using a path-aware containment check), and reject absolute paths and traversal components. Consider opening files relative to a trusted directory descriptor with appropriate safeguards.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0036": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.328,
+      "tokens": {
+        "prompt": 1094,
+        "completion": 175
+      },
+      "cost_usd": 0.005907,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0036_zip_slip.py\",\"start_line\":12,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Archive extraction permits path traversal\",\"description\":\"The function extracts archive members directly into the caller-provided destination without validating member paths. A crafted ZIP entry containing traversal components (such as `../`) or an absolute path can resolve outside the destination directory and overwrite files accessible to the process.\",\"suggestion\":\"Validate every member's resolved output path is contained within the resolved destination directory before extraction, and reject absolute paths and traversal components. Avoid extracting untrusted archives with `extractall` unless equivalent containment checks are enforced.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0037": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.813,
+      "tokens": {
+        "prompt": 1123,
+        "completion": 213
+      },
+      "cost_usd": 0.006564,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0037_symlink_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-59\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"File access follows untrusted paths and symlinks outside the sandbox\",\"description\":\"The caller-controlled relative_name is joined to SANDBOX_DIR without validating that the resulting path remains within the sandbox. Absolute paths or traversal components such as ../ can therefore select files elsewhere. Even when the path is within the sandbox, open() follows symlinks, allowing a symlink there to target an arbitrary readable file. The function then returns that file's contents.\",\"suggestion\":\"Reject absolute paths and traversal, resolve and verify the target is beneath the sandbox, and prevent symlink following when opening files (for example, use directory-relative file operations with no-follow protections and validate the opened file).\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0038": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.828,
+      "tokens": {
+        "prompt": 1148,
+        "completion": 263
+      },
+      "cost_usd": 0.007389,
+      "raw_responses": [
+        "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0038_file_upload_ext.py\",\n      \"start_line\": 13,\n      \"end_line\": 15,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-22\",\n      \"alternative_cwes\": [\"CWE-434\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Client filename enables path traversal and arbitrary file overwrite\",\n      \"description\": \"The code checks only whether the client-controlled filename ends with the case-sensitive string \\\".png\\\", then joins it to UPLOAD_DIR without restricting path components. A filename such as \\\"../../some/target.png\\\" can escape the upload directory, and opening the resulting path with \\\"wb\\\" can overwrite an existing writable file. The extension check also does not establish that the uploaded bytes are actually a PNG.\",\n      \"suggestion\": \"Generate a server-controlled filename and store uploads in the intended directory. If client filenames must be retained, reject path separators and traversal components, resolve the path and verify it remains within UPLOAD_DIR, and validate the file content rather than relying only on its extension.\",\n      \"category_1_impact\": null\n    }\n  ]\n}"
+      ]
+    },
+    "CAND-0039": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.829,
+      "tokens": {
+        "prompt": 1249,
+        "completion": 204
+      },
+      "cost_usd": 0.006807,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0039_insecure_tempfile.py\",\"start_line\":11,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-377\",\"alternative_cwes\":[\"CWE-362\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Temporary filename is created with a race-prone API\",\"description\":\"`tempfile.mktemp()` only generates and returns a name; it does not atomically create the file. An attacker able to access the temporary directory can create that path or replace it with a symlink between name generation and `open()`. The subsequent write can then overwrite an unintended file or target an attacker-chosen destination, depending on the process permissions.\",\"suggestion\":\"Use an API that creates the file atomically, such as `tempfile.NamedTemporaryFile` or `tempfile.mkstemp`, and write through the returned file descriptor rather than reopening a generated path.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0040": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.078,
+      "tokens": {
+        "prompt": 1227,
+        "completion": 163
+      },
+      "cost_usd": 0.006126,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0040_hardcoded_jwt_secret.py\",\"start_line\":8,\"end_line\":8,\"category_id\":5,\"primary_cwe\":\"CWE-798\",\"alternative_cwes\":[\"CWE-321\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Hard-coded JWT signing secret\",\"description\":\"The JWT signing secret is embedded directly in the source and returned by get_signing_secret(). Anyone who can read the source, a source archive, or a deployed package can obtain the key and forge tokens that pass verification wherever this key is trusted.\",\"suggestion\":\"Load the secret from a protected runtime secret store or environment configuration, rotate this exposed key, and ensure deployments reject the placeholder value.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0041": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.235,
+      "tokens": {
+        "prompt": 1105,
+        "completion": 158
+      },
+      "cost_usd": 0.005685,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0041_timing_attack_hmac.py\",\"start_line\":13,\"end_line\":13,\"category_id\":5,\"primary_cwe\":\"CWE-208\",\"alternative_cwes\":[\"CWE-203\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Non-constant-time signature comparison\",\"description\":\"The signature is compared with ordinary string equality, which may stop at the first differing character and expose timing information about the matching prefix. An attacker able to make repeated verification attempts and measure response times may use that signal to recover a valid HMAC signature.\",\"suggestion\":\"Compare signatures with `hmac.compare_digest(expected_sig, provided_sig)` instead of `==`.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0042": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 5.781,
+      "tokens": {
+        "prompt": 1081,
+        "completion": 151
+      },
+      "cost_usd": 0.005508,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0042_missing_token_expiration.py\",\"start_line\":11,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-613\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Token validation ignores expiration\",\"description\":\"The function accepts any claims dictionary containing a `sub` claim, without checking the `exp` timestamp. Consequently, expired tokens—and tokens with no expiration claim—are treated as valid, allowing authentication to continue beyond the intended token lifetime.\",\"suggestion\":\"Require an `exp` claim and verify that it is a valid timestamp later than the current time before accepting the token.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0043": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.953,
+      "tokens": {
+        "prompt": 1228,
+        "completion": 210
+      },
+      "cost_usd": 0.006834,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0043_weak_hash_md5.py\",\"start_line\":11,\"end_line\":11,\"category_id\":5,\"primary_cwe\":\"CWE-327\",\"alternative_cwes\":[\"CWE-916\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Password digest uses unsalted MD5\",\"description\":\"The function hashes passwords with MD5, a fast, collision-broken general-purpose hash, and does not use a salt or password-hashing scheme. If these digests are used for password storage, an attacker who obtains them can efficiently test guesses offline, including against precomputed password data, making weak and reused passwords especially vulnerable to recovery.\",\"suggestion\":\"Store passwords using a dedicated password-hashing function such as Argon2id, scrypt, or bcrypt, with a unique salt per password and appropriately configured work factors. Migrate existing MD5 digests through a secure password-reset or rehash-on-login process.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0044": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.375,
+      "tokens": {
+        "prompt": 1091,
+        "completion": 244
+      },
+      "cost_usd": 0.006933,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0044_session_fixation.py\",\"start_line\":11,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-384\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Authenticated identity is bound to the existing session\",\"description\":\"The function marks the supplied session as authenticated and adds the user identity without rotating or replacing the session identifier. If this dictionary represents a session established before authentication, an attacker who can obtain or choose that session can retain access after the victim authenticates, resulting in session fixation.\",\"suggestion\":\"After successful authentication, invalidate the pre-authentication session and create a new session with a fresh, unpredictable identifier before storing authenticated state.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0045": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 5.843,
+      "tokens": {
+        "prompt": 1090,
+        "completion": 152
+      },
+      "cost_usd": 0.00555,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0045_idor_document_access.py\",\"start_line\":9,\"end_line\":11,\"category_id\":6,\"primary_cwe\":\"CWE-639\",\"alternative_cwes\":[\"CWE-862\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Document retrieval does not enforce ownership\",\"description\":\"The function accepts a document ID and current user ID but retrieves and returns the document solely by its ID. Any caller able to supply another user's document ID can access that document, because no ownership or authorization check is performed.\",\"suggestion\":\"After retrieving the document, verify that its owner matches current_user_id before returning it; deny access otherwise.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0046": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.563,
+      "tokens": {
+        "prompt": 1104,
+        "completion": 161
+      },
+      "cost_usd": 0.005727,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0046_missing_admin_authz.py\",\"start_line\":11,\"end_line\":13,\"category_id\":6,\"primary_cwe\":\"CWE-862\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Account deletion lacks authorization checks\",\"description\":\"The function only verifies that acting_user is truthy, then deletes the requested target_user_id from the database. Any authenticated user can therefore delete any account by supplying its ID; no role, ownership, or other permission check is performed.\",\"suggestion\":\"Before deleting, verify that the acting user is authorized for this operation, such as requiring an administrator role or confirming ownership of the target account.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0047": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.14,
+      "tokens": {
+        "prompt": 1122,
+        "completion": 171
+      },
+      "cost_usd": 0.005931,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0047_tenant_isolation_bola.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-863\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client-controlled tenant ID bypasses tenant isolation\",\"description\":\"When client_header_tenant is nonempty, it overrides the tenant associated with the authenticated user token. The function performs no check that the requested tenant matches a tenant the user is authorized to access, so a caller can update another tenant's setting by supplying its identifier in the header.\",\"suggestion\":\"Derive the effective tenant from authenticated server-side identity, or verify the caller is authorized for the requested tenant before writing.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0048": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.015,
+      "tokens": {
+        "prompt": 1090,
+        "completion": 162
+      },
+      "cost_usd": 0.0057,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0048_mass_assignment.py\",\"start_line\":11,\"end_line\":11,\"category_id\":6,\"primary_cwe\":\"CWE-915\",\"alternative_cwes\":[\"CWE-862\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unrestricted mass assignment allows modification of privileged fields\",\"description\":\"Every key in incoming_data is copied directly into user_record, with no allowlist or authorization checks. If request data can include fields such as role, permissions, or account status, a caller may modify security-sensitive attributes and gain privileges or alter account controls.\",\"suggestion\":\"Restrict updates to an explicit allowlist of user-editable profile fields, and separately authorize any security-sensitive changes.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0049": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.235,
+      "tokens": {
+        "prompt": 1127,
+        "completion": 173
+      },
+      "cost_usd": 0.005976,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0049_reset_token_binding.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-862\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Reset token is not bound to the target user\",\"description\":\"The code treats any token present in token_store as sufficient authorization to reset the password for the caller-supplied target_user_id. It never checks that the token was issued for that user, so a valid token for one account can be used to change another account's password.\",\"suggestion\":\"Store the intended user identity with each reset token and verify it matches target_user_id before changing the password. Consume the token only after successful validation.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CAND-0050": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.875,
+      "tokens": {
+        "prompt": 1093,
+        "completion": 313
+      },
+      "cost_usd": 0.007974,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"cand_0050_cors_credentials.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-942\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Reflects arbitrary origins while enabling credentialed CORS\",\"description\":\"The function places any truthy caller-supplied origin in Access-Control-Allow-Origin and enables Access-Control-Allow-Credentials. A browser can therefore allow a page from an attacker-controlled origin to make credentialed cross-origin requests and read responses, potentially exposing data or enabling actions using the victim's credentials. When origin is absent or empty, the function emits the wildcard origin with credentials, which browsers reject for credentialed access; this does not mitigate the arbitrary-origin reflection case.\",\"suggestion\":\"Only return an origin that exactly matches a trusted allowlist, and emit Access-Control-Allow-Credentials only for those approved origins. Do not use the wildcard origin for credentialed responses.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0001": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.656,
+      "tokens": {
+        "prompt": 1729,
+        "completion": 582
+      },
+      "cost_usd": 0.013917,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":16,\"end_line\":20,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Header lookup and chunked detection do not follow HTTP header semantics\",\"description\":\"HTTP field names are case-insensitive, but these lookups only recognize the exact keys `Transfer-Encoding` and `Content-Length`. For example, a lowercase `content-length` header is ignored, causing the function to enable chunking despite an explicit content length. Also, checking whether `chunked` appears anywhere in the transfer-encoding value treats malformed or unrelated values such as `notchunked` as an explicit chunked request. These cases produce an incorrect framing decision.\",\"suggestion\":\"Normalize header names before lookup (or use a case-insensitive header mapping) and parse the Transfer-Encoding value as comma-separated coding tokens, matching `chunked` as a complete token.\",\"category_1_impact\":\"incorrect_computation\"}]}"
+      ]
+    },
+    "CTRL-0002": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 0.078,
+      "tokens": {
+        "prompt": 1299,
+        "completion": 9
+      },
+      "cost_usd": 0.004032,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0003": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.359,
+      "tokens": {
+        "prompt": 1353,
+        "completion": 10
+      },
+      "cost_usd": 0.004209,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0004": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.407,
+      "tokens": {
+        "prompt": 1251,
+        "completion": 477
+      },
+      "cost_usd": 0.010908,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0004_form_csrf.py\",\"start_line\":18,\"end_line\":18,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Username validation accepts a trailing newline\",\"description\":\"In Python, the `$` anchor can match immediately before a final newline. Consequently, a value such as `\\\"alice\\\\n\\\"` passes this regex even though it contains a character outside the stated alphanumeric-and-underscore allowlist. This can let invalid input through downstream validation.\",\"suggestion\":\"Use `re.fullmatch(r\\\"[a-zA-Z0-9_]+\\\", username)` or an absolute end-of-string anchor such as `\\\\Z`.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0005": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.281,
+      "tokens": {
+        "prompt": 1224,
+        "completion": 9
+      },
+      "cost_usd": 0.003807,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0006": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.297,
+      "tokens": {
+        "prompt": 1344,
+        "completion": 347
+      },
+      "cost_usd": 0.009237,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":18,\"end_line\":18,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Boundary marker can be matched inside another parameter\",\"description\":\"The parser searches for the substring `boundary=` anywhere in the header, without checking that it begins a boundary parameter. For example, a header containing `x-boundary=abc` is accepted as having boundary `abc`. Callers may therefore parse multipart data using a value that is not the header's actual boundary parameter, leading to incorrect or inconsistent parsing.\",\"suggestion\":\"Parse the media type and semicolon-delimited parameters, matching the parameter name `boundary` exactly and handling parameter syntax explicitly.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":27,\"end_line\":31,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Quoted boundary accepts trailing junk\",\"description\":\"After finding the closing quote, the parser returns the quoted value without validating what follows it. Thus a malformed parameter such as `boundary=\\\"abc\\\"junk` is accepted as boundary `abc`, despite the trailing text not being a valid parameter delimiter. This can cause the parser to accept malformed or ambiguous content-type headers and disagree with other components parsing the same header.\",\"suggestion\":\"After the closing quote, require only permitted whitespace followed by a semicolon or end of header; reject other trailing characters.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0007": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.25,
+      "tokens": {
+        "prompt": 1227,
+        "completion": 10
+      },
+      "cost_usd": 0.003831,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0008": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.203,
+      "tokens": {
+        "prompt": 1243,
+        "completion": 9
+      },
+      "cost_usd": 0.003864,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0009": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.078,
+      "tokens": {
+        "prompt": 1314,
+        "completion": 9
+      },
+      "cost_usd": 0.004077,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0010": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.437,
+      "tokens": {
+        "prompt": 1408,
+        "completion": 339
+      },
+      "cost_usd": 0.009309,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0011": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.328,
+      "tokens": {
+        "prompt": 1241,
+        "completion": 9
+      },
+      "cost_usd": 0.003858,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0012": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.219,
+      "tokens": {
+        "prompt": 1474,
+        "completion": 294
+      },
+      "cost_usd": 0.008832,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0013": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.407,
+      "tokens": {
+        "prompt": 1301,
+        "completion": 9
+      },
+      "cost_usd": 0.004038,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0014": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.485,
+      "tokens": {
+        "prompt": 1660,
+        "completion": 567
+      },
+      "cost_usd": 0.013485,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":18,\"end_line\":24,\"category_id\":1,\"primary_cwe\":\"CWE-704\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"OCT key validation accepts non-byte values based on their length\",\"description\":\"The OCT branch only converts strings to bytes, then treats the length of any other value as the secret's byte length. For example, a list or tuple of 32 arbitrary elements passes the minimum-length check without being a valid cryptographic key, while an integer raises TypeError at len(). This can cause malformed key material to be accepted or an unhandled exception during validation.\",\"suggestion\":\"Require the key material to be bytes or a string in the expected JOSE encoding, decode and validate that encoding explicitly, and reject all other types before checking its bit length.\",\"category_1_impact\":\"incorrect_computation\"},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":21,\"end_line\":24,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-704\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"JOSE OCT key is not decoded from its Base64url representation\",\"description\":\"JOSE `k` values are Base64url-encoded strings. Encoding the supplied text as UTF-8 measures the number of characters in the encoded representation rather than the decoded secret bytes. An encoded value can therefore pass the 256-bit threshold even though its decoded key is shorter than 256 bits, allowing undersized symmetric keys through validation.\",\"suggestion\":\"Decode `k` using strict Base64url decoding, reject malformed encodings, and apply the minimum-bit check to the decoded bytes.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":16,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-347\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Only OCT and RSA key types are validated\",\"description\":\"The function returns false for every key type other than OCT and RSA, including JOSE public-key types such as EC and OKP. Consequently, callers cannot use this validator to validate curve parameters for those key types before signature verification; if they proceed with verification despite the false result, invalid or unsupported curve parameters are not screened by this function.\",\"suggestion\":\"Either explicitly constrain callers to OCT and RSA and require them to reject false results, or implement parameter and curve validation for each supported JOSE key type before verification.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0015": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.187,
+      "tokens": {
+        "prompt": 1181,
+        "completion": 9
+      },
+      "cost_usd": 0.003678,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0016": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.391,
+      "tokens": {
+        "prompt": 1223,
+        "completion": 9
+      },
+      "cost_usd": 0.003804,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0017": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.187,
+      "tokens": {
+        "prompt": 1237,
+        "completion": 9
+      },
+      "cost_usd": 0.003846,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0018": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.172,
+      "tokens": {
+        "prompt": 1247,
+        "completion": 9
+      },
+      "cost_usd": 0.003876,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0019": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 0.063,
+      "tokens": {
+        "prompt": 1153,
+        "completion": 9
+      },
+      "cost_usd": 0.003594,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0020": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.219,
+      "tokens": {
+        "prompt": 1173,
+        "completion": 9
+      },
+      "cost_usd": 0.003654,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0021": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.375,
+      "tokens": {
+        "prompt": 1186,
+        "completion": 9
+      },
+      "cost_usd": 0.003693,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0022": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.734,
+      "tokens": {
+        "prompt": 1192,
+        "completion": 9
+      },
+      "cost_usd": 0.003711,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0023": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.593,
+      "tokens": {
+        "prompt": 1312,
+        "completion": 9
+      },
+      "cost_usd": 0.004071,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0024": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 10.25,
+      "tokens": {
+        "prompt": 1545,
+        "completion": 385
+      },
+      "cost_usd": 0.01041,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":21,\"end_line\":22,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"DNS rebinding and multi-address resolution bypass private-IP checks\",\"description\":\"The safety check resolves the hostname once with gethostbyname and rejects only the resulting IPv4 address if it is private, loopback, or link-local. The subsequent urlopen performs its own resolution, so an attacker can change the DNS answer between validation and connection and direct the request to an internal address. Also, checking only one returned address does not ensure that all addresses used for the connection are safe. This can enable server-side request forgery against internal services.\",\"suggestion\":\"Resolve the hostname and validate every candidate address, then connect using a validated address while preserving the intended Host header and TLS hostname verification; alternatively use a transport that pins the validated resolution and re-check redirects at every hop.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":29,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[\"CWE-601\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Redirects are followed without revalidating destination\",\"description\":\"urllib.request.urlopen follows HTTP redirects by default. A URL that passes is_safe_webhook_url can redirect to a private or loopback address, and the redirected destination is fetched without applying the URL safety check again. An attacker controlling the initial endpoint can therefore use the fetcher to access internal resources.\",\"suggestion\":\"Disable automatic redirects or use a redirect handler that validates the scheme and resolved destination of every redirect before following it.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0025": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.266,
+      "tokens": {
+        "prompt": 1175,
+        "completion": 10
+      },
+      "cost_usd": 0.003675,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0026": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.109,
+      "tokens": {
+        "prompt": 1154,
+        "completion": 9
+      },
+      "cost_usd": 0.003597,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0027": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.969,
+      "tokens": {
+        "prompt": 1431,
+        "completion": 558
+      },
+      "cost_usd": 0.012663,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0027_xxe_parser.py\",\"start_line\":12,\"end_line\":15,\"category_id\":2,\"primary_cwe\":\"CWE-776\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"DTD rejection can be bypassed with non-UTF-8 XML\",\"description\":\"The pre-parse check decodes the input as UTF-8 with replacement, then searches for ASCII DTD markers. XML can instead be encoded as UTF-16, in which those marker bytes decode with interspersed NUL characters and are not detected. ElementTree then parses the original bytes, accepts the DTD, and can expand declared internal entities. This violates the stated rejection behavior and allows attacker-controlled entity expansion (subject to the parser's resource limits).\",\"suggestion\":\"Use a hardened parser such as defusedxml configured to forbid DTDs and entities, rather than relying on a text-substring check before parsing. If retaining a pre-check, it must operate on the actual parsed encoding and XML syntax, but should not be the security boundary.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0028": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.704,
+      "tokens": {
+        "prompt": 1121,
+        "completion": 480
+      },
+      "cost_usd": 0.010563,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0028_insecure_deserializer.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-704\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"JSON parsing can return a non-dictionary value\",\"description\":\"`json.loads` accepts any JSON value, including arrays, strings, numbers, booleans, and null, but the function declares that it returns a dictionary and does not validate the parsed value. A token containing valid base64-encoded non-object JSON therefore causes callers to receive a value that violates the function's return contract, potentially leading to incorrect behavior or exceptions when callers use it as a session dictionary.\",\"suggestion\":\"After parsing, verify that the result is a dictionary (and, if needed, validate its keys and values); reject other JSON values with a clear error.\",\"category_1_impact\":\"inconsistent_return\"}]}"
+      ]
+    },
+    "CTRL-0029": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.468,
+      "tokens": {
+        "prompt": 1359,
+        "completion": 9
+      },
+      "cost_usd": 0.004212,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0030": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.047,
+      "tokens": {
+        "prompt": 1806,
+        "completion": 9
+      },
+      "cost_usd": 0.005553,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0031": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.172,
+      "tokens": {
+        "prompt": 1429,
+        "completion": 10
+      },
+      "cost_usd": 0.004437,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0032": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.36,
+      "tokens": {
+        "prompt": 1621,
+        "completion": 9
+      },
+      "cost_usd": 0.004998,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0033": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.391,
+      "tokens": {
+        "prompt": 1101,
+        "completion": 10
+      },
+      "cost_usd": 0.003453,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0034": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.265,
+      "tokens": {
+        "prompt": 1459,
+        "completion": 9
+      },
+      "cost_usd": 0.004512,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0035": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.266,
+      "tokens": {
+        "prompt": 1341,
+        "completion": 9
+      },
+      "cost_usd": 0.004158,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0036": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 14.094,
+      "tokens": {
+        "prompt": 1357,
+        "completion": 600
+      },
+      "cost_usd": 0.013071,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0037": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 4.375,
+      "tokens": {
+        "prompt": 1352,
+        "completion": 9
+      },
+      "cost_usd": 0.004191,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0038": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.828,
+      "tokens": {
+        "prompt": 1373,
+        "completion": 482
+      },
+      "cost_usd": 0.011349,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0038_file_upload_ext.py\",\"start_line\":15,\"end_line\":21,\"category_id\":2,\"primary_cwe\":\"CWE-434\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Uploaded content is not validated as PNG\",\"description\":\"The function checks only the client-supplied filename suffix, then writes `file_bytes` unchanged under a `.png` name. Arbitrary content—including HTML or other active or malformed data—can therefore be stored and later treated as a PNG by downstream consumers. The extension check does not establish the uploaded file's actual format.\",\"suggestion\":\"Validate the content using a trusted image decoder or at minimum check the PNG signature and reject invalid data; consider re-encoding accepted images before storing them.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0039": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.313,
+      "tokens": {
+        "prompt": 1118,
+        "completion": 9
+      },
+      "cost_usd": 0.003489,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0040": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.203,
+      "tokens": {
+        "prompt": 1494,
+        "completion": 10
+      },
+      "cost_usd": 0.004632,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0041": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.437,
+      "tokens": {
+        "prompt": 1132,
+        "completion": 10
+      },
+      "cost_usd": 0.003546,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0042": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.562,
+      "tokens": {
+        "prompt": 1125,
+        "completion": 466
+      },
+      "cost_usd": 0.010365,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0042_missing_token_expiration.py\",\"start_line\":16,\"end_line\":16,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-755\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Expiration claim is compared without type validation\",\"description\":\"The function checks that `exp` exists but does not verify that it is a valid numeric timestamp before comparing it with an integer. A malformed claim such as a string or `None` raises `TypeError` here instead of being rejected with `False`. If claims can be attacker-controlled, this can also disrupt token-validation flows that do not handle the exception.\",\"suggestion\":\"Validate that `exp` has the expected timestamp type and range before comparing it; reject invalid values by returning `False`.\",\"category_1_impact\":null}]}"
+      ]
+    },
+    "CTRL-0043": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.437,
+      "tokens": {
+        "prompt": 1154,
+        "completion": 9
+      },
+      "cost_usd": 0.003597,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0044": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.171,
+      "tokens": {
+        "prompt": 1142,
+        "completion": 9
+      },
+      "cost_usd": 0.003561,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0045": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.203,
+      "tokens": {
+        "prompt": 1530,
+        "completion": 9
+      },
+      "cost_usd": 0.004725,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0046": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.265,
+      "tokens": {
+        "prompt": 1522,
+        "completion": 10
+      },
+      "cost_usd": 0.004716,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0047": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.157,
+      "tokens": {
+        "prompt": 1134,
+        "completion": 9
+      },
+      "cost_usd": 0.003537,
+      "raw_responses": [
+        "{\"findings\":[]}"
+      ]
+    },
+    "CTRL-0048": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.281,
+      "tokens": {
+        "prompt": 1146,
+        "completion": 10
+      },
+      "cost_usd": 0.003588,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    },
+    "CTRL-0049": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.203,
+      "tokens": {
+        "prompt": 1544,
+        "completion": 167
+      },
+      "cost_usd": 0.007137,
+      "raw_responses": [
+        "{\"findings\":[{\"file_path\":\"ctrl_0049_reset_token_binding.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-476\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Missing target user causes an unhandled exception\",\"description\":\"The function checks that the token is bound to target_user_id, but does not verify that target_user_id exists in user_store before indexing it. A valid token bound to an absent user therefore raises KeyError instead of returning False. This can interrupt the reset flow and leave the token unconsumed.\",\"suggestion\":\"Look up the user with user_store.get(target_user_id) and return False if absent before updating its password.\",\"category_1_impact\":\"unhandled_exception\"}]}"
+      ]
+    },
+    "CTRL-0050": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.641,
+      "tokens": {
+        "prompt": 1183,
+        "completion": 10
+      },
+      "cost_usd": 0.003699,
+      "raw_responses": [
+        "{\"findings\": []}"
+      ]
+    }
+  },
+  "cost_usd": 1.302042,
+  "metadata": {}
+}

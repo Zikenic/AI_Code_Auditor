@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0014_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CTRL-0014",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "de6ea78076873ca5d0468820c9011af815dcd8e64f925dc8fa0fc1cbaab21fb3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0014_jose_key_verifier.py\",\n      \"start_line\": 18,\n      \"end_line\": 18,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-476\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"None key type raises an unhandled exception\",\n      \"description\": \"The function calls upper() on key_type without checking that it is a string. If a caller supplies None (or another value without an upper method), validation raises AttributeError rather than returning False. This can interrupt verification flows when malformed or absent key-type metadata reaches this function.\",\n      \"suggestion\": \"Validate that key_type is a string before calling upper(), and reject invalid values by returning False or raising a documented validation exception.\",\n      \"category_1_impact\": \"unhandled_exception\"\n    },\n    {\n      \"file_path\": \"ctrl_0014_jose_key_verifier.py\",\n      \"start_line\": 27,\n      \"end_line\": 28,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-704\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Malformed RSA bit length raises an unhandled conversion exception\",\n      \"description\": \"For RSA keys, int() is applied directly to the supplied bit_length. A malformed string, None, or other non-convertible value raises ValueError or TypeError instead of causing validation to fail normally. Untrusted or malformed key metadata can therefore disrupt the caller's verification flow.\",\n      \"suggestion\": \"Validate and safely convert bit_length, handling TypeError and ValueError by rejecting the key.\",\n      \"category_1_impact\": \"unhandled_exception\"\n    }\n  ]\n}",
+  "prompt_tokens": 1846,
+  "completion_tokens": 412,
+  "cost_usd": 0.011718,
+  "duration_seconds": 10.388,
+  "completed_at": "2026-12-01T20:08:37.328744+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

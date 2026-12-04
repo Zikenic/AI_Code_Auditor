@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0018_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0018",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7c59fad56b305e3c129be5701e20df4b40016ccb53a164e4a6bd6515933ba830",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[{\"finding_id\":\"static-ruff-3136742400\",\"triage\":\"likely_false_positive\",\"rationale\":\"The code passes untrusted bytes to ElementTree, but Python's standard xml.etree.ElementTree does not resolve external general entities, so the cited XXE disclosure vulnerability is not demonstrated here. XML expansion and resource-exhaustion risks depend on parser behavior and input; the excerpt alone does not establish an exploitable XML bomb against this parser.\",\"refined_title\":null,\"refined_description\":null},{\"finding_id\":\"static-semgrep-3691789601\",\"triage\":\"likely_false_positive\",\"rationale\":\"The import and call identify a parser consuming untrusted XML, but ElementTree does not resolve external entities, so the finding's claim of XXE data leakage is not supported by this code. No concrete exploitable denial-of-service condition is established by the excerpt.\",\"refined_title\":null,\"refined_description\":null}],\"additional_findings\":[]}",
+  "prompt_tokens": 1920,
+  "completion_tokens": 205,
+  "cost_usd": 0.008835,
+  "duration_seconds": 6.704,
+  "completed_at": "2026-12-01T19:59:35.106550+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

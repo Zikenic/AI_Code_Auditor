@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0042_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0042",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "d5e56a44cd5971c2ce2d27a0801f58c3c603f09fb52797692decec03dcb06ea7",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0042_missing_token_expiration.py\",\"start_line\":16,\"end_line\":16,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-755\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Expiration claim is compared without type validation\",\"description\":\"The function checks that `exp` exists but does not verify that it is a valid numeric timestamp before comparing it with an integer. A malformed claim such as a string or `None` raises `TypeError` here instead of being rejected with `False`. If claims can be attacker-controlled, this can also disrupt token-validation flows that do not handle the exception.\",\"suggestion\":\"Validate that `exp` has the expected timestamp type and range before comparing it; reject invalid values by returning `False`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1125,
+  "completion_tokens": 466,
+  "cost_usd": 0.010365,
+  "duration_seconds": 11.531,
+  "completed_at": "2026-12-01T20:29:45.596051+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0001_single",
+  "run_id": "eval-run-fb95c4ff",
+  "configuration": "C",
+  "case_id": "CTRL-0001",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ddbff91d27e54bdb52438d753d1870f710398d30e9f50869abd343ca5950145f",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":20,\"end_line\":20,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[\"CWE-436\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Substring check can misclassify Transfer-Encoding values\",\"description\":\"The code enables chunking whenever the lowercased Transfer-Encoding header contains the substring \\\"chunked\\\". This also accepts malformed or unrelated values such as \\\"notchunked\\\" or \\\"x-chunked\\\" as a request for chunked framing. On a response, emitting chunked framing when the transfer-coding value does not validly specify chunked can cause framing/protocol disagreement with the peer. Parse the header as comma-separated transfer-coding tokens and recognize an exact, valid chunked token; reject malformed values.\",\"suggestion\":\"Parse and validate Transfer-Encoding according to HTTP token-list syntax, comparing complete coding tokens rather than substrings.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1929,
+  "completion_tokens": 224,
+  "cost_usd": 0.009147,
+  "duration_seconds": 6.91,
+  "completed_at": "2026-12-01T19:33:42.460194+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

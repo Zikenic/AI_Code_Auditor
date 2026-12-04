@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0047_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0047",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "4ff81d50bb05f1825e26ac4bf82ef86403f7b5fcd25238f057d7321fc3b49560",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0047_tenant_isolation_bola.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-863\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client-controlled tenant ID bypasses tenant isolation\",\"description\":\"When client_header_tenant is nonempty, it overrides the tenant associated with the authenticated user token. The function performs no check that the requested tenant matches a tenant the user is authorized to access, so a caller can update another tenant's setting by supplying its identifier in the header.\",\"suggestion\":\"Derive the effective tenant from authenticated server-side identity, or verify the caller is authorized for the requested tenant before writing.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1122,
+  "completion_tokens": 171,
+  "cost_usd": 0.005931,
+  "duration_seconds": 6.125,
+  "completed_at": "2026-12-01T20:22:03.807986+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

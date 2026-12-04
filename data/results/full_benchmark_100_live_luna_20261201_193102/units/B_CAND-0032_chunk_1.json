@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0032_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0032",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "3ef066da1ce1f60a7143b8fbe4fa8d835c5d6f5cbfcfe977cb780b365e906e80",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"zerver/lib/message.py\",\"start_line\":1130,\"end_line\":1138,\"category_id\":1,\"primary_cwe\":\"CWE-682\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Outgoing personal messages can identify the wrong conversation partner\",\"description\":\"For a personal message sent by the current user, this code assumes recipient type_id is the other user's ID. In Zulip, personal messages use a recipient representing the pair, so recipient type_id is not necessarily the other user's ID. As a result, unread-message data for sent messages can be grouped under an incorrect user, causing clients to show the unread conversation as belonging to the wrong person.\",\"suggestion\":\"Derive the other participant from the personal recipient's display-recipient data, excluding the current user, rather than treating recipient type_id as a user ID.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 13427,
+  "completion_tokens": 195,
+  "cost_usd": 0.043206,
+  "duration_seconds": 6.805,
+  "completed_at": "2026-12-01T19:39:31.870342+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0001_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0001",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "556ad0b957b0852ee90ea20ca611c68ae3a8053ecd5404fa9da6830ab170a938",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":16,\"end_line\":20,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Header lookup and chunked detection do not follow HTTP header semantics\",\"description\":\"HTTP field names are case-insensitive, but these lookups only recognize the exact keys `Transfer-Encoding` and `Content-Length`. For example, a lowercase `content-length` header is ignored, causing the function to enable chunking despite an explicit content length. Also, checking whether `chunked` appears anywhere in the transfer-encoding value treats malformed or unrelated values such as `notchunked` as an explicit chunked request. These cases produce an incorrect framing decision.\",\"suggestion\":\"Normalize header names before lookup (or use a case-insensitive header mapping) and parse the Transfer-Encoding value as comma-separated coding tokens, matching `chunked` as a complete token.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1729,
+  "completion_tokens": 582,
+  "cost_usd": 0.013917,
+  "duration_seconds": 13.625,
+  "completed_at": "2026-12-01T20:22:58.093692+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

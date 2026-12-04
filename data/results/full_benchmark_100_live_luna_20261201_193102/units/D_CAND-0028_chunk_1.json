@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0028_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0028",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a5511c8e7c184ca9c6ca6550121765545ec5d8169e92e6fd0eb31088259c7615",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0028_raw_query_format.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Email value is interpolated directly into SQL\",\"description\":\"The email argument is inserted into the SQL statement using an f-string and then executed as SQL. An attacker who controls email can inject SQL syntax, potentially changing the query's conditions or causing other SQL operations to run, depending on the database configuration.\",\"suggestion\":\"Use a parameterized query, for example: cursor.execute(\\\"SELECT id, email, role FROM users WHERE email = ?\\\", (email,)).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1249,
+  "completion_tokens": 162,
+  "cost_usd": 0.006177,
+  "duration_seconds": 6.219,
+  "completed_at": "2026-12-01T20:18:42.103627+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

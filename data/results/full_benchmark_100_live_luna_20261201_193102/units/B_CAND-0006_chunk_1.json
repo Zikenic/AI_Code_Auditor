@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0006_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0006",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "da95440e26db969b9c5ebc6e41cc08faa117069a1967ca062ba86e78849f9119",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":317,\"end_line\":320,\"category_id\":1,\"primary_cwe\":\"CWE-617\",\"alternative_cwes\":[\"CWE-835\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"LocalCache with no limit loops forever on first insertion\",\"description\":\"The default limit is None, so `len(self) >= self.limit` raises TypeError on the first insertion. A limit of zero or a negative value makes the condition remain true after the cache becomes empty; `popitem()` then raises KeyError (and does not insert the requested item). Thus the default constructor and non-positive limits cannot be used to add entries.\",\"suggestion\":\"Define and validate the meaning of an omitted limit, and reject or explicitly handle non-positive limits. Only evict while the cache is nonempty and an insertion would exceed a positive limit.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 3903,
+  "completion_tokens": 202,
+  "cost_usd": 0.014739,
+  "duration_seconds": 6.745,
+  "completed_at": "2026-12-01T19:35:18.929628+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0030_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0030",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "caab9a37d44ae7a6f88f5fac40981324e2ef244a14464049cc7173648bf19a62",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0030_orm_raw_filter.py\",\"start_line\":11,\"end_line\":11,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled status is interpolated into a raw SQL clause\",\"description\":\"The status_value is inserted directly into a raw WHERE clause without parameterization or escaping. If it can be influenced by an untrusted caller, SQL metacharacters can alter the clause and potentially bypass the status filter or inject additional SQL, depending on the ORM and database behavior.\",\"suggestion\":\"Use the ORM's parameterized raw-clause API, binding status_value as a parameter rather than formatting it into the SQL string.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1082,
+  "completion_tokens": 221,
+  "cost_usd": 0.006561,
+  "duration_seconds": 6.859,
+  "completed_at": "2026-12-01T20:19:05.574457+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

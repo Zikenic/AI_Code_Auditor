@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0003_chunk_1",
+  "run_id": "eval-run-fb95c4ff",
+  "configuration": "B",
+  "case_id": "CAND-0003",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ef0c22df8cd35e2ccf3a3b5beb1cadc9560571bd8e90e29280e32aeb388fdb83",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0003_pagination_offset.py\",\"start_line\":11,\"end_line\":13,\"category_id\":1,\"primary_cwe\":\"CWE-193\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Pagination slice skips the first record of each page\",\"description\":\"The start index adds 1 to the zero-based page offset. Consequently page 1 starts at index 1 and omits the first record, while later pages also shift forward by one; records can be skipped across page boundaries and the final page may be incomplete or empty.\",\"suggestion\":\"Use `start_index = (page - 1) * page_size` and keep the end index exclusive at `start_index + page_size`.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1077,
+  "completion_tokens": 171,
+  "cost_usd": 0.005796,
+  "duration_seconds": 5.812,
+  "completed_at": "2026-12-01T19:32:16.847667+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

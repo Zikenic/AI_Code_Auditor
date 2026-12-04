@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0016_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0016",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "96eae4938af28b992bdb7e5acc296800aed5bb6977d5abdcb4f8f975c7bfeeaf",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0016_redos_email.py\",\"start_line\":9,\"end_line\":13,\"category_id\":2,\"primary_cwe\":\"CWE-1333\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Email regex is vulnerable to catastrophic backtracking\",\"description\":\"The repeated groups contain overlapping quantifiers, such as `([a-zA-Z0-9]+[._-]?)+`. On long attacker-controlled strings that nearly match but fail near the end, the regex engine can explore exponentially many partitions before returning, allowing a regular-expression denial of service when this validator processes the input.\",\"suggestion\":\"Replace the nested ambiguous repetition with a linear-time pattern or a non-backtracking parser, and impose a reasonable maximum input length.\",\"category_1_impact\":null},{\"file_path\":\"cand_0016_redos_email.py\",\"start_line\":9,\"end_line\":13,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Trailing newline is accepted as part of a valid email input\",\"description\":\"In Python regular expressions, `$` matches immediately before a final newline. Since `match()` uses this pattern, a valid-looking address followed by `\\\\n` can return `True` even though the entire input does not match the intended email format.\",\"suggestion\":\"Use `fullmatch()` with a pattern that does not rely on `$`, or otherwise explicitly reject newline characters and require the entire input to match.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1132,
+  "completion_tokens": 531,
+  "cost_usd": 0.011361,
+  "duration_seconds": 12.968,
+  "completed_at": "2026-12-01T20:16:46.586004+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

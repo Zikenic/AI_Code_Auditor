@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0026_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0026",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b5749862183007d8aa8a16b626141ca3f24206d66b25084fd9a660b0356cbcc5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"paramiko/transport.py\",\"start_line\":829,\"end_line\":840,\"category_id\":1,\"primary_cwe\":\"CWE-772\",\"alternative_cwes\":[\"CWE-401\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Timed-out channel opens leave channel state registered\",\"description\":\"When opening a channel times out, this code raises without removing the channel from `_channels`, `channel_events`, or `channels_seen`. Repeated requests to an unresponsive or slow peer therefore accumulate per-channel objects and events for the lifetime of the transport, consuming memory and retaining stale state; a later reply may also act on a channel whose caller was told the open failed.\",\"suggestion\":\"On timeout, remove the channel and associated event/seen entries under the transport lock, and ensure any late open response is safely rejected or cleaned up.\",\"category_1_impact\":\"resource_exhaustion\"}]}",
+  "prompt_tokens": 13768,
+  "completion_tokens": 193,
+  "cost_usd": 0.044199,
+  "duration_seconds": 6.205,
+  "completed_at": "2026-12-01T19:38:17.614235+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

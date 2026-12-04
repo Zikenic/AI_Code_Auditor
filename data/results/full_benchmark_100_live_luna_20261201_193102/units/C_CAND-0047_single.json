@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0047_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0047",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "4c0946a55c889fb8c4d1dff20e12a4758f333a226ad443b1006d028f0c214e9d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0047_tenant_isolation_bola.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-863\",\n      \"alternative_cwes\": [\"CWE-639\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Client-supplied tenant ID bypasses tenant isolation\",\n      \"description\": \"When client_header_tenant is truthy, it is used directly as the effective tenant rather than being checked against user_token_tenant or an authorized tenant list. A caller can therefore choose another tenant's ID and write a setting under that tenant's key in the database, enabling cross-tenant modification.\",\n      \"suggestion\": \"Derive the effective tenant from authenticated, authorized server-side identity, or verify that the client-supplied tenant is among the user's authorized tenants before writing.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1643,
+  "completion_tokens": 235,
+  "cost_usd": 0.008454,
+  "duration_seconds": 7.184,
+  "completed_at": "2026-12-01T20:06:06.980098+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0037_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0037",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "289c549cf28c625d5b241c7e6c96736ba84b733e7dddef64601ffae101ac7b22",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0037_symlink_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-59\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted path can escape sandbox or follow symlinks\",\"description\":\"The function joins `relative_name` to `SANDBOX_DIR` and opens the result without validating containment or resolving symlinks. An absolute `relative_name` can cause `os.path.join` to discard the sandbox prefix, `..` components can traverse outside it, and a symlink inside the sandbox can point to an external file. If callers can influence `relative_name`, this can expose files outside the intended sandbox.\",\"suggestion\":\"Reject absolute paths and traversal components, resolve the candidate path and verify it remains beneath the resolved sandbox, and prevent symlink escapes (for example, use directory-relative file access with appropriate no-follow protections).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1089,
+  "completion_tokens": 220,
+  "cost_usd": 0.006567,
+  "duration_seconds": 6.873,
+  "completed_at": "2026-12-01T19:40:06.722318+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

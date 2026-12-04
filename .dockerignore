@@ -1,0 +1,23 @@
+.git
+.venv
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+auditor_dev.db
+data/
+Project Documents/*
+!Project Documents/prompts/
+reports/
+frontend/
+tests/
+.pytest_cache
+.ruff_cache
+.agent-tools
+.agents
+.specify
+specs/
+*.pdf
+*.docx
+*.xlsx

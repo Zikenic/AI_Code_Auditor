@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0009_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0009",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "07a3977afd1c35a20ac94677fc01f952f532837c371c06501c2782f810efaa0b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-9cc283b341\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The Markup construction in do_xmlattr wraps attribute text only after each key and value has been escaped. The resulting markup does not bypass escaping of those values.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-fde4aea089\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"random.choice is used to implement the template's random filter, not to generate credentials, tokens, or other security-sensitive randomness.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-0dda43aa49\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The Markup conversion is applied to the result of urlize, which constructs links and escapes text and URL components; it is not directly marking an arbitrary input string as safe.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-226c4a8ea8\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The Markup usage in do_indent preserves markup status only when the input is already a Markup instance. Plain string input is not converted to safe markup by this operation.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-47a0740500\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"do_truncate uses assert statements to enforce length >= len(end) and leeway >= 0. Python removes these checks under optimization (for example, python -O); invalid values can then produce output that violates the filter's length contract instead of raising the intended error. These conditions should be checked explicitly if they are required at runtime.\",\n      \"refined_title\": \"Runtime validation relies on removable assertions\",\n      \"refined_description\": \"The truncate filter's argument constraints are enforced only by assert. Under optimized execution those checks disappear, allowing invalid length or leeway values to proceed and produce inconsistent results.\"\n    },\n    {\n      \"finding_id\": \"static-ruff-0c95565524\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The tojson filter delegates serialization to htmlsafe_json_dumps, whose purpose is to produce HTML-safe JSON before the result is marked as markup. The Markup wrapper therefore follows the escaping/serialization helper rather than trusting raw input.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-9f9b9adc35\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"do_mark_safe explicitly implements the documented safe filter, which intentionally disables automatic escaping for the supplied value. This is a deliberate template feature, not an accidental unsafe Markup construction; callers must not apply it to untrusted content.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 15713,
+  "completion_tokens": 1227,
+  "cost_usd": 0.065544,
+  "duration_seconds": 24.929,
+  "completed_at": "2026-12-01T19:57:33.723231+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

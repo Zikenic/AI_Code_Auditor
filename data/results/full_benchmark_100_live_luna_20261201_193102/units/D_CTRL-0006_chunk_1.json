@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0006_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0006",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f59657741ba14455600d5ea3de3167db60fcafef40f2057a6fe42d5d9225480b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":18,\"end_line\":18,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Boundary marker can be matched inside another parameter\",\"description\":\"The parser searches for the substring `boundary=` anywhere in the header, without checking that it begins a boundary parameter. For example, a header containing `x-boundary=abc` is accepted as having boundary `abc`. Callers may therefore parse multipart data using a value that is not the header's actual boundary parameter, leading to incorrect or inconsistent parsing.\",\"suggestion\":\"Parse the media type and semicolon-delimited parameters, matching the parameter name `boundary` exactly and handling parameter syntax explicitly.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":27,\"end_line\":31,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Quoted boundary accepts trailing junk\",\"description\":\"After finding the closing quote, the parser returns the quoted value without validating what follows it. Thus a malformed parameter such as `boundary=\\\"abc\\\"junk` is accepted as boundary `abc`, despite the trailing text not being a valid parameter delimiter. This can cause the parser to accept malformed or ambiguous content-type headers and disagree with other components parsing the same header.\",\"suggestion\":\"After the closing quote, require only permitted whitespace followed by a semicolon or end of header; reject other trailing characters.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1344,
+  "completion_tokens": 347,
+  "cost_usd": 0.009237,
+  "duration_seconds": 9.266,
+  "completed_at": "2026-12-01T20:23:49.861225+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

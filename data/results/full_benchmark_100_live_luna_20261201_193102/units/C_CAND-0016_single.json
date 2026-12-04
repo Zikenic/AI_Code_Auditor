@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0016_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0016",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "548eca7f2ce1953e5540b313700098edaf6e9b8beaa63725ba4e5a2aced21c6d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0016_redos_email.py\",\n      \"start_line\": 9,\n      \"end_line\": 13,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-1333\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Email validation regex is vulnerable to catastrophic backtracking\",\n      \"description\": \"The repeated groups contain a `+` quantifier around another `+`-quantified character class, allowing the regex engine to try many partitions of a long run of alphanumeric characters. An attacker can submit a long string that nearly matches, such as a long alphanumeric local part followed by an invalid character instead of `@`, causing excessive backtracking in `match()` and potentially blocking the request-processing thread.\",\n      \"suggestion\": \"Replace the nested quantified pattern with a form that avoids ambiguous repetition, or use a well-tested email validator. Enforce a reasonable maximum input length before matching.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1658,
+  "completion_tokens": 374,
+  "cost_usd": 0.010584,
+  "duration_seconds": 10.076,
+  "completed_at": "2026-12-01T19:59:15.449380+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

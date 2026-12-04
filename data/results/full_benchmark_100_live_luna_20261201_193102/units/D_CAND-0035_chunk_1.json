@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0035_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0035",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7199c8fdddd91c985be849a6a93b0ac2ce7f0a0e3c831421f0a954f115f81757",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0035_file_reader_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-73\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled filename allows path traversal\",\"description\":\"The client-controlled `user_filename` is joined to `STORAGE_DIR` without validating or constraining the resulting path. A filename containing parent-directory components (such as `../../etc/passwd`) can resolve outside the uploads directory, allowing the function to read files accessible to the process. An absolute path may also override the storage directory in `os.path.join`.\",\"suggestion\":\"Resolve the candidate path and verify it remains within the resolved storage directory (using a path-aware containment check), and reject absolute paths and traversal components. Consider opening files relative to a trusted directory descriptor with appropriate safeguards.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1124,
+  "completion_tokens": 203,
+  "cost_usd": 0.006417,
+  "duration_seconds": 6.89,
+  "completed_at": "2026-12-01T20:19:45.119731+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

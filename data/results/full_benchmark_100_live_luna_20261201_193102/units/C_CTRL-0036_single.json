@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0036_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CTRL-0036",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "af573cad8a015c16a06d7ed50c6ea86c58ae5fcef8a8fb462a42db56cd3c953b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"ctrl_0036_zip_slip.py\",\"start_line\":16,\"end_line\":19,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Path check is bypassed by extracting to the original member path\",\"description\":\"The code resolves each member path and verifies that it is within the destination, but then ignores the validated `target_path` and calls `ZipFile.extract(member, dest)`. ZIP extraction interprets the original member name, so an absolute path or traversal component can be handled differently from the resolved path that was checked; the check is therefore not reliably enforced on the actual write. In addition, resolving the target before extraction does not prevent a destination-side symlink from being followed or changed before the write. A crafted archive can consequently write outside the destination directory.\",\"suggestion\":\"Extract each member only after deriving and validating its destination from the member name, and write to that exact validated path without delegating path interpretation to `extract`. Reject absolute paths and traversal components, and ensure symlinks cannot redirect writes outside the destination (for example, by using safe directory/file operations that avoid following symlinks).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1723,
+  "completion_tokens": 277,
+  "cost_usd": 0.009324,
+  "duration_seconds": 7.989,
+  "completed_at": "2026-12-01T20:12:04.575241+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

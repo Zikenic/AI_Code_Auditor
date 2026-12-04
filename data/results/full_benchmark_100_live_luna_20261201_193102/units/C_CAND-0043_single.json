@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0043_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0043",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7548c79ff9aa52a6b127ccb80f58003c97db5f2e0389c11137984f0d294f9cc9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-c1255a3ceb\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The function directly hashes a password with MD5 and returns the digest. MD5 is unsuitable for password storage because it is fast and the code applies no salt or password-specific key derivation, making offline guessing attacks substantially easier if the digest is exposed.\",\n      \"refined_title\": \"Password stored using unsalted MD5\",\n      \"refined_description\": \"hash_user_password encodes the password and computes an MD5 digest. This fast, unsalted hash is unsuitable for password storage and permits efficient offline password guessing from exposed digests.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1725,
+  "completion_tokens": 211,
+  "cost_usd": 0.00834,
+  "duration_seconds": 7.258,
+  "completed_at": "2026-12-01T20:05:20.563443+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

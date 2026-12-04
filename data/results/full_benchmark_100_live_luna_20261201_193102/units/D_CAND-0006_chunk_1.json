@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0006_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0006",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "971d7e3c748a967480f5133f4a852983f5e124d45fef40dd8599f9f45c9dc5d2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":317,\"end_line\":320,\"category_id\":1,\"primary_cwe\":\"CWE-476\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Default LocalCache cannot accept items\",\"description\":\"The default limit is None, but __setitem__ compares len(self) >= self.limit. On the first insertion, Python raises TypeError because an integer cannot be compared with None. A zero or negative limit similarly makes the loop attempt to pop from an empty cache, raising KeyError. Thus constructing LocalCache() (or one with a nonpositive limit) and inserting an item fails rather than providing a usable cache.\",\"suggestion\":\"Define and enforce the intended limit semantics: use a valid default, and handle None as unbounded (or reject it during initialization); reject or safely handle nonpositive limits.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":317,\"end_line\":320,\"category_id\":1,\"primary_cwe\":\"CWE-400\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Replacing an existing cache entry evicts an unrelated entry\",\"description\":\"When the cache is at its limit, assigning to a key that is already present still enters the eviction loop before performing the assignment. It therefore removes the oldest entry even though replacing the existing key would not increase the cache size, causing unnecessary loss of cached data and potentially reducing cache effectiveness.\",\"suggestion\":\"Only evict when inserting a new key that would exceed the limit; handle replacement without removing another entry.\",\"category_1_impact\":\"data_loss\"}]}",
+  "prompt_tokens": 7356,
+  "completion_tokens": 570,
+  "cost_usd": 0.030618,
+  "duration_seconds": 13.141,
+  "completed_at": "2026-12-01T20:14:48.842887+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

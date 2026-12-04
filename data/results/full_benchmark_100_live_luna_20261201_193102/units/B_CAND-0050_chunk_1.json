@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0050_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0050",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0784a18d8ec7875e24700ee610fa83a65e050e9e427afbd6d945b0e11cf4d29c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0050_cors_credentials.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-942\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Reflects arbitrary origins while enabling credentials\",\"description\":\"For any non-empty caller-supplied origin, the function returns that value as Access-Control-Allow-Origin and enables Access-Control-Allow-Credentials. If these headers are used on a resource accessible with browser credentials, an attacker-controlled site can make a cross-origin request and read the response as the victim. The fallback wildcard does not prevent this issue because the supplied origin is reflected without an allowlist.\",\"suggestion\":\"Validate the origin against a strict allowlist before reflecting it, and enable credentialed CORS only for approved origins. Return no permissive CORS headers for untrusted or absent origins.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1059,
+  "completion_tokens": 336,
+  "cost_usd": 0.008217,
+  "duration_seconds": 9.022,
+  "completed_at": "2026-12-01T19:41:34.162418+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0029_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CTRL-0029",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2f8effe49ae8e72c3504ca5b4cad2b694bae8f87a5edd87af7501e30d1a11726",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-eaaed56743\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The host value is checked against a restrictive hostname character allowlist before use, and subprocess.run receives a list of discrete arguments with shell=False. Thus the input cannot be interpreted as shell syntax. The ping argument structure also prevents the value from becoming a separate command.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-fb638c08f8\",\n      \"triage\": \"inconclusive\",\n      \"rationale\": \"The executable is specified as the bare name \\\"ping\\\", so its resolution depends on the process PATH. The excerpt does not establish whether PATH is controlled or trusted in the deployment environment; if an attacker can influence it, a different executable could be launched.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1910,
+  "completion_tokens": 229,
+  "cost_usd": 0.009165,
+  "duration_seconds": 7.2,
+  "completed_at": "2026-12-01T20:11:00.355692+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

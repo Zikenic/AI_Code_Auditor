@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0008_chunk_2",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0008",
+  "chunk_index": 2,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "43b3654bee80e11c0ad0b46f1f51b9b48ee753a96b29fdf483e9a6bc6881660a",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"multipart/multipart.py\",\"start_line\":1811,\"end_line\":1812,\"category_id\":2,\"primary_cwe\":\"CWE-807\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"trust_x_headers is ignored when accepting X-File-Name\",\"description\":\"The function exposes trust_x_headers to control whether X-* headers are trusted, but never checks it. It unconditionally reads X-File-Name and passes the value to FormParser. Callers that set trust_x_headers=False therefore still accept this client-controlled filename for octet-stream uploads, contrary to the parameter's stated security purpose; downstream code may use the supplied name when retaining upload filenames.\",\"suggestion\":\"Only read and pass X-File-Name when trust_x_headers is true; otherwise ignore the header.\",\"category_1_impact\":null},{\"file_path\":\"multipart/multipart.py\",\"start_line\":1867,\"end_line\":1867,\"category_id\":1,\"primary_cwe\":\"CWE-770\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"parse_form drops configuration limits\",\"description\":\"parse_form accepts arbitrary keyword arguments but creates its parser without forwarding them to create_form_parser. In particular, callers cannot configure MAX_BODY_SIZE or file-storage limits through this convenience API, so the parser uses its default unlimited body size. An application relying on parse_form kwargs to enforce a request-size limit can consequently process an unbounded request body.\",\"suggestion\":\"Forward supported parser configuration (for example, config=kwargs.get('config', {})) to create_form_parser, or explicitly expose and pass the configuration parameter.\",\"category_1_impact\":\"denial_of_service\"}]}",
+  "prompt_tokens": 15657,
+  "completion_tokens": 355,
+  "cost_usd": 0.052296,
+  "duration_seconds": 19.594,
+  "completed_at": "2026-12-01T20:15:14.765507+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

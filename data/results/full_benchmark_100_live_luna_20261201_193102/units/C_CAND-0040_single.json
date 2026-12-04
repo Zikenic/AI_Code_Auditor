@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0040_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0040",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "277fb5b71e2d58ad9e0eab7da5f0b6af9d97f4398d79379d95b5722a8bd11d48",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-a57f7f71cc\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"JWT_SECRET_KEY is assigned a literal secret value, and get_signing_secret() returns that value directly. Anyone who can read the source can obtain the signing key, potentially allowing them to forge JWTs accepted by systems that use it.\",\n      \"refined_title\": \"Hard-coded JWT signing secret\",\n      \"refined_description\": \"A JWT signing secret is embedded in source code and returned directly for use. If this key is used to sign or verify tokens in a deployed system, its disclosure enables token forgery; load a secret from a protected runtime configuration or secret manager instead.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1726,
+  "completion_tokens": 175,
+  "cost_usd": 0.007803,
+  "duration_seconds": 5.982,
+  "completed_at": "2026-12-01T20:04:44.590892+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

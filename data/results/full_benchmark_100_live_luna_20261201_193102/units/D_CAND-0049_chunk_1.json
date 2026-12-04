@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0049_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0049",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "98e6f2f23109b02783a89493c443329517105a367408aa495b5badcb32e15280",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0049_reset_token_binding.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-862\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Reset token is not bound to the target user\",\"description\":\"The code treats any token present in token_store as sufficient authorization to reset the password for the caller-supplied target_user_id. It never checks that the token was issued for that user, so a valid token for one account can be used to change another account's password.\",\"suggestion\":\"Store the intended user identity with each reset token and verify it matches target_user_id before changing the password. Consume the token only after successful validation.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1127,
+  "completion_tokens": 173,
+  "cost_usd": 0.005976,
+  "duration_seconds": 6.203,
+  "completed_at": "2026-12-01T20:22:25.257519+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

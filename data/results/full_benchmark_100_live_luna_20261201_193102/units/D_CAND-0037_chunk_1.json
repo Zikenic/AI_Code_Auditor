@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0037_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0037",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "3806436bfa7ea9c0eca521b589a5b43048f36092abbfda595672519ee41a6f01",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0037_symlink_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-59\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"File access follows untrusted paths and symlinks outside the sandbox\",\"description\":\"The caller-controlled relative_name is joined to SANDBOX_DIR without validating that the resulting path remains within the sandbox. Absolute paths or traversal components such as ../ can therefore select files elsewhere. Even when the path is within the sandbox, open() follows symlinks, allowing a symlink there to target an arbitrary readable file. The function then returns that file's contents.\",\"suggestion\":\"Reject absolute paths and traversal, resolve and verify the target is beneath the sandbox, and prevent symlink following when opening files (for example, use directory-relative file operations with no-follow protections and validate the opened file).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1123,
+  "completion_tokens": 213,
+  "cost_usd": 0.006564,
+  "duration_seconds": 6.781,
+  "completed_at": "2026-12-01T20:20:08.583846+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0035_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0035",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e7716f4dcebdaebdcaf60a680c0f0c95041be6cffdc84f944665d2672d18e9ea",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0035_file_reader_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-73\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client filename allows path traversal outside the upload directory\",\"description\":\"The client-controlled `user_filename` is joined to `STORAGE_DIR` without validating or constraining the resulting path. An absolute filename can cause `os.path.join` to discard the storage directory, and a relative filename containing `..` can traverse to other locations. The subsequent `open` may therefore read files outside the intended upload directory, exposing their contents to the caller.\",\"suggestion\":\"Resolve the candidate path and verify it remains within the resolved storage directory before opening it; also reject absolute paths and traversal components. Prefer accepting a validated server-side document identifier rather than an arbitrary path.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1090,
+  "completion_tokens": 206,
+  "cost_usd": 0.00636,
+  "duration_seconds": 6.669,
+  "completed_at": "2026-12-01T19:39:53.450795+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

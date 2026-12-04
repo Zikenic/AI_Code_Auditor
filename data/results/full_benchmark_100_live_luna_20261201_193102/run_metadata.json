@@ -1,0 +1,58 @@
+{
+  "run_id": "eval-run-7601cbae",
+  "mode": "live",
+  "timestamp_start": "2026-12-01T19:34:59.159189+00:00",
+  "timestamp_end": "2026-12-01T20:30:50.249895+00:00",
+  "git_commit": "0940b98792d1dd936d2122d35c01854adf0e89d0",
+  "manifest_path": "D:\\Khai Van\\KhaiVan Data\\CODE\\AI_Code_Auditor_Thesis1\\data\\benchmark_manifest.json",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "total_cases": 100,
+  "defective_cases": 50,
+  "clean_cases": 50,
+  "configurations_evaluated": [
+    "B",
+    "C",
+    "D",
+    "A"
+  ],
+  "model_id": "cx/gpt-6-luna",
+  "base_url": "http://localhost:20128",
+  "benchmark_completion_status": "COMPLETED",
+  "is_complete_benchmark": true,
+  "headline_metrics_valid": true,
+  "dataset_completeness_status": "COMPLETE",
+  "inference_integrity_status": "INTEGRAL",
+  "financial_reconciliation_status": "RECONCILED",
+  "budget_safety_status": "SAFE",
+  "incomplete_reasons": [],
+  "financial_warnings": [],
+  "recovered_lost_responses": [],
+  "configuration_completeness": {
+    "A": {
+      "status": "COMPLETE",
+      "completed_cases": 100,
+      "incomplete_cases": 0,
+      "incomplete_case_ids": []
+    },
+    "B": {
+      "status": "COMPLETE",
+      "completed_cases": 100,
+      "incomplete_cases": 0,
+      "incomplete_case_ids": []
+    },
+    "C": {
+      "status": "COMPLETE",
+      "completed_cases": 100,
+      "incomplete_cases": 0,
+      "incomplete_case_ids": []
+    },
+    "D": {
+      "status": "COMPLETE",
+      "completed_cases": 100,
+      "incomplete_cases": 0,
+      "incomplete_case_ids": []
+    }
+  },
+  "pricing": "unknown/unpriced",
+  "authorized_spending_limit_usd": 1000000.0
+}

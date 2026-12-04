@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0022_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0022",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c30c025614962e81a61c334f501a54309d4e54e5aa4e5d2b9496741491d260db",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0022_insecure_deserializer.py\",\"start_line\":13,\"end_line\":14,\"category_id\":2,\"primary_cwe\":\"CWE-502\",\"alternative_cwes\":[\"CWE-94\"],\"severity\":\"critical\",\"confidence\":\"high\",\"title\":\"Untrusted pickle data can execute arbitrary code\",\"description\":\"The token is base64-decoded and passed directly to pickle.loads. Base64 encoding does not authenticate or make data safe; an attacker who can supply or modify token_str can craft a pickle payload that executes arbitrary code during deserialization, potentially compromising the process and its environment.\",\"suggestion\":\"Do not deserialize untrusted data with pickle. Use a non-executable format such as JSON with strict schema validation; if tokens require integrity, authenticate them with a MAC or signature before processing.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1063,
+  "completion_tokens": 182,
+  "cost_usd": 0.005919,
+  "duration_seconds": 5.963,
+  "completed_at": "2026-12-01T19:37:53.713282+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

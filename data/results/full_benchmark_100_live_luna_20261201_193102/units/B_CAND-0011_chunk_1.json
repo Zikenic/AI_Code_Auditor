@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0011_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0011",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "315a1985acaf9fcb851f0b418e71bc7159ef4f040e5a2910ed0e31a0ebc8e382",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0011_retry_backoff_jitter.py\",\"start_line\":11,\"end_line\":13,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[\"CWE-834\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Backoff can be negative and is not capped below\",\"description\":\"The function does not validate that attempt, base_delay, and max_delay are nonnegative. A negative attempt or base_delay can make exp_delay negative; because jitter is drawn from [-exp_delay, 0], the resulting delay can be negative, which can cause callers to pass an invalid duration to sleep and raise an exception. Also, for nonnegative inputs the negative jitter can reduce the delay to zero, and min() only applies an upper bound, so the result is not guaranteed to be a positive backoff interval.\",\"suggestion\":\"Validate input bounds and clamp the computed delay to an appropriate nonnegative minimum and max_delay; ensure the jitter range is derived from a nonnegative exp_delay.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1098,
+  "completion_tokens": 229,
+  "cost_usd": 0.006729,
+  "duration_seconds": 7.152,
+  "completed_at": "2026-12-01T19:36:21.618288+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

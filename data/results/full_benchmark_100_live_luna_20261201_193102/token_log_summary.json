@@ -1,0 +1,76 @@
+{
+  "gateway": "localhost:20128",
+  "official_gateway": "https://ninerouter-ggmo.onrender.com",
+  "time_window_utc": {
+    "start": "2026-12-01T19:31:05.074750+00:00",
+    "end": "2026-12-01T20:30:50.088943+00:00"
+  },
+  "time_window_utc_plus_7": {
+    "start": "2026-12-02T02:31:05.074750+07:00",
+    "end": "2026-12-02T03:30:50.088943+07:00"
+  },
+  "observed_router_headers": [
+    [
+      "content-type",
+      "application/json"
+    ]
+  ],
+  "count_tokens_calls": {
+    "requests": 1,
+    "http_200": 1,
+    "errors": 0,
+    "input_tokens": 14
+  },
+  "messages_per_config": {
+    "B": {
+      "requests": 106,
+      "http_200": 106,
+      "errors": 0,
+      "input_tokens": 277689,
+      "output_tokens": 18776,
+      "total_tokens": 296465,
+      "stop_reasons": {
+        "end_turn": 106
+      },
+      "response_models": {
+        "gpt-6-luna": 106
+      }
+    },
+    "C": {
+      "requests": 100,
+      "http_200": 100,
+      "errors": 0,
+      "input_tokens": 301689,
+      "output_tokens": 28625,
+      "total_tokens": 330314,
+      "stop_reasons": {
+        "end_turn": 100
+      },
+      "response_models": {
+        "gpt-6-luna": 100
+      }
+    },
+    "D": {
+      "requests": 107,
+      "http_200": 107,
+      "errors": 0,
+      "input_tokens": 352131,
+      "output_tokens": 16900,
+      "total_tokens": 369031,
+      "stop_reasons": {
+        "end_turn": 107
+      },
+      "response_models": {
+        "gpt-6-luna": 107
+      }
+    }
+  },
+  "messages_grand_total": {
+    "requests": 313,
+    "http_200": 313,
+    "errors": 0,
+    "input_tokens": 931509,
+    "output_tokens": 64301,
+    "total_tokens": 995810
+  }
+}

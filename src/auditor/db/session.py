@@ -3,7 +3,7 @@
 import os
 from collections.abc import Generator
 
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 
 from auditor.db.models import Base
@@ -13,17 +13,34 @@ DEFAULT_SQLITE_URL = "sqlite:///./auditor_dev.db"
 
 
 def get_database_url() -> str:
-    """Retrieve database connection URL from environment or fallback to default SQLite."""
-    return os.environ.get("DATABASE_URL", DEFAULT_SQLITE_URL)
+    """Retrieve database connection URL from environment or fallback to default SQLite.
+
+    Checks ``DATABASE_URL`` first, then falls back to ``AUDITOR_DATABASE_URL``,
+    and finally to ``DEFAULT_SQLITE_URL``.
+    """
+    return (
+        os.environ.get("DATABASE_URL")
+        or os.environ.get("AUDITOR_DATABASE_URL")
+        or DEFAULT_SQLITE_URL
+    )
 
 
 def create_db_engine(url: str | None = None) -> Engine:
     """Create SQLAlchemy engine with appropriate dialect arguments."""
     db_url = url or get_database_url()
-    connect_args = {}
+    connect_args: dict[str, object] = {}
     if db_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
-    return create_engine(db_url, connect_args=connect_args)
+        connect_args["timeout"] = 15.0
+    engine = create_engine(db_url, connect_args=connect_args)
+    if db_url.startswith("sqlite"):
+        @event.listens_for(engine, "connect")
+        def _set_sqlite_pragmas(dbapi_conn, _connection_record) -> None:
+            cursor = dbapi_conn.cursor()
+            cursor.execute("PRAGMA journal_mode=WAL")
+            cursor.execute("PRAGMA busy_timeout=15000")
+            cursor.close()
+    return engine
 
 
 class DatabaseSessionManager:

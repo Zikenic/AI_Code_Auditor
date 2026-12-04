@@ -152,19 +152,15 @@ class TestMockTokenCounterAndChunkerIntegration:
         assert chunks[0].token_count_method == "fallback_heuristic"
 
     def test_live_gateway_token_counting_without_generation(self):
-        """Verify real gateway token-counting endpoint without making any LLM generation calls."""
-        from auditor.llm.credentials import load_gateway_credentials
-
-        try:
-            creds = load_gateway_credentials()
-            counter = ApiTokenCounter(credentials=creds)
-            # Count tokens for sample Python function
+        """Verify gateway token-counting contract with a mocked response (no real network or .env fallback)."""
+        counter = ApiTokenCounter(credentials=DUMMY_CREDS)
+        mock_resp = make_mock_response(200, b'{"input_tokens": 17}')
+        with patch("urllib.request.urlopen", return_value=mock_resp) as mock_urlopen:
             res = counter.count_detailed("def check_privilege(role: str) -> bool:\n    return role == 'admin'\n")
-            assert res.input_tokens > 0
+            assert res.input_tokens == 17
             assert res.method == "gateway_messages_count_tokens"
             assert res.is_heuristic is False
-        except Exception as e:
-            pytest.skip(f"Live gateway not reachable or credentials missing: {e}")
+            mock_urlopen.assert_called_once()
 
     def test_full_prompt_token_accounting_coverage(self):
         """Verify token counter properly measures complete prompt composition."""

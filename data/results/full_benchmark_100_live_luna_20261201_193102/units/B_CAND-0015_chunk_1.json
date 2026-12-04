@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0015_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0015",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "31a772e4e99aef1ad4d4be764a5200df32770b9382999c75a8c4339fe20c781e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"django/contrib/postgres/aggregates/general.py\",\"start_line\":54,\"end_line\":58,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"StringAgg delimiter is interpolated into SQL without parameterization\",\"description\":\"The delimiter is inserted into the SQL template as a quoted string literal via template interpolation. It is not bound as a query parameter or escaped here. If a delimiter contains a quote and SQL syntax, it can break out of the literal and inject SQL into the aggregate query.\",\"suggestion\":\"Pass the delimiter as a bound expression/parameter rather than interpolating it into the SQL template; if the API requires a literal, ensure it is safely quoted by the database backend.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1449,
+  "completion_tokens": 452,
+  "cost_usd": 0.011127,
+  "duration_seconds": 11.409,
+  "completed_at": "2026-12-01T19:36:46.331527+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

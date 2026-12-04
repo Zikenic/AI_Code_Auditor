@@ -92,6 +92,9 @@ class ConfigBAuditEngine:
         forbidden_leakage_terms: list[str] | None = None,
         static_findings: list[dict[str, Any]] | None = None,
         config_name: str = "B",
+        total_file_lines_override: int | None = None,
+        file_line_bounds: dict[str, int] | None = None,
+        add_line_numbers: bool = True,
     ) -> tuple[AuditStatus, list[PredictedFinding], dict[str, Any]]:
         """Audit target file source code through Configuration B or C pipeline.
 
@@ -102,7 +105,11 @@ class ConfigBAuditEngine:
         start_time = time.time()
 
         # Step 1: Chunk source code according to hierarchical policy
-        chunks: list[SourceChunk] = self.chunker.chunk_source(raw_source, file_path)
+        chunks: list[SourceChunk] = self.chunker.chunk_source(
+            raw_source,
+            file_path,
+            add_line_numbers=add_line_numbers,
+        )
         if not chunks:
             return AuditStatus.SUCCESS, [], {"total_chunks": 0, "duration": 0.0}
 
@@ -317,12 +324,18 @@ class ConfigBAuditEngine:
 
             # Parse and validate response
             try:
+                effective_total_lines = (
+                    max(chunk.total_lines, total_file_lines_override)
+                    if total_file_lines_override is not None
+                    else chunk.total_lines
+                )
                 chunk_findings = self.parser.parse_response(
                     raw_text=response_text,
                     expected_file_path=file_path,
-                    total_file_lines=chunk.total_lines,
+                    total_file_lines=effective_total_lines,
                     chunk_start_line=chunk.start_line,
                     chunk_end_line=chunk.end_line,
+                    file_line_bounds=file_line_bounds,
                 )
                 case_findings.extend(chunk_findings)
             except Exception as e:

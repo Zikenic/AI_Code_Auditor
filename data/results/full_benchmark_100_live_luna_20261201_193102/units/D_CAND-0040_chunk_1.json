@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0040_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0040",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a9dccb7abf4f76d5e1ba58c9a0f2ac20162799e90a40a00378273f0add590bf5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0040_hardcoded_jwt_secret.py\",\"start_line\":8,\"end_line\":8,\"category_id\":5,\"primary_cwe\":\"CWE-798\",\"alternative_cwes\":[\"CWE-321\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Hard-coded JWT signing secret\",\"description\":\"The JWT signing secret is embedded directly in the source and returned by get_signing_secret(). Anyone who can read the source, a source archive, or a deployed package can obtain the key and forge tokens that pass verification wherever this key is trusted.\",\"suggestion\":\"Load the secret from a protected runtime secret store or environment configuration, rotate this exposed key, and ensure deployments reject the placeholder value.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1227,
+  "completion_tokens": 163,
+  "cost_usd": 0.006126,
+  "duration_seconds": 6.031,
+  "completed_at": "2026-12-01T20:20:44.131765+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

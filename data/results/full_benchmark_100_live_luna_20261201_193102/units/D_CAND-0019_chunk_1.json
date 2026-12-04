@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0019_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0019",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c05e86ab9dc19fb98ac8de13873a7d1e02ab8875ad719fe6a27a344d701cff6b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":329,\"end_line\":330,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Route duplicate check uses unnormalized HTTP method\",\"description\":\"The method is compared with existing routes before `AbstractRoute` uppercases it. Adding a route with a lowercase method such as `get` after registering `GET` bypasses the duplicate check; the second route is then stored as `GET` but can never be reached because resolution returns the first matching route. This can silently dispatch to a different handler than the newly registered endpoint suggests.\",\"suggestion\":\"Normalize and validate the method before checking existing routes, or compare against `method.upper()` here.\",\"category_1_impact\":\"inconsistent_return\"},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":670,\"end_line\":670,\"category_id\":1,\"primary_cwe\":\"CWE-675\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Missing file raises the HTTPNotFound class instead of an exception\",\"description\":\"When the resolved static path is neither a directory nor a file, this branch raises the `HTTPNotFound` class without instantiating it. Python raises a `TypeError` because an exception class, rather than an exception instance, is passed to `raise`; requests for nonexistent static files therefore produce an internal server error instead of a 404.\",\"suggestion\":\"Raise `HTTPNotFound()` in this branch.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":695,\"end_line\":699,\"category_id\":2,\"primary_cwe\":\"CWE-79\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Directory index inserts filenames into HTML without escaping\",\"description\":\"With `show_index=True`, filesystem entry names and the displayed relative path are interpolated directly into HTML text and an `href` attribute. A filename containing HTML markup or quotes can inject executable markup/script into the directory listing, affecting users who browse that listing. This is a stored XSS vector for anyone able to create files in the served directory.\",\"suggestion\":\"HTML-escape displayed names and paths, and URL-encode each path component when constructing links; use a safe HTML templating mechanism.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 17603,
+  "completion_tokens": 516,
+  "cost_usd": 0.060549,
+  "duration_seconds": 12.297,
+  "completed_at": "2026-12-01T20:17:25.394496+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

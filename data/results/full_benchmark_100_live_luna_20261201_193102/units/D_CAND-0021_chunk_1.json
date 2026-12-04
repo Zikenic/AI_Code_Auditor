@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0021_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0021",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e4ca5a5adad3b236f806bb495026ae1798c5b970502835910fd7f773620e6f34",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"starlette/staticfiles.py\",\"start_line\":172,\"end_line\":175,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-184\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Directory containment check uses unsafe common-prefix matching\",\"description\":\"`os.path.commonprefix` compares character prefixes rather than path components. If the configured static root is, for example, `/srv/www` and a requested path resolves to `/srv/www-private/secret`, the computed common prefix is `/srv/www`, so the check accepts and serves a file outside the configured root. This breaks the intended directory boundary and can expose files when a sibling directory shares the root's textual prefix.\",\"suggestion\":\"Use a component-aware containment check, such as `os.path.commonpath([full_path, directory]) == directory` (with suitable handling for different drives), or `os.path`-based relative-path validation. Preserve the intended symlink policy when checking resolved paths.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 5782,
+  "completion_tokens": 222,
+  "cost_usd": 0.020676,
+  "duration_seconds": 6.922,
+  "completed_at": "2026-12-01T20:17:35.471668+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0050_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0050",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "717d12add12dea55bd70489acd440f2345011be71216aec048c3a5fca981f13b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0050_cors_credentials.py\",\"start_line\":10,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-942\",\"alternative_cwes\":[\"CWE-346\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"CORS credentials are enabled for an unrestricted origin\",\"description\":\"The function returns the caller-provided origin without validating it and enables credentials for every response. When an untrusted origin is supplied, a browser may allow that origin's JavaScript to make credentialed cross-origin requests and read the response, exposing data or actions available to the user's session. If origin is None or otherwise falsy, the function returns the wildcard origin together with credentials; browsers reject that combination for credentialed sharing, but this does not mitigate the unrestricted reflection case.\",\"suggestion\":\"Validate the request origin against an explicit allowlist and return credentials-enabled CORS headers only for approved origins. Do not use a wildcard origin when credentials are enabled.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1619,
+  "completion_tokens": 223,
+  "cost_usd": 0.008202,
+  "duration_seconds": 7.27,
+  "completed_at": "2026-12-01T20:06:42.050692+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

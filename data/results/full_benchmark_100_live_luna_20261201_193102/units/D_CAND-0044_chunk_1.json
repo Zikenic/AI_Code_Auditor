@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0044_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0044",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6c06bfa20c07cfc909d8155f5b71cbc2d1b4db2797ee9b18a74e93c449dd4d19",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0044_session_fixation.py\",\"start_line\":11,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-384\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Authenticated identity is bound to the existing session\",\"description\":\"The function marks the supplied session as authenticated and adds the user identity without rotating or replacing the session identifier. If this dictionary represents a session established before authentication, an attacker who can obtain or choose that session can retain access after the victim authenticates, resulting in session fixation.\",\"suggestion\":\"After successful authentication, invalidate the pre-authentication session and create a new session with a fresh, unpredictable identifier before storing authenticated state.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1091,
+  "completion_tokens": 244,
+  "cost_usd": 0.006933,
+  "duration_seconds": 7.344,
+  "completed_at": "2026-12-01T20:21:31.820632+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

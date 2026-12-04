@@ -1,0 +1,75 @@
+{
+  "run_id": "eval-run-7601cbae",
+  "mode": "live",
+  "disclaimer": "Exact token counts logged; cost is unpriced for this model.",
+  "authorized_ceiling_usd": 1000000.0,
+  "hard_stop_threshold_usd": 950000.0,
+  "baseline_historical_spend_usd": 0.0,
+  "historical_prior_spend_usd": 0.0,
+  "project_reconciled_spend_usd": "unknown/unpriced",
+  "project_uncertain_spend_usd": "unknown/unpriced",
+  "project_active_reservations_usd": "unknown/unpriced",
+  "cumulative_effective_project_spend_usd": "unknown/unpriced",
+  "remaining_safety_margin_usd": "unknown/unpriced",
+  "has_uncertain_expenditure": false,
+  "configurations": {
+    "A": {
+      "evaluated_cases": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "llm_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "cost_usd": "unknown/unpriced",
+      "total_duration_seconds": 437.86,
+      "mean_latency_seconds": 4.379
+    },
+    "B": {
+      "evaluated_cases": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "llm_calls": 100,
+      "prompt_tokens": 277689,
+      "completion_tokens": 18776,
+      "total_tokens": 296465,
+      "cost_usd": "unknown/unpriced",
+      "total_duration_seconds": 627.27,
+      "mean_latency_seconds": 6.273
+    },
+    "C": {
+      "evaluated_cases": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "llm_calls": 100,
+      "prompt_tokens": 301689,
+      "completion_tokens": 28625,
+      "total_tokens": 330314,
+      "cost_usd": "unknown/unpriced",
+      "total_duration_seconds": 1338.05,
+      "mean_latency_seconds": 13.38
+    },
+    "D": {
+      "evaluated_cases": 100,
+      "successful_cases": 100,
+      "failed_cases": 0,
+      "llm_calls": 100,
+      "prompt_tokens": 350594,
+      "completion_tokens": 16684,
+      "total_tokens": 367278,
+      "cost_usd": "unknown/unpriced",
+      "total_duration_seconds": 613.67,
+      "mean_latency_seconds": 6.137
+    }
+  },
+  "totals": {
+    "llm_calls": 300,
+    "prompt_tokens": 929972,
+    "completion_tokens": 64085,
+    "total_tokens": 994057,
+    "cost_usd_this_run": "unknown/unpriced",
+    "cumulative_total_spend_usd": "unknown/unpriced",
+    "remaining_authorized_budget_usd": "unknown/unpriced",
+    "budget_ceiling_breached": false
+  }
+}

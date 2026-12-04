@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0038_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0038",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c664f14d85fcd3c06c5bae3ba5c142495767c006de857dde1dd75caa0eaf46e6",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0038_file_upload_ext.py\",\"start_line\":15,\"end_line\":21,\"category_id\":2,\"primary_cwe\":\"CWE-434\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Uploaded content is not validated as PNG\",\"description\":\"The function checks only the client-supplied filename suffix, then writes `file_bytes` unchanged under a `.png` name. Arbitrary content—including HTML or other active or malformed data—can therefore be stored and later treated as a PNG by downstream consumers. The extension check does not establish the uploaded file's actual format.\",\"suggestion\":\"Validate the content using a trusted image decoder or at minimum check the PNG signature and reject invalid data; consider re-encoding accepted images before storing them.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1373,
+  "completion_tokens": 482,
+  "cost_usd": 0.011349,
+  "duration_seconds": 11.797,
+  "completed_at": "2026-12-01T20:29:06.045717+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

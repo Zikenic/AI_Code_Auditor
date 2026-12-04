@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0029_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0029",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b8a706f814ac0347d2ab915020f3f20a9a3ac6960a6278b617c4304cb2ec16d3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0029_second_order_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Stored department filter is interpolated into SQL\",\"description\":\"The department filter is inserted directly into the SQL statement inside a quoted string. If the stored value contains SQL syntax, it can alter the query when the report runs, potentially bypassing the department restriction or exposing payroll records. This is a second-order injection risk when the value was stored earlier and later used here.\",\"suggestion\":\"Use a parameterized query, for example: `cur.execute(\\\"SELECT employee_name, salary FROM payroll WHERE department = ?\\\", (stored_department_filter,))`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1258,
+  "completion_tokens": 179,
+  "cost_usd": 0.006459,
+  "duration_seconds": 6.188,
+  "completed_at": "2026-12-01T20:18:53.570604+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

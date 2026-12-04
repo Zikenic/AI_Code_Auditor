@@ -1,8 +1,8 @@
 """API request, response, and error envelope schemas."""
 
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class ErrorDetail(BaseModel):
@@ -71,6 +71,11 @@ class FindingDetail(BaseModel):
     severity: str
     title: str
     description: str
+    suggestion: str | None = None
+    verification_status: str = "unverified"
+    feedback_note: str | None = None
+    feedback_by: str | None = None
+    feedback_at: str | None = None
 
 
 class AuditResponse(BaseModel):
@@ -91,3 +96,110 @@ class AuditResponse(BaseModel):
     finding_count: int = 0
     findings: list[FindingDetail] = Field(default_factory=list)
     provenance: dict[str, Any] = Field(default_factory=dict)
+    superseded_by_audit_id: str | None = None
+    cache_hit_from_audit_id: str | None = None
+
+
+class AuditListItem(BaseModel):
+    """Summary representation of an audit for list/history views."""
+
+    audit_id: str
+    request_id: str
+    status: str
+    repository: str
+    head_commit: str
+    base_commit: str | None = None
+    pr_number: int | None = None
+    configuration: str
+    created_at: str
+    completed_at: str | None = None
+    duration_seconds: float | None = None
+    error_message: str | None = None
+    finding_count: int = 0
+    superseded_by_audit_id: str | None = None
+    cache_hit_from_audit_id: str | None = None
+
+
+class AuditListResponse(BaseModel):
+    """Paginated audit history response."""
+
+    items: list[AuditListItem] = Field(default_factory=list)
+    total: int = 0
+    limit: int = 50
+    offset: int = 0
+
+
+class FindingFeedbackRequest(BaseModel):
+    """Reviewer verification feedback payload for a finding."""
+
+    verification_status: Literal["unverified", "confirmed", "false_positive"]
+    feedback_note: str | None = None
+    feedback_by: str | None = None
+
+
+class FindingFeedbackResponse(BaseModel):
+    """Updated finding feedback state."""
+
+    finding_id: str
+    audit_id: str
+    verification_status: str
+    feedback_note: str | None = None
+    feedback_by: str | None = None
+    feedback_at: str | None = None
+
+
+ALLOWED_REPO_POLICY_KEYS = frozenset(
+    {"include_globs", "exclude_globs", "enabled_categories", "min_severity", "max_api_cost_usd"}
+)
+
+
+class RepositoryPolicyConfig(BaseModel):
+    """Strict repository audit policy configuration (rejects arbitrary or secret keys)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    include_globs: list[str] | None = None
+    exclude_globs: list[str] | None = None
+    enabled_categories: list[int] | None = None
+    min_severity: Literal["low", "medium", "high", "critical"] | None = None
+    max_api_cost_usd: float | None = Field(default=None, ge=0.0, le=1000.0)
+
+    @field_validator("enabled_categories")
+    @classmethod
+    def _validate_categories(cls, val: list[int] | None) -> list[int] | None:
+        if val is not None:
+            for item in val:
+                if item < 1 or item > 6:
+                    raise ValueError("Category IDs must be between 1 and 6.")
+        return val
+
+
+def sanitize_stored_repo_config(raw: dict[str, Any] | None) -> dict[str, Any]:
+    """Strip unknown or legacy keys from stored repository config on read."""
+    if not isinstance(raw, dict):
+        return {}
+    filtered = {k: v for k, v in raw.items() if k in ALLOWED_REPO_POLICY_KEYS}
+    try:
+        validated = RepositoryPolicyConfig(**filtered)
+        return validated.model_dump(exclude_none=True)
+    except Exception:
+        return {}
+
+
+class RepositoryConfigRequest(BaseModel):
+    """Repository audit policy and configuration update payload."""
+
+    default_configuration: Literal["A", "B", "C", "D"] | None = None
+    config: RepositoryPolicyConfig | None = None
+
+
+class RepositoryConfigResponse(BaseModel):
+    """Repository configuration representation."""
+
+    id: str
+    full_name: str
+    html_url: str | None = None
+    default_configuration: str
+    config: dict[str, Any] = Field(default_factory=dict)
+    created_at: str
+    updated_at: str

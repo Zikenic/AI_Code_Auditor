@@ -8,10 +8,13 @@ Ensures:
 
 from __future__ import annotations
 
+import datetime
 import json
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol, runtime_checkable
 
 from auditor.llm.credentials import GatewayCredentials, load_gateway_credentials
@@ -56,11 +59,58 @@ class ITokenCounter(Protocol):
 class ApiTokenCounter:
     """Official API token counter utilizing /v1/messages/count_tokens."""
 
-    def __init__(self, credentials: GatewayCredentials, model_id: str | None = None, timeout: float = 30.0):
+    def __init__(
+        self,
+        credentials: GatewayCredentials,
+        model_id: str | None = None,
+        timeout: float = 30.0,
+        token_log_path: Path | str | None = None,
+    ):
         self.credentials = credentials
         self.model_id = model_id or credentials.model_id
         self.timeout = timeout
         self.endpoint_url = f"{credentials.base_url}/v1/messages/count_tokens"
+        self.token_log_path = Path(token_log_path) if token_log_path is not None else None
+        self._req_run_id: str | None = None
+        self._req_config: str | None = None
+        self._req_case_id: str | None = None
+
+    def set_request_context(
+        self,
+        run_id: str | None = None,
+        config: str | None = None,
+        case_id: str | None = None,
+    ) -> None:
+        self._req_run_id = run_id
+        self._req_config = config
+        self._req_case_id = case_id
+
+    def _log_attempt(
+        self,
+        *,
+        input_tokens: int,
+        stop_reason: str | None,
+        http_status: int | None,
+        latency_s: float,
+    ) -> None:
+        if self.token_log_path is None:
+            return
+        self.token_log_path.parent.mkdir(parents=True, exist_ok=True)
+        entry = {
+            "timestamp_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+            "run_id": self._req_run_id,
+            "config": self._req_config,
+            "case_id": self._req_case_id,
+            "endpoint": "/v1/messages/count_tokens",
+            "model": self.model_id,
+            "input_tokens": input_tokens,
+            "output_tokens": 0,
+            "stop_reason": stop_reason,
+            "http_status": http_status,
+            "latency_s": latency_s,
+        }
+        with self.token_log_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
     def count_detailed(
         self,
@@ -168,19 +218,46 @@ class ApiTokenCounter:
             method="POST",
         )
 
+        t0 = time.monotonic()
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as response:
+                http_status = getattr(response, "status", 200)
                 res_body = response.read().decode("utf-8")
                 data = json.loads(res_body)
                 if "input_tokens" not in data:
+                    self._log_attempt(
+                        input_tokens=0,
+                        stop_reason="invalid_response",
+                        http_status=http_status,
+                        latency_s=round(time.monotonic() - t0, 3),
+                    )
                     raise TokenCounterError(f"Invalid response from count_tokens endpoint: {res_body}")
-                return int(data["input_tokens"])
+                tok = int(data["input_tokens"])
+                self._log_attempt(
+                    input_tokens=tok,
+                    stop_reason="ok",
+                    http_status=http_status,
+                    latency_s=round(time.monotonic() - t0, 3),
+                )
+                return tok
         except urllib.error.HTTPError as e:
             err_msg = e.read().decode("utf-8", errors="replace")
+            self._log_attempt(
+                input_tokens=0,
+                stop_reason="http_error",
+                http_status=e.code,
+                latency_s=round(time.monotonic() - t0, 3),
+            )
             raise TokenCounterError(f"API count_tokens request failed (HTTP {e.code}): {err_msg}") from e
         except TokenCounterError:
             raise
         except Exception as e:
+            self._log_attempt(
+                input_tokens=0,
+                stop_reason="error",
+                http_status=None,
+                latency_s=round(time.monotonic() - t0, 3),
+            )
             raise TokenCounterError(f"Failed to communicate with token counting endpoint: {str(e)}") from e
 
     def count_source_tokens(self, text: str) -> int:

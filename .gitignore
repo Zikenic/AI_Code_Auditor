@@ -55,5 +55,26 @@ htmlcov/
 # Evidence extracted revisions (fetched dynamically on demand)
 data/evidence/*/revisions/
 
-# Agent configs
-.agents/
+# Never ignore fixture files, but ignore compiled caches inside them
+!data/fixtures/**
+data/fixtures/**/__pycache__/
+
+# Local SQLite databases & Frontend build artifacts
+auditor_dev.db
+*.db
+*.db-wal
+*.db-shm
+frontend/node_modules/
+frontend/dist/
+
+# Local Word locks, backup docs, runtime ledger locks, and diagram JAR
+~$*
+*.orig.docx
+data/results/**/*.lock
+tools/plantuml.jar
+
+
+# Others
+*.ua
+.ua/
+start_auditor.bat

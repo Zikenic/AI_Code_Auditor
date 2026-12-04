@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0031_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0031",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "df914ab89ac5175cdb4e5b8deb50e282ff25e4b979d4846e82a0daaf3e80d24d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"jupyterhub/apihandlers/users.py\",\"start_line\":99,\"end_line\":105,\"category_id\":1,\"primary_cwe\":\"CWE-1236\",\"alternative_cwes\":[\"CWE-682\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Active-user join duplicates distort pagination and counts\",\"description\":\"Joining users to spawners produces one SQL result row per matching spawner. The query then applies offset/limit to those rows (line 156), while ORM iteration may deduplicate User objects. Users with multiple active spawners can therefore consume multiple page slots, causing pages to contain fewer distinct users or omit users that should appear; full_query.count() can also report a count of joined rows rather than distinct users. The same issue affects the ready filter, which post-filters only the already-limited rows.\",\"suggestion\":\"Query distinct user IDs or use an EXISTS condition for active spawners, and compute the total as a distinct-user count before applying pagination.\",\"category_1_impact\":\"inconsistent_return\"},{\"file_path\":\"jupyterhub/apihandlers/users.py\",\"start_line\":318,\"end_line\":329,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"User rename bypasses username validation\",\"description\":\"The patch handler accepts a replacement name after only checking whether another user currently has that name. Unlike the user-creation paths, it does not normalize the value or call the authenticator's validate_username method. An admin can therefore rename an account to a username that violates the configured username policy, potentially creating identities that authentication cannot consistently address or that break downstream assumptions.\",\"suggestion\":\"Normalize and validate any replacement username using the same authenticator checks as user creation before assigning it.\",\"category_1_impact\":null},{\"file_path\":\"jupyterhub/apihandlers/users.py\",\"start_line\":571,\"end_line\":573,\"category_id\":1,\"primary_cwe\":\"CWE-476\",\"alternative_cwes\":[\"CWE-391\"],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Server deletion dereferences a missing user\",\"description\":\"Unlike the corresponding POST handler, DELETE does not check whether find_user returned None before using user.spawners and user.orm_spawners. A request targeting a nonexistent username can reach these dereferences and raise an unhandled AttributeError instead of returning a 404.\",\"suggestion\":\"Check for user is None immediately after find_user and raise HTTPError(404), as the other server handler does.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 10190,
+  "completion_tokens": 1181,
+  "cost_usd": 0.048285,
+  "duration_seconds": 24.232,
+  "completed_at": "2026-12-01T19:39:25.040140+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

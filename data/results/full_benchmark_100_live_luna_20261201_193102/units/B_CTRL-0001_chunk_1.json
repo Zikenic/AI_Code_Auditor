@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0001_chunk_1",
+  "run_id": "eval-run-fb95c4ff",
+  "configuration": "B",
+  "case_id": "CTRL-0001",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e1593b8fa0078b6d79c9485d7270222657a2e02bd29753aebf81011770a6c98c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":13,\"end_line\":14,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Disables chunking for every CONNECT response\",\"description\":\"The function returns False for all CONNECT requests without considering the response status. A successful CONNECT response switches to tunnel mode, but a non-2xx CONNECT response can carry a framed HTTP response body. For a streamed non-2xx response without Content-Length, this decision can leave the body without the required chunked framing.\",\"suggestion\":\"Make the decision using the response status as well as the request method; only suppress HTTP response framing for CONNECT responses that successfully establish a tunnel.\",\"category_1_impact\":\"incorrect_computation\"},{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":20,\"end_line\":21,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Substring match falsely treats malformed transfer codings as chunked\",\"description\":\"The test accepts any Transfer-Encoding value containing the substring \\\"chunked\\\", rather than checking for a chunked coding token. For example, \\\"notchunked\\\" or \\\"xchunked\\\" causes the function to enable chunking even though the value does not specify the chunked transfer coding. This can produce framing inconsistent with the header and confuse HTTP message parsing.\",\"suggestion\":\"Parse the Transfer-Encoding field into comma-separated coding tokens, validate them according to HTTP syntax, and match the exact case-insensitive token \\\"chunked\\\".\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1323,
+  "completion_tokens": 759,
+  "cost_usd": 0.015354,
+  "duration_seconds": 16.637,
+  "completed_at": "2026-12-01T19:32:33.495487+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0008_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0008",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "747efae553a1745dcbdeb7eebeba2d6c73528e9ca331713795411c7c4a34d07c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"multipart/multipart.py\",\"start_line\":423,\"end_line\":426,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-73\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted upload filename is used directly as a filesystem path\",\"description\":\"When UPLOAD_DIR and UPLOAD_KEEP_FILENAME are enabled, the filename derived from the upload's file_name is joined to the configured directory and opened without removing path components or verifying the resolved destination. A filename containing traversal components (for example, ../target) can cause the upload to overwrite or create files outside UPLOAD_DIR, subject to the server process's filesystem permissions.\",\"suggestion\":\"Treat the uploaded filename as untrusted: reduce it to a safe basename, reject traversal and absolute paths, and verify the resolved destination remains within UPLOAD_DIR. Use exclusive creation or another safe strategy to avoid overwriting existing files.\",\"category_1_impact\":null},{\"file_path\":\"multipart/multipart.py\",\"start_line\":763,\"end_line\":778,\"category_id\":1,\"primary_cwe\":\"CWE-400\",\"alternative_cwes\":[\"CWE-770\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Querystring size limit is bypassed across writes\",\"description\":\"The parser computes a truncated data_len when the configured max_size would be exceeded, but passes data_len only as the length argument to _internal_write. That method returns len(data), not the number of bytes it processed. Consequently _current_size is incremented by the full input length, and, more importantly, _internal_write's loop is bounded by length, so the initial write is truncated but subsequent writes can still be processed after the limit has been exceeded: new_size can become negative, resulting in no processing for that call, but the accounting and return value are inconsistent; callers can also observe a return larger than the accepted amount. The parser does not reliably communicate or enforce a clean size-limit contract.\",\"suggestion\":\"Have _internal_write return the actual processed length and increment _current_size by that amount. Once the maximum is reached, reject further input or consistently return zero without parsing it.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 10324,
+  "completion_tokens": 460,
+  "cost_usd": 0.037872,
+  "duration_seconds": 12.366,
+  "completed_at": "2026-12-01T19:35:37.475123+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

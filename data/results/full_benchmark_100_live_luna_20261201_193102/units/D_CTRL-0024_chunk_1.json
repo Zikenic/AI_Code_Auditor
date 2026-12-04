@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0024_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b5331c5464c2b347d36b7a9069e14d94a0358c30456bb6f89e4561e0b1d70ef1",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":21,\"end_line\":22,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"DNS rebinding and multi-address resolution bypass private-IP checks\",\"description\":\"The safety check resolves the hostname once with gethostbyname and rejects only the resulting IPv4 address if it is private, loopback, or link-local. The subsequent urlopen performs its own resolution, so an attacker can change the DNS answer between validation and connection and direct the request to an internal address. Also, checking only one returned address does not ensure that all addresses used for the connection are safe. This can enable server-side request forgery against internal services.\",\"suggestion\":\"Resolve the hostname and validate every candidate address, then connect using a validated address while preserving the intended Host header and TLS hostname verification; alternatively use a transport that pins the validated resolution and re-check redirects at every hop.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":29,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[\"CWE-601\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Redirects are followed without revalidating destination\",\"description\":\"urllib.request.urlopen follows HTTP redirects by default. A URL that passes is_safe_webhook_url can redirect to a private or loopback address, and the redirected destination is fetched without applying the URL safety check again. An attacker controlling the initial endpoint can therefore use the fetcher to access internal resources.\",\"suggestion\":\"Disable automatic redirects or use a redirect handler that validates the scheme and resolved destination of every redirect before following it.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1545,
+  "completion_tokens": 385,
+  "cost_usd": 0.01041,
+  "duration_seconds": 10.219,
+  "completed_at": "2026-12-01T20:26:38.602971+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

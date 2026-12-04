@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0046_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0046",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "399e9e5162bc6034dac82fbfc18b996e8024cfb4fc7a13c311381eeb72794d2e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0046_missing_admin_authz.py\",\n      \"start_line\": 11,\n      \"end_line\": 13,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-862\",\n      \"alternative_cwes\": [\"CWE-863\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Account deletion lacks authorization checks\",\n      \"description\": \"The function rejects only an absent acting_user. Any non-empty acting_user can therefore call this function to remove any target_user_id from db, without checking that the caller is an administrator or otherwise authorized to delete the target account. This permits unauthorized account deletion.\",\n      \"suggestion\": \"Verify the caller's role and their authority over the target account before calling db.pop; reject requests that fail the authorization check.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1631,
+  "completion_tokens": 213,
+  "cost_usd": 0.008088,
+  "duration_seconds": 6.841,
+  "completed_at": "2026-12-01T20:05:55.096377+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

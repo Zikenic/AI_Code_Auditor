@@ -92,11 +92,20 @@ class ConfigurationDispatcher:
         # 3. Execute Configuration B (Isolated LLM Review Only)
         elif config == AuditConfiguration.B:
             try:
-                llm_findings = self.llm_engine.run_llm_review(
-                    diff_content=diff_content,
-                    static_findings=None,
-                    repo_context=None,
-                )
+                try:
+                    llm_findings = self.llm_engine.run_llm_review(
+                        diff_content=diff_content,
+                        static_findings=None,
+                        repo_context=None,
+                        workspace_path=request.workspace_path,
+                        changed_files=changed_files,
+                    )
+                except TypeError:
+                    llm_findings = self.llm_engine.run_llm_review(
+                        diff_content=diff_content,
+                        static_findings=None,
+                        repo_context=None,
+                    )
                 return AuditRunResult(
                     run_id=run_id,
                     request_id=request.request_id,
@@ -203,11 +212,20 @@ class ConfigurationDispatcher:
                 )
 
             try:
-                llm_findings = self.llm_engine.run_llm_review(
-                    diff_content=diff_content,
-                    static_findings=static_findings,
-                    repo_context=repo_context,
-                )
+                try:
+                    llm_findings = self.llm_engine.run_llm_review(
+                        diff_content=diff_content,
+                        static_findings=static_findings,
+                        repo_context=repo_context,
+                        workspace_path=request.workspace_path,
+                        changed_files=changed_files,
+                    )
+                except TypeError:
+                    llm_findings = self.llm_engine.run_llm_review(
+                        diff_content=diff_content,
+                        static_findings=static_findings,
+                        repo_context=repo_context,
+                    )
                 all_findings = self._combine_findings(static_findings, llm_findings)
                 return AuditRunResult(
                     run_id=run_id,

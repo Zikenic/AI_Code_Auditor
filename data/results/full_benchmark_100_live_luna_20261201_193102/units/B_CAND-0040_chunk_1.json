@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0040_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0040",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "cb7823c818233123e11ea73b95dcd68c1c97698a14ed0b682840be5fe9076993",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0040_hardcoded_jwt_secret.py\",\"start_line\":8,\"end_line\":8,\"category_id\":5,\"primary_cwe\":\"CWE-798\",\"alternative_cwes\":[\"CWE-321\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"JWT signing secret is hard-coded in source\",\"description\":\"The JWT signing key is embedded as a literal in the source code and returned by get_signing_secret. Anyone who can access this code or its packaged artifacts can obtain the key and potentially forge JWTs accepted by systems that use it, undermining authentication. The key is also difficult to rotate safely while it is coupled to the code.\",\"suggestion\":\"Load the key from a protected secret-management system or deployment environment, ensure it is unique and sufficiently random, and rotate any key that may have been exposed.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1045,
+  "completion_tokens": 189,
+  "cost_usd": 0.00597,
+  "duration_seconds": 6.497,
+  "completed_at": "2026-12-01T19:40:27.159157+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

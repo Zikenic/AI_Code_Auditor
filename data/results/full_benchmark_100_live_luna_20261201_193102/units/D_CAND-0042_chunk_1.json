@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0042_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0042",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "03a20e8f1a747fb8015bc7243e908e365b0279f0ede73d258a2126d555e663c9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0042_missing_token_expiration.py\",\"start_line\":11,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-613\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Token validation ignores expiration\",\"description\":\"The function accepts any claims dictionary containing a `sub` claim, without checking the `exp` timestamp. Consequently, expired tokens—and tokens with no expiration claim—are treated as valid, allowing authentication to continue beyond the intended token lifetime.\",\"suggestion\":\"Require an `exp` claim and verify that it is a valid timestamp later than the current time before accepting the token.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1081,
+  "completion_tokens": 151,
+  "cost_usd": 0.005508,
+  "duration_seconds": 5.75,
+  "completed_at": "2026-12-01T20:21:08.032481+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

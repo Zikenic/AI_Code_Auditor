@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0019_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0019",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "52d64cbacab13957ca118657e7cb82534bc52d4d138cf450fc6c74d606cc9cd9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":329,\"end_line\":330,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Route duplicate check compares unnormalized HTTP methods\",\"description\":\"AbstractRoute uppercases the method when constructing a route (lines 173–175), but this duplicate check compares the existing route method against the caller's unnormalized method. Registering, for example, GET and then get on the same resource therefore bypasses the duplicate check and creates duplicate routes; the later route is unreachable because resolution returns the first matching method.\",\"suggestion\":\"Normalize and validate the method before checking existing routes, or construct the route first and compare using its normalized method.\",\"category_1_impact\":\"inconsistent_return\"},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":670,\"end_line\":670,\"category_id\":1,\"primary_cwe\":\"CWE-710\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Missing-file branch raises the exception class instead of an instance\",\"description\":\"When the requested static path is neither a directory nor a regular file, this branch raises HTTPNotFound without instantiating it. Raising an exception class causes Python to construct an instance, but HTTPNotFound requires its normal initialization and this can produce an unintended error response or an unhandled exception instead of the intended 404.\",\"suggestion\":\"Raise HTTPNotFound() in this branch, consistently with the other error branches.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":691,\"end_line\":697,\"category_id\":2,\"primary_cwe\":\"CWE-79\",\"alternative_cwes\":[\"CWE-116\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Static directory listing inserts filenames into HTML without escaping\",\"description\":\"With show_index enabled, filesystem entry names and the derived relative path are interpolated directly into HTML text and href attributes. A filename containing HTML markup or quotes can inject script or alter links in the listing, enabling stored XSS for users who browse the directory index.\",\"suggestion\":\"HTML-escape displayed names and titles, and URL-quote each path component before placing it in an href attribute.\",\"category_1_impact\":null},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":821,\"end_line\":821,\"category_id\":2,\"primary_cwe\":\"CWE-185\",\"alternative_cwes\":[\"CWE-1333\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"Wildcard domain is converted to an unbounded regular expression\",\"description\":\"MaskDomain escapes dots and expands each configured '*' to '.*', but does not escape the other regular-expression metacharacters accepted by its domain validation (notably '-'). A crafted domain mask can therefore have regex semantics different from the requested hostname mask and can produce pathological matching cost when evaluated against attacker-controlled Host headers.\",\"suggestion\":\"Build the mask by escaping each literal domain character and replacing only '*' with the intended wildcard expression; consider bounding host length and avoiding backtracking-heavy patterns.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 13214,
+  "completion_tokens": 675,
+  "cost_usd": 0.049767,
+  "duration_seconds": 14.975,
+  "completed_at": "2026-12-01T19:37:31.335593+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
 
 from auditor.llm.chunker import SourceChunk
+
+logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PROMPTS_DIR = REPO_ROOT / "Project Documents" / "prompts"
@@ -32,6 +35,11 @@ def get_system_prompt(config: str = "B") -> str:
         if match:
             return match.group(1).strip()
 
+    logger.warning(
+        "Prompt specification missing or unparseable at %s; falling back to minimal embedded system prompt for Config %s.",
+        path,
+        cfg,
+    )
     # Fallback to embedded canonical system prompt
     return (
         "You are an expert security auditor and software verification engine conducting a rigorous "

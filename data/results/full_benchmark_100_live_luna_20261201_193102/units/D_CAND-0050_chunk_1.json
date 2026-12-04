@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0050_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0050",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7d7d90aae21f5f0d01d914caf61d58b2530ed1caba277f4577f59f0a015fdeb4",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0050_cors_credentials.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-942\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Reflects arbitrary origins while enabling credentialed CORS\",\"description\":\"The function places any truthy caller-supplied origin in Access-Control-Allow-Origin and enables Access-Control-Allow-Credentials. A browser can therefore allow a page from an attacker-controlled origin to make credentialed cross-origin requests and read responses, potentially exposing data or enabling actions using the victim's credentials. When origin is absent or empty, the function emits the wildcard origin with credentials, which browsers reject for credentialed access; this does not mitigate the arbitrary-origin reflection case.\",\"suggestion\":\"Only return an origin that exactly matches a trusted allowlist, and emit Access-Control-Allow-Credentials only for those approved origins. Do not use the wildcard origin for credentialed responses.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1093,
+  "completion_tokens": 313,
+  "cost_usd": 0.007974,
+  "duration_seconds": 8.843,
+  "completed_at": "2026-12-01T20:22:38.824363+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

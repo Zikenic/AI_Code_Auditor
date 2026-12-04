@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0011_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0011",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b242c38f5421e07c674a80b04698144f1beda36516b497b42c9563de9c355228",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-a5048d3689\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The random value is used to add jitter to a retry backoff interval, not for cryptographic purposes. Predictability of this jitter does not compromise a security boundary in the shown code.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0011_retry_backoff_jitter.py\",\n      \"start_line\": 12,\n      \"end_line\": 14,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-682\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Jitter calculation can produce zero or negative backoff\",\n      \"description\": \"The jitter is sampled from [-exp_delay, 0], so adding it to exp_delay yields a delay from zero through exp_delay. Consequently, retries can receive no delay, defeating the intended backoff and potentially causing rapid repeated requests. If base_delay is negative, the sampled interval and resulting delay can also be negative, which can cause failures when the value is used as a sleep duration.\",\n      \"suggestion\": \"Validate that base_delay is positive and generate jitter that preserves a positive minimum delay, for example by applying a bounded positive jitter factor and clamping the final delay to a positive lower bound.\",\n      \"category_1_impact\": \"incorrect_computation\"\n    }\n  ]\n}",
+  "prompt_tokens": 1789,
+  "completion_tokens": 347,
+  "cost_usd": 0.010572,
+  "duration_seconds": 9.088,
+  "completed_at": "2026-12-01T19:58:04.746832+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

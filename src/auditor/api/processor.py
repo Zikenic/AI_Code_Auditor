@@ -3,14 +3,26 @@
 from __future__ import annotations
 
 import logging
+import subprocess
 import time
 from abc import ABC, abstractmethod
+from dataclasses import replace
 from pathlib import Path
 
 from sqlalchemy.orm import Session
 
+import auditor.llm.credentials as credentials_mod
 from auditor.db.repository import AuditRepository
 from auditor.feedback.reporter import GitHubPRFeedbackReporter, IFeedbackReporter
+from auditor.llm.adapter import (
+    AstWorkspaceContextRetriever,
+    ConfigBLlmReviewEngineAdapter,
+    ConfigCLlmReviewEngineAdapter,
+    ConfigDLlmReviewEngineAdapter,
+)
+from auditor.llm.anthropic_client import AnthropicApiClient
+from auditor.llm.config import DEFAULT_CONFIG_B_PARAMS, DEFAULT_CONFIG_C_PARAMS
+from auditor.llm.engine import ConfigBAuditEngine
 from auditor.models.config import AuditConfiguration
 from auditor.models.request import AuditRequest
 from auditor.models.result import AuditRunResult, AuditStatus
@@ -20,9 +32,111 @@ from auditor.orchestration.git_provider import (
     PrecomputedDiffProvider,
     _sanitize_error_text,
 )
-from auditor.orchestration.interfaces import UnimplementedDiffProvider
+from auditor.orchestration.interfaces import IDiffProvider, UnimplementedDiffProvider
+from auditor.static_analysis.engine import StaticAnalysisEngine
 
 logger = logging.getLogger(__name__)
+
+
+class LlmConfigurationError(RuntimeError):
+    """Raised when Config B/C/D is requested without valid LLM gateway credentials."""
+
+
+def _collect_workspace_diff_and_files(
+    workspace: Path,
+    head_commit: str,
+    base_commit: str | None,
+) -> tuple[str, list[str]]:
+    """Compute unified diff and changed files via git, or fall back to workspace Python files."""
+    if base_commit and (workspace / ".git").exists():
+        diff_range = f"{base_commit}..{head_commit}"
+        names_proc = subprocess.run(
+            ["git", "-C", str(workspace), "diff", "--name-only", diff_range],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        patch_proc = subprocess.run(
+            ["git", "-C", str(workspace), "diff", diff_range],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if names_proc.returncode == 0:
+            files = [line.strip().replace("\\", "/") for line in names_proc.stdout.splitlines() if line.strip()]
+            return patch_proc.stdout, files
+
+    py_files = [
+        str(p.relative_to(workspace)).replace("\\", "/")
+        for p in sorted(workspace.rglob("*.py"))
+        if not any(part in p.parts for part in (".venv", "venv", ".git", "__pycache__"))
+    ]
+    diff_parts: list[str] = []
+    for rel in py_files[:20]:
+        content = (workspace / rel).read_text(encoding="utf-8", errors="replace")
+        diff_parts.append(f"--- /dev/null\n+++ b/{rel}\n{content}")
+    return "\n".join(diff_parts), py_files
+
+
+def build_production_dispatcher(
+    config: AuditConfiguration,
+    diff_provider: IDiffProvider,
+    head_commit: str,
+    changed_files: list[str],
+    env_path: Path | None = None,
+) -> ConfigurationDispatcher:
+    """Compose a real ConfigurationDispatcher for Config A/B/C/D without side effects at import/init time."""
+    static_engine = StaticAnalysisEngine()
+    if config == AuditConfiguration.A:
+        return ConfigurationDispatcher(diff_provider=diff_provider, static_engine=static_engine)
+
+    try:
+        creds = credentials_mod.load_gateway_credentials(env_path=env_path)
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        raise LlmConfigurationError(
+            f"LLM configuration error for Config {config.value}: {exc}. "
+            "Configure OPENAI_API_KEY and OPENAI_BASE_URL (or ANTHROPIC_API_KEY and AUDITOR_LLM_BASE_URL)."
+        ) from exc
+
+    client = AnthropicApiClient(credentials=creds)
+    primary_file = next((f for f in changed_files if f.endswith(".py")), changed_files[0] if changed_files else "target.py")
+
+    if config == AuditConfiguration.B:
+        cfg_b = replace(DEFAULT_CONFIG_B_PARAMS, model_id=creds.model_id, gateway_model_id=creds.model_id)
+        llm_engine = ConfigBLlmReviewEngineAdapter(
+            engine=ConfigBAuditEngine(api_client=client, config=cfg_b),
+            target_file_path=primary_file,
+        )
+        return ConfigurationDispatcher(
+            diff_provider=diff_provider,
+            static_engine=static_engine,
+            llm_engine=llm_engine,
+        )
+
+    if config == AuditConfiguration.C:
+        cfg_c = replace(DEFAULT_CONFIG_C_PARAMS, model_id=creds.model_id, gateway_model_id=creds.model_id)
+        llm_engine = ConfigCLlmReviewEngineAdapter(api_client=client, config=cfg_c)
+        return ConfigurationDispatcher(
+            diff_provider=diff_provider,
+            static_engine=static_engine,
+            llm_engine=llm_engine,
+        )
+
+    if config == AuditConfiguration.D:
+        llm_engine = ConfigDLlmReviewEngineAdapter(
+            api_client=client,
+            target_file_path=primary_file,
+            model_id=creds.model_id,
+        )
+        context_retriever = AstWorkspaceContextRetriever(commit_hash=head_commit)
+        return ConfigurationDispatcher(
+            diff_provider=diff_provider,
+            static_engine=static_engine,
+            llm_engine=llm_engine,
+            context_retriever=context_retriever,
+        )
+
+    raise ValueError(f"Unsupported audit configuration: {config}")
 
 
 class IAuditProcessor(ABC):
@@ -46,6 +160,14 @@ class DispatcherAuditProcessor(IAuditProcessor):
     Acquires PR source and diff via GitWorkspaceProvider, dispatches analysis to
     ConfigurationDispatcher, and persists findings and final audit status.
     Guarantees isolation and resource cleanup on success and failure.
+
+    Superseding & failure policy:
+    - Checks ``is_audit_superseded`` both before dispatching analysis and before publishing
+      PR feedback. Superseded audits abort early with status ``superseded`` and never post
+      stale comments.
+    - If a newer commit audit supersedes an older one and subsequently fails, stale results
+      from the older commit are never published (their line numbers no longer match PR HEAD);
+      instead, a concise failure notice is published for the newer commit.
     """
 
     def __init__(
@@ -53,10 +175,41 @@ class DispatcherAuditProcessor(IAuditProcessor):
         dispatcher: ConfigurationDispatcher | None = None,
         workspace_provider: GitWorkspaceProvider | None = None,
         feedback_reporter: IFeedbackReporter | None = None,
+        env_path: Path | None = None,
     ):
+        self._use_production_factory = dispatcher is None
         self.dispatcher = dispatcher or ConfigurationDispatcher()
         self.workspace_provider = workspace_provider or GitWorkspaceProvider()
         self.feedback_reporter = feedback_reporter or GitHubPRFeedbackReporter()
+        self.env_path = env_path
+
+    def _dispatch_production(
+        self,
+        audit_req: AuditRequest,
+        diff_content: str,
+        changed_files: list[str],
+    ) -> AuditRunResult:
+        """Build a real ConfigurationDispatcher per audit and map missing credentials cleanly."""
+        diff_provider = PrecomputedDiffProvider(diff_content=diff_content, changed_files=changed_files)
+        try:
+            dispatcher = build_production_dispatcher(
+                config=audit_req.configuration,
+                diff_provider=diff_provider,
+                head_commit=audit_req.head_commit,
+                changed_files=changed_files,
+                env_path=self.env_path,
+            )
+        except LlmConfigurationError as exc:
+            return AuditRunResult(
+                run_id=f"run-cfgerr-{audit_req.request_id[:12]}",
+                request_id=audit_req.request_id,
+                configuration=audit_req.configuration,
+                status=AuditStatus.FAILED,
+                findings=[],
+                error_message=str(exc),
+                provenance={"stage": "configuration_error", "error_code": "LLM_CONFIGURATION_ERROR"},
+            )
+        return dispatcher.dispatch(audit_req)
 
     def process_audit(
         self,
@@ -72,7 +225,20 @@ class DispatcherAuditProcessor(IAuditProcessor):
             logger.error("Audit not found for processing: %s", audit_id)
             return
 
-        # 1. Transition status to running if not already claimed
+        # 1. Abort early if already superseded by a newer PR commit
+        if repo.is_audit_superseded(audit_id):
+            logger.info("Aborting superseded audit %s before dispatch", audit_id)
+            repo.update_audit_status(
+                audit_id=audit_id,
+                status="superseded",
+                provenance={"aborted_reason": "superseded_before_dispatch"},
+                claim_token=claim_token,
+                worker_id=worker_id,
+            )
+            session.commit()
+            return
+
+        # 2. Transition status to running if not already claimed
         if audit.status != "running":
             upd = repo.update_audit_status(audit_id, status="running", claim_token=claim_token, worker_id=worker_id)
             if not upd:
@@ -100,7 +266,15 @@ class DispatcherAuditProcessor(IAuditProcessor):
                     configuration=cfg,
                     workspace_path=str(existing_ws),
                 )
-                result: AuditRunResult = self.dispatcher.dispatch(audit_req)
+                if self._use_production_factory:
+                    diff_content, changed_files = _collect_workspace_diff_and_files(
+                        Path(existing_ws),
+                        audit.head_commit,
+                        audit.base_commit,
+                    )
+                    result = self._dispatch_production(audit_req, diff_content, changed_files)
+                else:
+                    result = self.dispatcher.dispatch(audit_req)
             else:
                 # 3. Materialize isolated PR workspace and extract diff
                 repo_target = (
@@ -126,17 +300,20 @@ class DispatcherAuditProcessor(IAuditProcessor):
                         workspace_path=str(ws.workspace_path),
                     )
 
-                    # Provide precomputed diff to dispatcher if none is explicitly configured
-                    original_diff_provider = self.dispatcher.diff_provider
-                    if isinstance(original_diff_provider, UnimplementedDiffProvider):
-                        self.dispatcher.diff_provider = PrecomputedDiffProvider(
-                            ws.diff_content, ws.changed_files
-                        )
+                    if self._use_production_factory:
+                        result = self._dispatch_production(audit_req, ws.diff_content, ws.changed_files)
+                    else:
+                        # Provide precomputed diff to dispatcher if none is explicitly configured
+                        original_diff_provider = self.dispatcher.diff_provider
+                        if isinstance(original_diff_provider, UnimplementedDiffProvider):
+                            self.dispatcher.diff_provider = PrecomputedDiffProvider(
+                                ws.diff_content, ws.changed_files
+                            )
 
-                    try:
-                        result = self.dispatcher.dispatch(audit_req)
-                    finally:
-                        self.dispatcher.diff_provider = original_diff_provider
+                        try:
+                            result = self.dispatcher.dispatch(audit_req)
+                        finally:
+                            self.dispatcher.diff_provider = original_diff_provider
 
             # 4. Map and persist result
             status_map = {
@@ -190,8 +367,16 @@ class DispatcherAuditProcessor(IAuditProcessor):
 
             session.commit()
 
-            # 5. Publish PR feedback summary comment if enabled
-            if self.feedback_reporter:
+            # 5. Publish PR feedback summary comment if enabled and not superseded by a newer commit
+            if repo.is_audit_superseded(audit_id):
+                logger.info("Skipping PR feedback publication for superseded audit %s", audit_id)
+                refreshed = repo.get_audit(audit_id)
+                if refreshed is not None:
+                    prov = dict(refreshed.provenance or {})
+                    prov["feedback_suppressed_reason"] = "superseded_by_newer_commit"
+                    refreshed.provenance = prov
+                    session.commit()
+            elif self.feedback_reporter:
                 try:
                     self.feedback_reporter.publish_audit_feedback(audit_id, session)
                 except Exception as fb_err:
@@ -215,3 +400,9 @@ class DispatcherAuditProcessor(IAuditProcessor):
                 worker_id=worker_id,
             )
             session.commit()
+
+            if self.feedback_reporter and not repo.is_audit_superseded(audit_id):
+                try:
+                    self.feedback_reporter.publish_audit_feedback(audit_id, session)
+                except Exception as fb_err:
+                    logger.warning("Failure-notice publication error for audit %s: %s", audit_id, fb_err)

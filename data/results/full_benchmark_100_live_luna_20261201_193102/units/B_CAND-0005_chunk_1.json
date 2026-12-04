@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0005_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0005",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7e77f7ebc5c7bc0b3cf76e77177e98994997d919f5742d0b92d021d904cc3bba",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0005_bisect_boundary.py\",\"start_line\":11,\"end_line\":14,\"category_id\":1,\"primary_cwe\":\"CWE-125\",\"alternative_cwes\":[\"CWE-193\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Binary search can read past the end of the list\",\"description\":\"`high` is initialized to `len(sorted_arr)`, but the loop treats it as an inclusive bound. When the target is larger than every element, `low` can become `len(sorted_arr)` while `low <= high` remains true; `sorted_arr[mid]` then raises `IndexError`. For an empty list, the first iteration also indexes element 0 and raises `IndexError` instead of returning `None`.\",\"suggestion\":\"Use an inclusive upper bound of `len(sorted_arr) - 1`, or use a half-open interval with `low < high` and corresponding midpoint/update logic.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1124,
+  "completion_tokens": 214,
+  "cost_usd": 0.006582,
+  "duration_seconds": 6.79,
+  "completed_at": "2026-12-01T19:35:12.175009+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0046_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0046",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "3b7e440bbddff28662292503896ff2ca9bdb41e790004d93bd4b5221a4b9e3fb",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0046_missing_admin_authz.py\",\"start_line\":11,\"end_line\":13,\"category_id\":6,\"primary_cwe\":\"CWE-862\",\"alternative_cwes\":[\"CWE-863\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Account deletion lacks authorization checks\",\"description\":\"The function checks only whether acting_user is truthy, then deletes the requested target_user_id from the database without verifying that the actor has an administrative role or is otherwise authorized to delete that account. Any authenticated caller can delete arbitrary users' accounts.\",\"suggestion\":\"Before deleting, enforce an authorization policy that permits only administrators or the account owner to delete the target account.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1070,
+  "completion_tokens": 156,
+  "cost_usd": 0.00555,
+  "duration_seconds": 5.708,
+  "completed_at": "2026-12-01T19:41:05.766354+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

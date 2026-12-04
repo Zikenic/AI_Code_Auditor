@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0045_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0045",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7ace8b23696d33e474daed43e101fd8347ba40c3a43aaf0ca61c15c7d59ecf97",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0045_idor_document_access.py\",\"start_line\":9,\"end_line\":11,\"category_id\":6,\"primary_cwe\":\"CWE-639\",\"alternative_cwes\":[\"CWE-862\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Document retrieval does not enforce ownership\",\"description\":\"The function accepts current_user_id but never uses it to authorize access. Any caller able to supply a document ID can retrieve the corresponding entry from db_store, including documents belonging to other users, resulting in an insecure direct object reference.\",\"suggestion\":\"Verify that the document exists and its owner matches current_user_id before returning it; otherwise deny access.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1056,
+  "completion_tokens": 153,
+  "cost_usd": 0.005463,
+  "duration_seconds": 5.56,
+  "completed_at": "2026-12-01T19:41:00.045466+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

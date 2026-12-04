@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0013_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0013",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "4d909970295b38f76fdc7d41522d7a87440ad67f955fb69af3af0dec68707bba",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0013_open_redirect.py\",\"start_line\":10,\"end_line\":11,\"category_id\":2,\"primary_cwe\":\"CWE-601\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Redirect target check permits protocol-relative external URLs\",\"description\":\"The check accepts any nonempty value beginning with `/`, including protocol-relative URLs such as `//attacker.example/path`. Browsers interpret these as redirects to an external host, so an attacker-controlled `next_url` can redirect a user away from the application after login.\",\"suggestion\":\"Parse the URL and require a local relative path: reject values with a scheme or network location, and explicitly reject paths beginning with `//`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1608,
+  "completion_tokens": 177,
+  "cost_usd": 0.007479,
+  "duration_seconds": 6.341,
+  "completed_at": "2026-12-01T19:58:29.843697+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

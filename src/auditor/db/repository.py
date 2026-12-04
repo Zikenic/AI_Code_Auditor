@@ -1,12 +1,13 @@
 """Repository and CRUD operations for audit entities."""
 
 import logging
+import time
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import select, text
-from sqlalchemy.orm import Session
+from sqlalchemy import func, select, text
+from sqlalchemy.orm import Session, joinedload
 
 from auditor.db.models import AuditRecord, FindingRecord, RepositoryRecord
 from auditor.models.finding import PredictedFinding
@@ -391,3 +392,238 @@ class AuditRepository:
         audit.provenance = prov
         self.session.flush()
         return audit
+
+    def acquire_write_lock(self) -> None:
+        """Acquire an exclusive SQLite write lock before check-then-insert operations."""
+        bind = self.session.get_bind()
+        if not bind or bind.dialect.name != "sqlite":
+            return
+        if self.session.in_transaction():
+            self.session.rollback()
+        for attempt in range(8):
+            try:
+                self.session.connection().execute(text("BEGIN IMMEDIATE"))
+                return
+            except Exception as exc:
+                if "locked" in str(exc).lower() and attempt < 7:
+                    self.session.rollback()
+                    time.sleep(0.02 * (attempt + 1))
+                    continue
+                raise
+
+    def find_inflight_audit(
+        self,
+        repository_id: str,
+        head_commit: str,
+        configuration: str,
+    ) -> AuditRecord | None:
+        """Return active pending/running non-superseded audit for (repository, head_commit, configuration)."""
+        stmt = (
+            select(AuditRecord)
+            .where(AuditRecord.repository_id == repository_id)
+            .where(AuditRecord.head_commit == head_commit)
+            .where(AuditRecord.configuration == configuration)
+            .where(AuditRecord.status.in_(["pending", "running"]))
+            .where(AuditRecord.superseded_by_audit_id.is_(None))
+            .order_by(AuditRecord.created_at.desc())
+            .limit(1)
+        )
+        return self.session.scalar(stmt)
+
+    def has_published_pr_feedback(
+        self,
+        repository_id: str,
+        pr_number: int,
+        head_commit: str,
+    ) -> bool:
+        """Return True if PR feedback was already published/updated for (repository, pr_number, head_commit)."""
+        stmt = (
+            select(AuditRecord)
+            .where(AuditRecord.repository_id == repository_id)
+            .where(AuditRecord.pr_number == pr_number)
+            .where(AuditRecord.head_commit == head_commit)
+        )
+        for audit in self.session.scalars(stmt).all():
+            fb = (audit.provenance or {}).get("feedback")
+            if isinstance(fb, dict) and fb.get("status") in ("published", "updated"):
+                return True
+        return False
+
+    def find_cached_audit(
+        self,
+        repository_id: str,
+        head_commit: str,
+        configuration: str,
+    ) -> AuditRecord | None:
+        """Return latest completed non-superseded audit matching (repository, head_commit, configuration)."""
+        stmt = (
+            select(AuditRecord)
+            .where(AuditRecord.repository_id == repository_id)
+            .where(AuditRecord.head_commit == head_commit)
+            .where(AuditRecord.configuration == configuration)
+            .where(AuditRecord.status == "completed")
+            .where(AuditRecord.superseded_by_audit_id.is_(None))
+            .order_by(AuditRecord.completed_at.desc(), AuditRecord.created_at.desc())
+            .limit(1)
+        )
+        return self.session.scalar(stmt)
+
+    def clone_findings_from_audit(self, source_audit_id: str, target_audit_id: str) -> int:
+        """Clone findings from a cached audit into a target audit with fresh IDs."""
+        source_findings = self.get_findings_for_audit(source_audit_id)
+        for idx, src in enumerate(source_findings, start=1):
+            cloned = FindingRecord(
+                id=f"{target_audit_id}-cache-{idx}",
+                audit_id=target_audit_id,
+                detection_layer=src.detection_layer,
+                tool_name=src.tool_name,
+                category_id=src.category_id,
+                primary_cwe=src.primary_cwe,
+                alternative_cwes=list(src.alternative_cwes or []),
+                file_path=src.file_path,
+                start_line=src.start_line,
+                end_line=src.end_line,
+                severity=src.severity,
+                confidence=src.confidence,
+                title=src.title,
+                description=src.description,
+                suggestion=src.suggestion,
+                provenance=dict(src.provenance or {}),
+                verification_status="unverified",
+            )
+            self.session.add(cloned)
+        self.session.flush()
+        return len(source_findings)
+
+    def supersede_older_pr_audits(
+        self,
+        repository_id: str,
+        pr_number: int,
+        latest_head_commit: str,
+        new_audit_id: str,
+    ) -> int:
+        """Mark older in-flight PR audits on prior commits as superseded by new_audit_id."""
+        stmt = (
+            select(AuditRecord)
+            .where(AuditRecord.repository_id == repository_id)
+            .where(AuditRecord.pr_number == pr_number)
+            .where(AuditRecord.id != new_audit_id)
+            .where(AuditRecord.head_commit != latest_head_commit)
+            .where(AuditRecord.status.in_(["pending", "running"]))
+            .where(AuditRecord.superseded_by_audit_id.is_(None))
+        )
+        stale_audits = list(self.session.scalars(stmt).all())
+        now = datetime.now(UTC)
+        for stale in stale_audits:
+            stale.superseded_by_audit_id = new_audit_id
+            if stale.status == "pending":
+                stale.status = "superseded"
+                stale.completed_at = now
+        self.session.flush()
+        return len(stale_audits)
+
+    def is_audit_superseded(self, audit_id: str) -> bool:
+        """Check whether an audit has been superseded by a newer commit on the same PR."""
+        audit = self.get_audit(audit_id)
+        if not audit:
+            return False
+        if audit.superseded_by_audit_id is not None or audit.status == "superseded":
+            return True
+        if audit.pr_number is not None:
+            newer_stmt = (
+                select(AuditRecord.id)
+                .where(AuditRecord.repository_id == audit.repository_id)
+                .where(AuditRecord.pr_number == audit.pr_number)
+                .where(AuditRecord.head_commit != audit.head_commit)
+                .where(AuditRecord.created_at > audit.created_at)
+                .limit(1)
+            )
+            if self.session.scalar(newer_stmt) is not None:
+                return True
+        return False
+
+    def list_audits(
+        self,
+        repository_full_name: str | None = None,
+        pr_number: int | None = None,
+        status: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> tuple[list[AuditRecord], int]:
+        """List audits with optional filters and pagination."""
+        base_stmt = select(AuditRecord).options(
+            joinedload(AuditRecord.repository),
+            joinedload(AuditRecord.findings),
+        )
+        count_stmt = select(func.count(AuditRecord.id))
+
+        if repository_full_name:
+            base_stmt = base_stmt.join(RepositoryRecord, AuditRecord.repository_id == RepositoryRecord.id).where(
+                RepositoryRecord.full_name.ilike(f"%{repository_full_name}%")
+            )
+            count_stmt = count_stmt.join(RepositoryRecord, AuditRecord.repository_id == RepositoryRecord.id).where(
+                RepositoryRecord.full_name.ilike(f"%{repository_full_name}%")
+            )
+
+        if pr_number is not None:
+            base_stmt = base_stmt.where(AuditRecord.pr_number == pr_number)
+            count_stmt = count_stmt.where(AuditRecord.pr_number == pr_number)
+
+        if status:
+            base_stmt = base_stmt.where(AuditRecord.status == status)
+            count_stmt = count_stmt.where(AuditRecord.status == status)
+
+        total = int(self.session.scalar(count_stmt) or 0)
+        items_stmt = base_stmt.order_by(AuditRecord.created_at.desc()).offset(offset).limit(limit)
+        items = list(self.session.scalars(items_stmt).unique().all())
+        return items, total
+
+    def list_repositories(self) -> list[RepositoryRecord]:
+        """List all registered repositories ordered by name."""
+        stmt = select(RepositoryRecord).order_by(RepositoryRecord.full_name.asc())
+        return list(self.session.scalars(stmt).all())
+
+    def get_repository_by_name(self, full_name: str) -> RepositoryRecord | None:
+        """Retrieve a repository record by full_name."""
+        stmt = select(RepositoryRecord).where(RepositoryRecord.full_name == full_name)
+        return self.session.scalar(stmt)
+
+    def update_repository_config(
+        self,
+        full_name: str,
+        default_configuration: str | None = None,
+        config: dict[str, Any] | None = None,
+    ) -> RepositoryRecord:
+        """Create or update repository configuration settings."""
+        repo = self.get_or_create_repository(full_name=full_name)
+        if default_configuration is not None:
+            repo.default_configuration = default_configuration
+        if config is not None:
+            merged = dict(repo.config or {})
+            merged.update(config)
+            repo.config = merged
+        self.session.flush()
+        return repo
+
+    def get_finding(self, finding_id: str) -> FindingRecord | None:
+        """Retrieve a single finding record by ID."""
+        stmt = select(FindingRecord).where(FindingRecord.id == finding_id)
+        return self.session.scalar(stmt)
+
+    def update_finding_feedback(
+        self,
+        finding_id: str,
+        verification_status: str,
+        feedback_note: str | None = None,
+        feedback_by: str | None = None,
+    ) -> FindingRecord | None:
+        """Update reviewer verification feedback on a finding."""
+        finding = self.get_finding(finding_id)
+        if not finding:
+            return None
+        finding.verification_status = verification_status
+        finding.feedback_note = feedback_note
+        finding.feedback_by = feedback_by
+        finding.feedback_at = datetime.now(UTC)
+        self.session.flush()
+        return finding

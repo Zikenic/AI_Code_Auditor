@@ -113,6 +113,7 @@ class EvaluationRunner:
         run_id: str | None = None,
         allow_retry_uncertain: bool = False,
         allow_retry_lost_response: bool = False,
+        budget_ceiling_usd: float | None = None,
     ):
         self.manifest = manifest
         self.mode = mode.lower()
@@ -123,6 +124,7 @@ class EvaluationRunner:
         self.run_id = run_id
         self.allow_retry_uncertain = allow_retry_uncertain
         self.allow_retry_lost_response = allow_retry_lost_response
+        self.budget_ceiling_usd = budget_ceiling_usd
         self.manifest_sha256 = manifest_sha256
         if not self.manifest_sha256 and hasattr(self.manifest, "cases"):
             m_text = "".join(f"{c.case_id}:{c.commit_hash}" for c in self.manifest.cases)
@@ -169,6 +171,10 @@ class EvaluationRunner:
         try:
             code_content = self._resolve_case_code(case)
             client = self.api_client if self.mode == "live" else (self.api_client or MockEvaluationLlmClient())
+            if hasattr(client, "set_request_context"):
+                client.set_request_context(run_id=self.run_id, config="D", case_id=case.case_id)
+            if hasattr(client, "set_request_context"):
+                client.set_request_context(run_id=self.run_id, config="B", case_id=case.case_id)
 
             active_model_id = getattr(getattr(client, "credentials", None), "model_id", None)
             cfg_b = (
@@ -176,6 +182,12 @@ class EvaluationRunner:
                 if active_model_id
                 else DEFAULT_CONFIG_B_PARAMS
             )
+            if self.budget_ceiling_usd is not None:
+                cfg_b = replace(
+                    cfg_b,
+                    config_b_budget_usd=self.budget_ceiling_usd,
+                    total_ceiling_usd=self.budget_ceiling_usd,
+                )
             engine = ConfigBAuditEngine(
                 api_client=client,
                 config=cfg_b,
@@ -221,12 +233,20 @@ class EvaluationRunner:
         """Execute Configuration C (Hybrid review: static + LLM triage) on a single case."""
         start_time = time.monotonic()
         client = self.api_client if self.mode == "live" else (self.api_client or MockEvaluationLlmClient())
+        if hasattr(client, "set_request_context"):
+            client.set_request_context(run_id=self.run_id, config="C", case_id=case.case_id)
         active_model_id = getattr(getattr(client, "credentials", None), "model_id", None)
         cfg_c = (
             replace(DEFAULT_CONFIG_C_PARAMS, gateway_model_id=active_model_id)
             if active_model_id
             else DEFAULT_CONFIG_C_PARAMS
         )
+        if self.budget_ceiling_usd is not None:
+            cfg_c = replace(
+                cfg_c,
+                config_c_budget_usd=self.budget_ceiling_usd,
+                total_ceiling_usd=self.budget_ceiling_usd,
+            )
         hybrid_engine = None
         try:
             code_content = self._resolve_case_code(case)
@@ -301,6 +321,8 @@ class EvaluationRunner:
         try:
             code_content = self._resolve_case_code(case)
             client = self.api_client if self.mode == "live" else (self.api_client or MockEvaluationLlmClient())
+            if hasattr(client, "set_request_context"):
+                client.set_request_context(run_id=self.run_id, config="D", case_id=case.case_id)
 
             # 1. Index repository or fixture directory
             if case.fixture_path:
@@ -341,6 +363,7 @@ class EvaluationRunner:
             cost_tracker = CostTracker(
                 cost_per_input_million=getattr(DEFAULT_CONFIG_D_PARAMS, "cost_per_input_million", 3.0),
                 cost_per_output_million=getattr(DEFAULT_CONFIG_D_PARAMS, "cost_per_output_million", 15.0),
+                budget_ceiling_usd=self.budget_ceiling_usd if self.budget_ceiling_usd is not None else 20.0,
             )
 
             for chunk_idx, chunk in enumerate(chunks, 1):

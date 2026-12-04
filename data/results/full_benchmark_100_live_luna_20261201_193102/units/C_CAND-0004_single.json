@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0004_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0004",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "881be70a82bba7108d56d4ca3ad37321499b28d9920baa1597a4c1beec8bb08e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0004_token_bucket.py\",\n      \"start_line\": 16,\n      \"end_line\": 18,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-682\",\n      \"alternative_cwes\": [\"CWE-755\"],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Failed consumption still reduces the token balance\",\n      \"description\": \"The method subtracts the requested amount before checking whether the bucket has enough tokens. If the subtraction makes the balance negative, it returns False without restoring the prior balance. Repeated unsuccessful consumption attempts can therefore drive the balance arbitrarily negative and prevent later valid consumption, rather than leaving the bucket unchanged when a request is rejected.\",\n      \"suggestion\": \"Check whether the requested amount is available before subtracting it, and update the token balance only for successful consumption.\",\n      \"category_1_impact\": \"state_corruption\"\n    }\n  ]\n}",
+  "prompt_tokens": 1671,
+  "completion_tokens": 226,
+  "cost_usd": 0.008403,
+  "duration_seconds": 7.184,
+  "completed_at": "2026-12-01T19:45:42.467111+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

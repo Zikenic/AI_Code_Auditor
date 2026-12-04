@@ -1,0 +1,4701 @@
+{
+  "configuration": "A",
+  "run_id": "eval-run-a553c204",
+  "mode": "live",
+  "predictions_by_case": {
+    "CAND-0001": [
+      {
+        "finding_id": "static-ruff-7f8e4cfd9e",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 66,
+        "end_line": 66,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-dad22aa02b",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 226,
+        "end_line": 226,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-1f0c57ba86",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 385,
+        "end_line": 385,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-52f838f8eb",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 396,
+        "end_line": 396,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-5da80ef249",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 616,
+        "end_line": 619,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-f0f78b7e8b",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 687,
+        "end_line": 687,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-c449011af0",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 789,
+        "end_line": 789,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-2a5269f4a8",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-703",
+        "alternative_cwes": [
+          "CWE-670"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 792,
+        "end_line": 793,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S110]: try-except-pass detected",
+        "description": "`try`-`except`-`pass` detected, consider logging the exception",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S110",
+          "url": "https://docs.astral.sh/ruff/rules/try-except-pass",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-bfcfaa52bc",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 800,
+        "end_line": 800,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0002": [
+      {
+        "finding_id": "static-ruff-79683c4d27",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 78,
+        "end_line": 78,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-90b2fd25b3",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 116,
+        "end_line": 116,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-7319855be6",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 131,
+        "end_line": 131,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-5bd59f1d71",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 136,
+        "end_line": 136,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-abd03b630e",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 208,
+        "end_line": 208,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-0cac418c52",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 255,
+        "end_line": 255,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-c1f245fed4",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 275,
+        "end_line": 275,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-29c74853fd",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 310,
+        "end_line": 310,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-bb9fd0671b",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 313,
+        "end_line": 313,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-190e1a1ade",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 332,
+        "end_line": 332,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-3e87c1848f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 399,
+        "end_line": 399,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-ee6cd18360",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 456,
+        "end_line": 456,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-6991e63325",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 522,
+        "end_line": 522,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-8fb9b2c56a",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 528,
+        "end_line": 528,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B009]: Unmapped rule: B009",
+        "description": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B009",
+          "url": "https://docs.astral.sh/ruff/rules/get-attr-with-constant",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-46fdf61619",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 600,
+        "end_line": 600,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-faa6cc017a",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 651,
+        "end_line": 651,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-4f9744468d",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 702,
+        "end_line": 702,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-df719ad07f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 753,
+        "end_line": 753,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-f4828e1ef0",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 804,
+        "end_line": 804,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-3347545f21",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 855,
+        "end_line": 855,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-dbefc88b63",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 906,
+        "end_line": 906,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-4265eb5b37",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 957,
+        "end_line": 957,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0003": [],
+    "CAND-0004": [],
+    "CAND-0005": [],
+    "CAND-0006": [
+      {
+        "finding_id": "static-ruff-3915e9dede",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "scrapy/utils/datatypes.py",
+        "start_line": 69,
+        "end_line": 69,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-b472197656",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "scrapy/utils/datatypes.py",
+        "start_line": 158,
+        "end_line": 158,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      }
+    ],
+    "CAND-0007": [
+      {
+        "finding_id": "static-ruff-946e211015",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 145,
+        "end_line": 145,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-041db3a711",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 157,
+        "end_line": 157,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-d483b5e153",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 167,
+        "end_line": 167,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-b0797b7c90",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 186,
+        "end_line": 186,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-466012e6d8",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 246,
+        "end_line": 246,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-11dc08a601",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 299,
+        "end_line": 301,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-1a78750cf4",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 320,
+        "end_line": 320,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-47f2007621",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 355,
+        "end_line": 355,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-d8041a09b7",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 358,
+        "end_line": 358,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-aa25c306cf",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 379,
+        "end_line": 379,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-064f99e8e5",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 415,
+        "end_line": 415,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-c5979bd5b1",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 436,
+        "end_line": 436,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-6d20e6d763",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 474,
+        "end_line": 476,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-fa6726a9ba",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 546,
+        "end_line": 546,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-0bac1f6cc5",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 607,
+        "end_line": 607,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-d9bf9a12bd",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "fastapi/routing.py",
+        "start_line": 614,
+        "end_line": 614,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-8085eecf05",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 620,
+        "end_line": 620,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B009]: Unmapped rule: B009",
+        "description": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B009",
+          "url": "https://docs.astral.sh/ruff/rules/get-attr-with-constant",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-213d5783e6",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 723,
+        "end_line": 723,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-169397e36c",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 773,
+        "end_line": 773,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-9207286867",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 823,
+        "end_line": 823,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-1bd1ea4035",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 873,
+        "end_line": 873,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-38ac5c1db5",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 923,
+        "end_line": 923,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-8f2248302f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 973,
+        "end_line": 973,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-de735bd322",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 1023,
+        "end_line": 1023,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-67a88bba9f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 1073,
+        "end_line": 1073,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      }
+    ],
+    "CAND-0008": [
+      {
+        "finding_id": "static-ruff-44103e6e25",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 303,
+        "end_line": 303,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-862e1d6e6d",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 431,
+        "end_line": 431,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-26229d52b1",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 458,
+        "end_line": 458,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-603f56e23f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 641,
+        "end_line": 641,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-72b7b995d4",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 733,
+        "end_line": 733,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-7d05b8f5d2",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 995,
+        "end_line": 995,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-8cb06eb7b6",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1538,
+        "end_line": 1538,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-01b60427dc",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-193"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1797,
+        "end_line": 1797,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B006]: Mutable default argument in function definition",
+        "description": "Do not use mutable data structures for argument defaults",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B006",
+          "url": "https://docs.astral.sh/ruff/rules/mutable-argument-default",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0009": [
+      {
+        "finding_id": "static-ruff-8297f4287f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [
+          "CWE-116"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 303,
+        "end_line": 303,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S704]: Unsafe HTML markup usage",
+        "description": "Unsafe use of `markupsafe.Markup` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S704",
+          "url": "https://docs.astral.sh/ruff/rules/unsafe-markup-use",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-721eab3375",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 5,
+        "primary_cwe": "CWE-330",
+        "alternative_cwes": [],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 674,
+        "end_line": 674,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S311]: Pseudo-random generator not suitable for cryptographic use",
+        "description": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S311",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-non-cryptographic-random-usage",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-ba92a54fff",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [
+          "CWE-116"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 795,
+        "end_line": 795,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S704]: Unsafe HTML markup usage",
+        "description": "Unsafe use of `markupsafe.Markup` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S704",
+          "url": "https://docs.astral.sh/ruff/rules/unsafe-markup-use",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-d853e34b48",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [
+          "CWE-116"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 826,
+        "end_line": 826,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S704]: Unsafe HTML markup usage",
+        "description": "Unsafe use of `markupsafe.Markup` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S704",
+          "url": "https://docs.astral.sh/ruff/rules/unsafe-markup-use",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-bf8c8735ff",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 883,
+        "end_line": 883,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-f5ebca13de",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [
+          "CWE-116"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 1031,
+        "end_line": 1031,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S704]: Unsafe HTML markup usage",
+        "description": "Unsafe use of `markupsafe.Markup` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S704",
+          "url": "https://docs.astral.sh/ruff/rules/unsafe-markup-use",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-caa0e7f637",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [
+          "CWE-116"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 1352,
+        "end_line": 1352,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S704]: Unsafe HTML markup usage",
+        "description": "Unsafe use of `markupsafe.Markup` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S704",
+          "url": "https://docs.astral.sh/ruff/rules/unsafe-markup-use",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0010": [],
+    "CAND-0011": [
+      {
+        "finding_id": "static-ruff-a383c317bd",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 5,
+        "primary_cwe": "CWE-330",
+        "alternative_cwes": [],
+        "file_path": "cand_0011_retry_backoff_jitter.py",
+        "start_line": 12,
+        "end_line": 12,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S311]: Pseudo-random generator not suitable for cryptographic use",
+        "description": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S311",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-non-cryptographic-random-usage",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0012": [
+      {
+        "finding_id": "static-ruff-fdc98b60fe",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-918"
+        ],
+        "file_path": "cand_0012_ssrf_fetcher.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S310]: Audit URL open for unexpected schemes",
+        "description": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S310",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-url-open-usage",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-semgrep-7f6ac0b967",
+        "detection_layer": "deterministic_static",
+        "tool_name": "semgrep",
+        "category_id": 2,
+        "primary_cwe": "CWE-939",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "cand_0012_ssrf_fetcher.py",
+        "start_line": 12,
+        "end_line": 12,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Semgrep [python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected]: Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a m",
+        "description": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "semgrep",
+          "check_id": "src.auditor.static_analysis.rules.semgrep.python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+          "metadata": {
+            "cwe": [
+              "CWE-939: Improper Authorization in Handler for Custom URL Scheme"
+            ],
+            "owasp": "A01:2017 - Injection",
+            "source-rule-url": "https://github.com/PyCQA/bandit/blob/b1411bfb43795d3ffd268bef17a839dee954c2b1/bandit/blacklists/calls.py#L163",
+            "bandit-code": "B310",
+            "asvs": {
+              "control_id": "5.2.4 Dynamic Code Execution Features",
+              "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x13-V5-Validation-Sanitization-Encoding.md#v52-sanitization-and-sandboxing-requirements",
+              "section": "V5: Validation, Sanitization and Encoding Verification Requirements",
+              "version": "4"
+            },
+            "category": "security",
+            "technology": [
+              "python"
+            ],
+            "references": [
+              "https://cwe.mitre.org/data/definitions/939.html"
+            ],
+            "subcategory": [
+              "audit"
+            ],
+            "likelihood": "LOW",
+            "impact": "LOW",
+            "confidence": "LOW",
+            "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+            "vulnerability_class": [
+              "Improper Authorization"
+            ],
+            "source": "https://semgrep.dev/r/python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+            "shortlink": "https://sg.run/dKZZ"
+          },
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0013": [],
+    "CAND-0014": [
+      {
+        "finding_id": "static-ruff-7e936de467",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "django/db/models/functions/datetime.py",
+        "start_line": 74,
+        "end_line": 74,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-semgrep-4cb7960407",
+        "detection_layer": "deterministic_static",
+        "tool_name": "semgrep",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "django/db/models/functions/datetime.py",
+        "start_line": 206,
+        "end_line": 216,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Semgrep [python.django.security.audit.extends-custom-expression.extends-custom-expression]: Found extension of custom expression: Now. Extending expressions in this way could inadvertently lead to a SQL injection",
+        "description": "Found extension of custom expression: Now. Extending expressions in this way could inadvertently lead to a SQL injection vulnerability, which can result in attackers exfiltrating sensitive data. Instead, ensure no user input enters this function or that user input is properly sanitized.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "semgrep",
+          "check_id": "src.auditor.static_analysis.rules.semgrep.python.django.security.audit.extends-custom-expression.extends-custom-expression",
+          "metadata": {
+            "cwe": [
+              "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+            ],
+            "owasp": [
+              "A01:2017 - Injection",
+              "A03:2021 - Injection",
+              "A05:2025 - Injection"
+            ],
+            "references": [
+              "https://docs.djangoproject.com/en/3.0/ref/models/expressions/#avoiding-sql-injection",
+              "https://semgrep.dev/blog/2020/preventing-sql-injection-a-django-authors-perspective/"
+            ],
+            "category": "security",
+            "technology": [
+              "django"
+            ],
+            "cwe2022-top25": true,
+            "cwe2021-top25": true,
+            "subcategory": [
+              "audit"
+            ],
+            "likelihood": "LOW",
+            "impact": "HIGH",
+            "confidence": "LOW",
+            "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+            "vulnerability_class": [
+              "SQL Injection"
+            ],
+            "source": "https://semgrep.dev/r/python.django.security.audit.extends-custom-expression.extends-custom-expression",
+            "shortlink": "https://sg.run/N4Ay"
+          },
+          "is_unmapped": false,
+          "tools": [
+            "semgrep"
+          ]
+        }
+      }
+    ],
+    "CAND-0015": [],
+    "CAND-0016": [],
+    "CAND-0017": [],
+    "CAND-0018": [
+      {
+        "finding_id": "static-ruff-3e9c5de51c",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-611",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "cand_0018_xxe_parser.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S314]: Insecure XML parsing via xml.etree.ElementTree",
+        "description": "Using `xml` to parse untrusted data is known to be vulnerable to XML attacks; use `defusedxml` equivalents",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S314",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-xml-element-tree-usage",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-semgrep-b7626eaf55",
+        "detection_layer": "deterministic_static",
+        "tool_name": "semgrep",
+        "category_id": 2,
+        "primary_cwe": "CWE-611",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "cand_0018_xxe_parser.py",
+        "start_line": 7,
+        "end_line": 7,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Semgrep [python.lang.security.use-defused-xml.use-defused-xml]: The Python documentation recommends using `defusedxml` instead of `xml` because the native Python `xml` library is vulne",
+        "description": "The Python documentation recommends using `defusedxml` instead of `xml` because the native Python `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak confidential data and \"XML bombs\" can cause denial of service.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "semgrep",
+          "check_id": "src.auditor.static_analysis.rules.semgrep.python.lang.security.use-defused-xml.use-defused-xml",
+          "metadata": {
+            "owasp": [
+              "A04:2017 - XML External Entities (XXE)",
+              "A05:2021 - Security Misconfiguration",
+              "A02:2025 - Security Misconfiguration"
+            ],
+            "cwe": [
+              "CWE-611: Improper Restriction of XML External Entity Reference"
+            ],
+            "references": [
+              "https://docs.python.org/3/library/xml.html",
+              "https://github.com/tiran/defusedxml",
+              "https://owasp.org/www-community/vulnerabilities/XML_External_Entity_(XXE)_Processing"
+            ],
+            "category": "security",
+            "technology": [
+              "python"
+            ],
+            "cwe2022-top25": true,
+            "cwe2021-top25": true,
+            "subcategory": [
+              "audit"
+            ],
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "confidence": "LOW",
+            "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+            "vulnerability_class": [
+              "XML Injection"
+            ],
+            "source": "https://semgrep.dev/r/python.lang.security.use-defused-xml.use-defused-xml",
+            "shortlink": "https://sg.run/kX47"
+          },
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0019": [
+      {
+        "finding_id": "static-ruff-5cfcaa32c9",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 169,
+        "end_line": 169,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-257796809a",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 262,
+        "end_line": 262,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-62feb71477",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 342,
+        "end_line": 342,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-02044522ac",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 379,
+        "end_line": 379,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-e88cd4afcc",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 391,
+        "end_line": 391,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-51ba3cbc39",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 450,
+        "end_line": 450,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-1709b35f5e",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 460,
+        "end_line": 460,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-eb4e7193e7",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 494,
+        "end_line": 494,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-683fc5e374",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 505,
+        "end_line": 505,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-00460f8e88",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 664,
+        "end_line": 664,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-c665e0d421",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 676,
+        "end_line": 676,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-15b8494d9a",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 796,
+        "end_line": 796,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-567a33f6db",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 889,
+        "end_line": 889,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-4f8da9831c",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 893,
+        "end_line": 893,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-a6d38bca6a",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 1051,
+        "end_line": 1051,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-0e62c3cec3",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 1153,
+        "end_line": 1153,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0020": [],
+    "CAND-0021": [
+      {
+        "finding_id": "static-ruff-7aa82bd8a8",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 80,
+        "end_line": 80,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-50eb836aa7",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 85,
+        "end_line": 85,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-7284e41fb8",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 96,
+        "end_line": 96,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-8a885bb148",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 125,
+        "end_line": 125,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-46ebd8e213",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 211,
+        "end_line": 213,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      }
+    ],
+    "CAND-0022": [
+      {
+        "finding_id": "static-ruff-4589d1943f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-502",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "cand_0022_insecure_deserializer.py",
+        "start_line": 14,
+        "end_line": 14,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S301]: Insecure deserialization via pickle",
+        "description": "`pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S301",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-pickle-usage",
+          "is_unmapped": false,
+          "tools": [
+            "ruff",
+            "semgrep"
+          ]
+        }
+      }
+    ],
+    "CAND-0023": [
+      {
+        "finding_id": "static-ruff-bc2cfb5b06",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-78",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "cand_0023_command_injection.py",
+        "start_line": 12,
+        "end_line": 12,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S602]: subprocess with shell=True",
+        "description": "`subprocess` call with `shell=True` identified, security issue",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S602",
+          "url": "https://docs.astral.sh/ruff/rules/subprocess-popen-with-shell-equals-true",
+          "is_unmapped": false,
+          "tools": [
+            "ruff",
+            "semgrep"
+          ]
+        }
+      }
+    ],
+    "CAND-0024": [
+      {
+        "finding_id": "static-ruff-dc067d73eb",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "cand_0024_order_by_sqli.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S608]: Possible SQL injection through string-based query construction",
+        "description": "Possible SQL injection vector through string-based query construction",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S608",
+          "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0025": [
+      {
+        "finding_id": "static-ruff-2f5ff49e77",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jwt/algorithms.py",
+        "start_line": 220,
+        "end_line": 220,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-fca2ac9a27",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jwt/algorithms.py",
+        "start_line": 313,
+        "end_line": 313,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-6887ba55ae",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jwt/algorithms.py",
+        "start_line": 457,
+        "end_line": 457,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-41b657e3a3",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jwt/algorithms.py",
+        "start_line": 657,
+        "end_line": 657,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      }
+    ],
+    "CAND-0026": [
+      {
+        "finding_id": "static-ruff-63fdce01d6",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 299,
+        "end_line": 299,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B007]: Unmapped rule: B007",
+        "description": "Loop control variable `proto` not used within loop body",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B007",
+          "url": "https://docs.astral.sh/ruff/rules/unused-loop-control-variable",
+          "is_unmapped": true,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-aca35aaf34",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 305,
+        "end_line": 305,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B023]: Function definition uses loop variable (late binding bug)",
+        "description": "Function definition does not bind loop variable `sock`",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B023",
+          "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-ab5016eb09",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 982,
+        "end_line": 982,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B008]: Unmapped rule: B008",
+        "description": "Do not perform function call `weakref.proxy` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B008",
+          "url": "https://docs.astral.sh/ruff/rules/function-call-in-default-argument",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-1b0e621eb8",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 1329,
+        "end_line": 1329,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-93bb76a299",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 1448,
+        "end_line": 1448,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B007]: Unmapped rule: B007",
+        "description": "Loop control variable `show_input` not used within loop body",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B007",
+          "url": "https://docs.astral.sh/ruff/rules/unused-loop-control-variable",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-ed49f79b0b",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 1701,
+        "end_line": 1701,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B010]: Unmapped rule: B010",
+        "description": "Do not call `setattr` with a constant attribute value. It is not any safer than normal property access.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B010",
+          "url": "https://docs.astral.sh/ruff/rules/set-attr-with-constant",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-648ef64892",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 1938,
+        "end_line": 1940,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      }
+    ],
+    "CAND-0027": [],
+    "CAND-0028": [
+      {
+        "finding_id": "static-ruff-e3ad83a27d",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "cand_0028_raw_query_format.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S608]: Possible SQL injection through string-based query construction",
+        "description": "Possible SQL injection vector through string-based query construction",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S608",
+          "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0029": [
+      {
+        "finding_id": "static-ruff-673929e25f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "cand_0029_second_order_sqli.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S608]: Possible SQL injection through string-based query construction",
+        "description": "Possible SQL injection vector through string-based query construction",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S608",
+          "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0030": [],
+    "CAND-0031": [
+      {
+        "finding_id": "static-ruff-14fddda311",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 225,
+        "end_line": 225,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-af5f2de97e",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 276,
+        "end_line": 276,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-28e636895a",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 390,
+        "end_line": 390,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-29a454b0c4",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 397,
+        "end_line": 397,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-85e207853e",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 437,
+        "end_line": 437,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-1232820411",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 478,
+        "end_line": 478,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-33b8f81d0f",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 676,
+        "end_line": 676,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-cb8dfe1714",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 805,
+        "end_line": 805,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      }
+    ],
+    "CAND-0032": [
+      {
+        "finding_id": "static-ruff-b63bd61e11",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 554,
+        "end_line": 554,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-2d77c4bebe",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 573,
+        "end_line": 573,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-f2a7c896c5",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 650,
+        "end_line": 650,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-290e892365",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 758,
+        "end_line": 758,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-e670c4e96d",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 785,
+        "end_line": 785,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-56c4530f71",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 794,
+        "end_line": 794,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      },
+      {
+        "finding_id": "static-ruff-936a87b765",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 798,
+        "end_line": 798,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-93141d953d",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 801,
+        "end_line": 801,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-e6f6846d0b",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 836,
+        "end_line": 836,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-34107e3261",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 971,
+        "end_line": 971,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-3227558572",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 1012,
+        "end_line": 1014,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S610]: Django extra() query SQL injection",
+        "description": "Use of Django `extra` can lead to SQL injection vulnerabilities",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S610",
+          "url": "https://docs.astral.sh/ruff/rules/django-extra",
+          "is_unmapped": false,
+          "tools": [
+            "ruff",
+            "semgrep"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-14791630bc",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 1052,
+        "end_line": 1054,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S610]: Django extra() query SQL injection",
+        "description": "Use of Django `extra` can lead to SQL injection vulnerabilities",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S610",
+          "url": "https://docs.astral.sh/ruff/rules/django-extra",
+          "is_unmapped": false,
+          "tools": [
+            "ruff",
+            "semgrep"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-ruff-affdf9e38c",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 1640,
+        "end_line": 1640,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S101]: Use of assert detected",
+        "description": "Use of `assert` detected",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S101",
+          "url": "https://docs.astral.sh/ruff/rules/assert",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0033": [
+      {
+        "finding_id": "static-ruff-a9929195bb",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 1,
+        "primary_cwe": "CWE-UNMAPPED",
+        "alternative_cwes": [],
+        "file_path": "zerver/actions/typing.py",
+        "start_line": 82,
+        "end_line": 82,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [B904]: Unmapped rule: B904",
+        "description": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "B904",
+          "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except",
+          "is_unmapped": true
+        }
+      }
+    ],
+    "CAND-0034": [
+      {
+        "finding_id": "static-ruff-e2f1e7a83a",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "cand_0034_blind_sqli_counter.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S608]: Possible SQL injection through string-based query construction",
+        "description": "Possible SQL injection vector through string-based query construction",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S608",
+          "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0035": [],
+    "CAND-0036": [],
+    "CAND-0037": [],
+    "CAND-0038": [],
+    "CAND-0039": [
+      {
+        "finding_id": "static-ruff-fffb58c5b9",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 4,
+        "primary_cwe": "CWE-377",
+        "alternative_cwes": [
+          "CWE-73"
+        ],
+        "file_path": "cand_0039_insecure_tempfile.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S306]: Use of insecure and deprecated mktemp function",
+        "description": "Use of insecure and deprecated function (`mktemp`)",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S306",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-mktemp-usage",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0040": [
+      {
+        "finding_id": "static-ruff-26f43f7c39",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 5,
+        "primary_cwe": "CWE-798",
+        "alternative_cwes": [
+          "CWE-259"
+        ],
+        "file_path": "cand_0040_hardcoded_jwt_secret.py",
+        "start_line": 8,
+        "end_line": 8,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S105]: Possible hardcoded password string",
+        "description": "Possible hardcoded password assigned to: \"JWT_SECRET_KEY\"",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S105",
+          "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CAND-0041": [],
+    "CAND-0042": [],
+    "CAND-0043": [
+      {
+        "finding_id": "static-ruff-611fd1cf40",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 5,
+        "primary_cwe": "CWE-327",
+        "alternative_cwes": [
+          "CWE-328"
+        ],
+        "file_path": "cand_0043_weak_hash_md5.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S324]: Insecure hash function in hashlib",
+        "description": "Probable use of insecure hash functions in `hashlib`: `md5`",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S324",
+          "url": "https://docs.astral.sh/ruff/rules/hashlib-insecure-hash-function",
+          "is_unmapped": false,
+          "tools": [
+            "ruff",
+            "semgrep"
+          ]
+        }
+      }
+    ],
+    "CAND-0044": [],
+    "CAND-0045": [],
+    "CAND-0046": [],
+    "CAND-0047": [],
+    "CAND-0048": [],
+    "CAND-0049": [],
+    "CAND-0050": [],
+    "CTRL-0001": [],
+    "CTRL-0002": [],
+    "CTRL-0003": [],
+    "CTRL-0004": [],
+    "CTRL-0005": [],
+    "CTRL-0006": [],
+    "CTRL-0007": [],
+    "CTRL-0008": [],
+    "CTRL-0009": [],
+    "CTRL-0010": [],
+    "CTRL-0011": [],
+    "CTRL-0012": [],
+    "CTRL-0013": [],
+    "CTRL-0014": [],
+    "CTRL-0015": [],
+    "CTRL-0016": [],
+    "CTRL-0017": [],
+    "CTRL-0018": [],
+    "CTRL-0019": [],
+    "CTRL-0020": [],
+    "CTRL-0021": [],
+    "CTRL-0022": [],
+    "CTRL-0023": [
+      {
+        "finding_id": "static-ruff-dc6c801608",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 5,
+        "primary_cwe": "CWE-330",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0023_retry_backoff_jitter.py",
+        "start_line": 13,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S311]: Pseudo-random generator not suitable for cryptographic use",
+        "description": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S311",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-non-cryptographic-random-usage",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CTRL-0024": [
+      {
+        "finding_id": "static-ruff-40ccd6a2e0",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-918"
+        ],
+        "file_path": "ctrl_0024_ssrf_fetcher.py",
+        "start_line": 29,
+        "end_line": 29,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S310]: Audit URL open for unexpected schemes",
+        "description": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S310",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-url-open-usage",
+          "is_unmapped": false,
+          "tools": [
+            "ruff"
+          ]
+        }
+      },
+      {
+        "finding_id": "static-semgrep-4e44b807b2",
+        "detection_layer": "deterministic_static",
+        "tool_name": "semgrep",
+        "category_id": 2,
+        "primary_cwe": "CWE-939",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0024_ssrf_fetcher.py",
+        "start_line": 30,
+        "end_line": 30,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Semgrep [python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected]: Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a m",
+        "description": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "semgrep",
+          "check_id": "src.auditor.static_analysis.rules.semgrep.python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+          "metadata": {
+            "cwe": [
+              "CWE-939: Improper Authorization in Handler for Custom URL Scheme"
+            ],
+            "owasp": "A01:2017 - Injection",
+            "source-rule-url": "https://github.com/PyCQA/bandit/blob/b1411bfb43795d3ffd268bef17a839dee954c2b1/bandit/blacklists/calls.py#L163",
+            "bandit-code": "B310",
+            "asvs": {
+              "control_id": "5.2.4 Dynamic Code Execution Features",
+              "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x13-V5-Validation-Sanitization-Encoding.md#v52-sanitization-and-sandboxing-requirements",
+              "section": "V5: Validation, Sanitization and Encoding Verification Requirements",
+              "version": "4"
+            },
+            "category": "security",
+            "technology": [
+              "python"
+            ],
+            "references": [
+              "https://cwe.mitre.org/data/definitions/939.html"
+            ],
+            "subcategory": [
+              "audit"
+            ],
+            "likelihood": "LOW",
+            "impact": "LOW",
+            "confidence": "LOW",
+            "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+            "vulnerability_class": [
+              "Improper Authorization"
+            ],
+            "source": "https://semgrep.dev/r/python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+            "shortlink": "https://sg.run/dKZZ"
+          },
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CTRL-0025": [],
+    "CTRL-0026": [],
+    "CTRL-0027": [
+      {
+        "finding_id": "static-ruff-8cda40c597",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-611",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0027_xxe_parser.py",
+        "start_line": 15,
+        "end_line": 15,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S314]: Insecure XML parsing via xml.etree.ElementTree",
+        "description": "Using `xml` to parse untrusted data is known to be vulnerable to XML attacks; use `defusedxml` equivalents",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S314",
+          "url": "https://docs.astral.sh/ruff/rules/suspicious-xml-element-tree-usage",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-semgrep-4f033c8b9d",
+        "detection_layer": "deterministic_static",
+        "tool_name": "semgrep",
+        "category_id": 2,
+        "primary_cwe": "CWE-611",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0027_xxe_parser.py",
+        "start_line": 8,
+        "end_line": 8,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Semgrep [python.lang.security.use-defused-xml.use-defused-xml]: The Python documentation recommends using `defusedxml` instead of `xml` because the native Python `xml` library is vulne",
+        "description": "The Python documentation recommends using `defusedxml` instead of `xml` because the native Python `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak confidential data and \"XML bombs\" can cause denial of service.",
+        "suggestion": null,
+        "provenance": {
+          "tool": "semgrep",
+          "check_id": "src.auditor.static_analysis.rules.semgrep.python.lang.security.use-defused-xml.use-defused-xml",
+          "metadata": {
+            "owasp": [
+              "A04:2017 - XML External Entities (XXE)",
+              "A05:2021 - Security Misconfiguration",
+              "A02:2025 - Security Misconfiguration"
+            ],
+            "cwe": [
+              "CWE-611: Improper Restriction of XML External Entity Reference"
+            ],
+            "references": [
+              "https://docs.python.org/3/library/xml.html",
+              "https://github.com/tiran/defusedxml",
+              "https://owasp.org/www-community/vulnerabilities/XML_External_Entity_(XXE)_Processing"
+            ],
+            "category": "security",
+            "technology": [
+              "python"
+            ],
+            "cwe2022-top25": true,
+            "cwe2021-top25": true,
+            "subcategory": [
+              "audit"
+            ],
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "confidence": "LOW",
+            "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+            "vulnerability_class": [
+              "XML Injection"
+            ],
+            "source": "https://semgrep.dev/r/python.lang.security.use-defused-xml.use-defused-xml",
+            "shortlink": "https://sg.run/kX47"
+          },
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CTRL-0028": [],
+    "CTRL-0029": [
+      {
+        "finding_id": "static-ruff-6c6fb7a606",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 2,
+        "primary_cwe": "CWE-78",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0029_command_injection.py",
+        "start_line": 17,
+        "end_line": 17,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S603]: subprocess call with untrusted input",
+        "description": "`subprocess` call: check for execution of untrusted input",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S603",
+          "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true",
+          "is_unmapped": false
+        }
+      },
+      {
+        "finding_id": "static-ruff-e554b9a41d",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 4,
+        "primary_cwe": "CWE-426",
+        "alternative_cwes": [
+          "CWE-73"
+        ],
+        "file_path": "ctrl_0029_command_injection.py",
+        "start_line": 17,
+        "end_line": 17,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S607]: Starting process with partial executable path",
+        "description": "Starting a process with a partial executable path",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S607",
+          "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CTRL-0030": [
+      {
+        "finding_id": "static-ruff-cb7a9ae802",
+        "detection_layer": "deterministic_static",
+        "tool_name": "ruff",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [
+          "CWE-943"
+        ],
+        "file_path": "ctrl_0030_order_by_sqli.py",
+        "start_line": 16,
+        "end_line": 16,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Ruff [S608]: Possible SQL injection through string-based query construction",
+        "description": "Possible SQL injection vector through string-based query construction",
+        "suggestion": null,
+        "provenance": {
+          "tool": "ruff",
+          "rule_code": "S608",
+          "url": "https://docs.astral.sh/ruff/rules/hardcoded-sql-expression",
+          "is_unmapped": false
+        }
+      }
+    ],
+    "CTRL-0031": [],
+    "CTRL-0032": [],
+    "CTRL-0033": [],
+    "CTRL-0034": [],
+    "CTRL-0035": [],
+    "CTRL-0036": [],
+    "CTRL-0037": [],
+    "CTRL-0038": [],
+    "CTRL-0039": [],
+    "CTRL-0040": [],
+    "CTRL-0041": [],
+    "CTRL-0042": [],
+    "CTRL-0043": [],
+    "CTRL-0044": [],
+    "CTRL-0045": [],
+    "CTRL-0046": [],
+    "CTRL-0047": [],
+    "CTRL-0048": [],
+    "CTRL-0049": [],
+    "CTRL-0050": []
+  },
+  "statuses_by_case": {
+    "CAND-0001": "success",
+    "CAND-0002": "success",
+    "CAND-0003": "success",
+    "CAND-0004": "success",
+    "CAND-0005": "success",
+    "CAND-0006": "success",
+    "CAND-0007": "success",
+    "CAND-0008": "success",
+    "CAND-0009": "success",
+    "CAND-0010": "success",
+    "CAND-0011": "success",
+    "CAND-0012": "success",
+    "CAND-0013": "success",
+    "CAND-0014": "success",
+    "CAND-0015": "success",
+    "CAND-0016": "success",
+    "CAND-0017": "success",
+    "CAND-0018": "success",
+    "CAND-0019": "success",
+    "CAND-0020": "success",
+    "CAND-0021": "success",
+    "CAND-0022": "success",
+    "CAND-0023": "success",
+    "CAND-0024": "success",
+    "CAND-0025": "success",
+    "CAND-0026": "success",
+    "CAND-0027": "success",
+    "CAND-0028": "success",
+    "CAND-0029": "success",
+    "CAND-0030": "success",
+    "CAND-0031": "success",
+    "CAND-0032": "success",
+    "CAND-0033": "success",
+    "CAND-0034": "success",
+    "CAND-0035": "success",
+    "CAND-0036": "success",
+    "CAND-0037": "success",
+    "CAND-0038": "success",
+    "CAND-0039": "success",
+    "CAND-0040": "success",
+    "CAND-0041": "success",
+    "CAND-0042": "success",
+    "CAND-0043": "success",
+    "CAND-0044": "success",
+    "CAND-0045": "success",
+    "CAND-0046": "success",
+    "CAND-0047": "success",
+    "CAND-0048": "success",
+    "CAND-0049": "success",
+    "CAND-0050": "success",
+    "CTRL-0001": "success",
+    "CTRL-0002": "success",
+    "CTRL-0003": "success",
+    "CTRL-0004": "success",
+    "CTRL-0005": "success",
+    "CTRL-0006": "success",
+    "CTRL-0007": "success",
+    "CTRL-0008": "success",
+    "CTRL-0009": "success",
+    "CTRL-0010": "success",
+    "CTRL-0011": "success",
+    "CTRL-0012": "success",
+    "CTRL-0013": "success",
+    "CTRL-0014": "success",
+    "CTRL-0015": "success",
+    "CTRL-0016": "success",
+    "CTRL-0017": "success",
+    "CTRL-0018": "success",
+    "CTRL-0019": "success",
+    "CTRL-0020": "success",
+    "CTRL-0021": "success",
+    "CTRL-0022": "success",
+    "CTRL-0023": "success",
+    "CTRL-0024": "success",
+    "CTRL-0025": "success",
+    "CTRL-0026": "success",
+    "CTRL-0027": "success",
+    "CTRL-0028": "success",
+    "CTRL-0029": "success",
+    "CTRL-0030": "success",
+    "CTRL-0031": "success",
+    "CTRL-0032": "success",
+    "CTRL-0033": "success",
+    "CTRL-0034": "success",
+    "CTRL-0035": "success",
+    "CTRL-0036": "success",
+    "CTRL-0037": "success",
+    "CTRL-0038": "success",
+    "CTRL-0039": "success",
+    "CTRL-0040": "success",
+    "CTRL-0041": "success",
+    "CTRL-0042": "success",
+    "CTRL-0043": "success",
+    "CTRL-0044": "success",
+    "CTRL-0045": "success",
+    "CTRL-0046": "success",
+    "CTRL-0047": "success",
+    "CTRL-0048": "success",
+    "CTRL-0049": "success",
+    "CTRL-0050": "success"
+  },
+  "durations_by_case": {
+    "CAND-0001": 4.953000000008615,
+    "CAND-0002": 4.562999999994645,
+    "CAND-0003": 4.39000000001397,
+    "CAND-0004": 4.327999999979511,
+    "CAND-0005": 4.14100000000326,
+    "CAND-0006": 4.625,
+    "CAND-0007": 5.01600000000326,
+    "CAND-0008": 5.203000000008615,
+    "CAND-0009": 4.75,
+    "CAND-0010": 4.60899999999674,
+    "CAND-0011": 4.078000000008615,
+    "CAND-0012": 4.405999999988126,
+    "CAND-0013": 4.407000000006519,
+    "CAND-0014": 4.25,
+    "CAND-0015": 4.467999999993481,
+    "CAND-0016": 4.125,
+    "CAND-0017": 4.375,
+    "CAND-0018": 4.2189999999827705,
+    "CAND-0019": 4.922000000020489,
+    "CAND-0020": 4.5,
+    "CAND-0021": 4.202999999979511,
+    "CAND-0022": 4.484000000025844,
+    "CAND-0023": 4.187999999994645,
+    "CAND-0024": 4.280999999988126,
+    "CAND-0025": 4.625,
+    "CAND-0026": 5.89100000000326,
+    "CAND-0027": 4.592999999993481,
+    "CAND-0028": 4.14100000000326,
+    "CAND-0029": 4.48399999999674,
+    "CAND-0030": 4.14100000000326,
+    "CAND-0031": 4.969000000011874,
+    "CAND-0032": 4.937000000005355,
+    "CAND-0033": 4.437999999994645,
+    "CAND-0034": 4.296999999991385,
+    "CAND-0035": 4.1710000000020955,
+    "CAND-0036": 4.469000000011874,
+    "CAND-0037": 4.140999999974156,
+    "CAND-0038": 4.594000000011874,
+    "CAND-0039": 4.14000000001397,
+    "CAND-0040": 4.125,
+    "CAND-0041": 4.452999999979511,
+    "CAND-0042": 4.110000000015134,
+    "CAND-0043": 4.546999999991385,
+    "CAND-0044": 4.14000000001397,
+    "CAND-0045": 4.405999999988126,
+    "CAND-0046": 4.3289999999979045,
+    "CAND-0047": 4.10899999999674,
+    "CAND-0048": 4.562000000005355,
+    "CAND-0049": 4.094000000011874,
+    "CAND-0050": 4.48499999998603,
+    "CTRL-0001": 4.187999999994645,
+    "CTRL-0002": 4.092999999993481,
+    "CTRL-0003": 4.51600000000326,
+    "CTRL-0004": 4.10899999999674,
+    "CTRL-0005": 4.562999999994645,
+    "CTRL-0006": 4.14100000000326,
+    "CTRL-0007": 4.187000000005355,
+    "CTRL-0008": 4.5,
+    "CTRL-0009": 4.078000000008615,
+    "CTRL-0010": 4.5,
+    "CTRL-0011": 4.140999999974156,
+    "CTRL-0012": 4.25,
+    "CTRL-0013": 4.375,
+    "CTRL-0014": 4.187000000005355,
+    "CTRL-0015": 4.485000000015134,
+    "CTRL-0016": 4.10899999999674,
+    "CTRL-0017": 4.4689999999827705,
+    "CTRL-0018": 4.26500000001397,
+    "CTRL-0019": 4.219000000011874,
+    "CTRL-0020": 4.48499999998603,
+    "CTRL-0021": 4.187000000005355,
+    "CTRL-0022": 4.64100000000326,
+    "CTRL-0023": 4.312000000005355,
+    "CTRL-0024": 4.155999999988126,
+    "CTRL-0025": 4.39100000000326,
+    "CTRL-0026": 4.139999999984866,
+    "CTRL-0027": 4.51600000000326,
+    "CTRL-0028": 4.14100000000326,
+    "CTRL-0029": 4.217999999993481,
+    "CTRL-0030": 4.344000000011874,
+    "CTRL-0031": 4.187999999994645,
+    "CTRL-0032": 4.453000000008615,
+    "CTRL-0033": 4.139999999984866,
+    "CTRL-0034": 4.422000000020489,
+    "CTRL-0035": 4.280999999988126,
+    "CTRL-0036": 4.157000000006519,
+    "CTRL-0037": 4.48399999999674,
+    "CTRL-0038": 4.155999999988126,
+    "CTRL-0039": 4.610000000015134,
+    "CTRL-0040": 4.125,
+    "CTRL-0041": 4.202999999979511,
+    "CTRL-0042": 4.39000000001397,
+    "CTRL-0043": 4.14100000000326,
+    "CTRL-0044": 4.51600000000326,
+    "CTRL-0045": 4.217999999993481,
+    "CTRL-0046": 4.469000000011874,
+    "CTRL-0047": 4.35999999998603,
+    "CTRL-0048": 4.10899999999674,
+    "CTRL-0049": 4.5310000000172295,
+    "CTRL-0050": 4.125
+  },
+  "provenance_by_case": {
+    "CAND-0001": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.953
+    },
+    "CAND-0002": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.563
+    },
+    "CAND-0003": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.39
+    },
+    "CAND-0004": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.328
+    },
+    "CAND-0005": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CAND-0006": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.625
+    },
+    "CAND-0007": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 5.016
+    },
+    "CAND-0008": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 5.203
+    },
+    "CAND-0009": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.75
+    },
+    "CAND-0010": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.609
+    },
+    "CAND-0011": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.078
+    },
+    "CAND-0012": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.406
+    },
+    "CAND-0013": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.407
+    },
+    "CAND-0014": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.25
+    },
+    "CAND-0015": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.468
+    },
+    "CAND-0016": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.125
+    },
+    "CAND-0017": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.375
+    },
+    "CAND-0018": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.219
+    },
+    "CAND-0019": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.922
+    },
+    "CAND-0020": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.5
+    },
+    "CAND-0021": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.203
+    },
+    "CAND-0022": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.484
+    },
+    "CAND-0023": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.188
+    },
+    "CAND-0024": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.281
+    },
+    "CAND-0025": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.625
+    },
+    "CAND-0026": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 5.891
+    },
+    "CAND-0027": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.593
+    },
+    "CAND-0028": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CAND-0029": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.484
+    },
+    "CAND-0030": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CAND-0031": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.969
+    },
+    "CAND-0032": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.937
+    },
+    "CAND-0033": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.438
+    },
+    "CAND-0034": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.297
+    },
+    "CAND-0035": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.171
+    },
+    "CAND-0036": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.469
+    },
+    "CAND-0037": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CAND-0038": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.594
+    },
+    "CAND-0039": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.14
+    },
+    "CAND-0040": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.125
+    },
+    "CAND-0041": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.453
+    },
+    "CAND-0042": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.11
+    },
+    "CAND-0043": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.547
+    },
+    "CAND-0044": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.14
+    },
+    "CAND-0045": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.406
+    },
+    "CAND-0046": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.329
+    },
+    "CAND-0047": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.109
+    },
+    "CAND-0048": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.562
+    },
+    "CAND-0049": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.094
+    },
+    "CAND-0050": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.485
+    },
+    "CTRL-0001": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.188
+    },
+    "CTRL-0002": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.093
+    },
+    "CTRL-0003": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.516
+    },
+    "CTRL-0004": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.109
+    },
+    "CTRL-0005": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.563
+    },
+    "CTRL-0006": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CTRL-0007": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.187
+    },
+    "CTRL-0008": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.5
+    },
+    "CTRL-0009": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.078
+    },
+    "CTRL-0010": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.5
+    },
+    "CTRL-0011": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CTRL-0012": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.25
+    },
+    "CTRL-0013": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.375
+    },
+    "CTRL-0014": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.187
+    },
+    "CTRL-0015": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.485
+    },
+    "CTRL-0016": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.109
+    },
+    "CTRL-0017": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.469
+    },
+    "CTRL-0018": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.265
+    },
+    "CTRL-0019": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.219
+    },
+    "CTRL-0020": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.485
+    },
+    "CTRL-0021": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.187
+    },
+    "CTRL-0022": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.641
+    },
+    "CTRL-0023": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.312
+    },
+    "CTRL-0024": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.156
+    },
+    "CTRL-0025": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.391
+    },
+    "CTRL-0026": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.14
+    },
+    "CTRL-0027": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.516
+    },
+    "CTRL-0028": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CTRL-0029": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.218
+    },
+    "CTRL-0030": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.344
+    },
+    "CTRL-0031": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.188
+    },
+    "CTRL-0032": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.453
+    },
+    "CTRL-0033": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.14
+    },
+    "CTRL-0034": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.422
+    },
+    "CTRL-0035": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.281
+    },
+    "CTRL-0036": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.157
+    },
+    "CTRL-0037": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.484
+    },
+    "CTRL-0038": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.156
+    },
+    "CTRL-0039": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.61
+    },
+    "CTRL-0040": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.125
+    },
+    "CTRL-0041": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.203
+    },
+    "CTRL-0042": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.39
+    },
+    "CTRL-0043": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.141
+    },
+    "CTRL-0044": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.516
+    },
+    "CTRL-0045": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.218
+    },
+    "CTRL-0046": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.469
+    },
+    "CTRL-0047": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.36
+    },
+    "CTRL-0048": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.109
+    },
+    "CTRL-0049": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.531
+    },
+    "CTRL-0050": {
+      "source": "real_deterministic",
+      "status": "success",
+      "model": "Ruff 0.16.10 + Semgrep CE 1.180.0",
+      "duration_seconds": 4.125
+    }
+  },
+  "cost_usd": null,
+  "metadata": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0006_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0006",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b9067ae4e345c58fde2f84b002cfa7529359d58265eb5d9d538b7cee08d36a6d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-9793292e19\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The KeyError is deliberately converted to MultiValueDictKeyError when a key is absent. The original exception is preserved as context by Python; adding explicit chaining or suppression would improve clarity but does not identify a concrete functional or security flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-013ac92986\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The TypeError raised while iterating an unsupported update argument is deliberately converted to a ValueError describing the accepted input. The original exception remains available as context. The missing explicit chaining is a diagnostic-style issue, not a concrete defect.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"scrapy/utils/datatypes.py\",\n      \"start_line\": 252,\n      \"end_line\": 256,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-476\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"LocalCache default limit makes insertion fail\",\n      \"description\": \"LocalCache defaults limit to None, but __setitem__ compares len(self) >= self.limit before inserting. On the first insertion, comparing an integer with None raises TypeError, so a cache constructed with the default arguments cannot store any entries.\",\n      \"suggestion\": \"Treat limit=None as unbounded, or assign a numeric default and validate limits before using them in the comparison.\",\n      \"category_1_impact\": \"unhandled_exception\"\n    }\n  ]\n}",
+  "prompt_tokens": 3949,
+  "completion_tokens": 757,
+  "cost_usd": 0.023202,
+  "duration_seconds": 16.567,
+  "completed_at": "2026-12-01T19:46:11.312971+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

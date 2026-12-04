@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0013_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0013",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8ff034b7fa53a072b78b77a1b96c7e1a263af0cdf2312810247cd13b163292a3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0013_open_redirect.py\",\"start_line\":10,\"end_line\":11,\"category_id\":2,\"primary_cwe\":\"CWE-601\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Scheme-relative URLs bypass the redirect check\",\"description\":\"The check accepts any value beginning with `/`, including scheme-relative URLs such as `//attacker.example`. Returning that value as the redirect target can cause the browser to navigate to an external site, enabling phishing or other open-redirect abuse after login.\",\"suggestion\":\"Validate the parsed URL’s scheme and authority, and allow only relative paths rooted on the application’s own origin. Reject values beginning with `//` and consider normalizing backslashes before validation.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1083,
+  "completion_tokens": 238,
+  "cost_usd": 0.006819,
+  "duration_seconds": 7.188,
+  "completed_at": "2026-12-01T20:16:22.280861+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -36,7 +36,12 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = os.environ.get("DATABASE_URL") or config.get_main_option("sqlalchemy.url") or get_database_url()
+    url = (
+        os.environ.get("DATABASE_URL")
+        or os.environ.get("AUDITOR_DATABASE_URL")
+        or config.get_main_option("sqlalchemy.url")
+        or get_database_url()
+    )
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -56,7 +61,11 @@ def run_migrations_online() -> None:
 
     """
     section = config.get_section(config.config_ini_section, {})
-    custom_url = os.environ.get("DATABASE_URL") or get_database_url()
+    custom_url = (
+        os.environ.get("DATABASE_URL")
+        or os.environ.get("AUDITOR_DATABASE_URL")
+        or get_database_url()
+    )
     section["sqlalchemy.url"] = custom_url
     connectable = engine_from_config(
         section,

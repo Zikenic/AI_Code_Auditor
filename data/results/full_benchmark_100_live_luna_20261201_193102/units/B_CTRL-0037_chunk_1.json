@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0037_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0037",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e5ce1f6532f5bb7225f2ee4ee54e8f337bcbaaf4e7624440e302aa0f931e8021",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0037_symlink_traversal.py\",\"start_line\":14,\"end_line\":17,\"category_id\":4,\"primary_cwe\":\"CWE-367\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"medium\",\"title\":\"Symlink validation is vulnerable to a check-to-open race\",\"description\":\"The code resolves the path and verifies that the resolved target is inside the sandbox, then opens it in a separate operation. If an attacker can modify a path component between the check and the open, they can replace it with a symlink to a location outside the sandbox; `open(target, ...)` follows that symlink and may read an outside file. The containment check therefore does not guarantee that the file opened is the file validated.\",\"suggestion\":\"Open the file using race-resistant filesystem operations, such as traversing from a trusted directory file descriptor with `openat`-style APIs and no-follow constraints, and validate the opened file via its descriptor. Alternatively, ensure untrusted users cannot modify any relevant path components during the operation.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1146,
+  "completion_tokens": 487,
+  "cost_usd": 0.010743,
+  "duration_seconds": 11.639,
+  "completed_at": "2026-12-01T19:44:35.243704+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0014_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0014",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5ba6518bdf7216b8180f480d0809dd34bb364ef8ea93785b506e03e94d14ecbc",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-bee2d1e47e\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The assert is a defensive fallback in Extract.as_sql(), after resolve_expression() validates that the input field is a supported date/time type. For normally resolved ORM expressions, the assertion is unreachable. The lint rule identifies assert syntax but does not establish a reachable failure condition here.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-semgrep-4f93739313\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"Now subclasses Func but supplies a fixed SQL template, and its PostgreSQL override supplies the fixed template STATEMENT_TIMESTAMP(). Neither template incorporates user-controlled input, so this code does not expose a SQL-injection path.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 4537,
+  "completion_tokens": 542,
+  "cost_usd": 0.021741,
+  "duration_seconds": 13.135,
+  "completed_at": "2026-12-01T19:58:43.026443+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

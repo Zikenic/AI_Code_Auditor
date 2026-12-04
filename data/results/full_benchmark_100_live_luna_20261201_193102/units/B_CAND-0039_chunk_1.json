@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0039_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0039",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "841ca47982f1c2b2cafc85a5c8d56b32667ff6478a43a85cf52be0e890d6072a",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0039_insecure_tempfile.py\",\"start_line\":11,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-377\",\"alternative_cwes\":[\"CWE-362\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Race-prone temporary file creation\",\"description\":\"`tempfile.mktemp()` only generates a pathname; it does not create or reserve the file. Another local process can create that path or replace it with a symlink before `open()` runs. The subsequent open follows symlinks and truncates or writes the target, potentially overwriting an attacker-chosen file. The function also leaves the temporary file behind, but the primary vulnerability is the creation race and unsafe write.\",\"suggestion\":\"Create and open the file atomically using `tempfile.NamedTemporaryFile` or `tempfile.mkstemp`, write through the returned file descriptor, and apply appropriate cleanup and permissions.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1068,
+  "completion_tokens": 209,
+  "cost_usd": 0.006339,
+  "duration_seconds": 6.668,
+  "completed_at": "2026-12-01T19:40:20.628296+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0038_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0038",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "1ac3f5dd68a27c5b96929ee8211ede554b82d2098296eeb12fc15c4b9b1e0c97",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0038_file_upload_ext.py\",\"start_line\":13,\"end_line\":15,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-434\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client filename permits path traversal and arbitrary file overwrite\",\"description\":\"The code checks only whether the client-supplied filename ends in `.png`, then joins it to the upload directory and opens the result for writing. A filename containing traversal components (for example, `../../target.png`) can escape `UPLOAD_DIR` and overwrite files writable by the process. An absolute filename can also cause `os.path.join` to discard `UPLOAD_DIR` entirely. The extension check does not constrain the destination path.\",\"suggestion\":\"Do not use client-provided paths. Generate a server-side filename and store it under the upload directory; alternatively, strictly validate a basename and verify the resolved destination remains inside the intended directory. Apply appropriate file-type validation separately.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1684,
+  "completion_tokens": 228,
+  "cost_usd": 0.008472,
+  "duration_seconds": 7.091,
+  "completed_at": "2026-12-01T20:04:22.558191+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

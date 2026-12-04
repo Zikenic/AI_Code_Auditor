@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0017_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0017",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a6df20a43b39754b99b65cad81c1910aca03acd31edcab703e9868e31b5aa188",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"tortoise/backends/mysql/executor.py\",\"start_line\":20,\"end_line\":44,\"category_id\":2,\"primary_cwe\":\"CWE-116\",\"alternative_cwes\":[\"CWE-79\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"LIKE filter values do not escape wildcard characters\",\"description\":\"The contains, starts-with, and ends-with filters interpolate the supplied value into a LIKE pattern without escaping SQL LIKE metacharacters. A value containing `%` or `_` is therefore interpreted as a wildcard rather than as a literal character, potentially making a search match many more rows than requested. This applies to both case-sensitive and case-insensitive variants in this range.\",\"suggestion\":\"Escape `%`, `_`, and the chosen LIKE escape character in the value, and add an explicit ESCAPE clause to the generated LIKE expression.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1672,
+  "completion_tokens": 489,
+  "cost_usd": 0.012351,
+  "duration_seconds": 11.605,
+  "completed_at": "2026-12-01T19:37:10.706899+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

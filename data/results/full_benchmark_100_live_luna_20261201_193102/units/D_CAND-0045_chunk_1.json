@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0045_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0045",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e1ac83f3949012e9e36a42ac5ce467eecf4b2bb739387f87a6846d4a32e8e533",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0045_idor_document_access.py\",\"start_line\":9,\"end_line\":11,\"category_id\":6,\"primary_cwe\":\"CWE-639\",\"alternative_cwes\":[\"CWE-862\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Document retrieval does not enforce ownership\",\"description\":\"The function accepts a document ID and current user ID but retrieves and returns the document solely by its ID. Any caller able to supply another user's document ID can access that document, because no ownership or authorization check is performed.\",\"suggestion\":\"After retrieving the document, verify that its owner matches current_user_id before returning it; deny access otherwise.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1090,
+  "completion_tokens": 152,
+  "cost_usd": 0.00555,
+  "duration_seconds": 5.828,
+  "completed_at": "2026-12-01T20:21:42.182314+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

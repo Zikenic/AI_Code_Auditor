@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0049_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0049",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "726416c90acf9b6d2881b7070489fd3be452b546cccab94234d3043df8d22deb",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0049_reset_token_binding.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-862\",\n      \"alternative_cwes\": [\"CWE-639\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Password reset token is not bound to the target user\",\n      \"description\": \"The code checks only whether the supplied token exists, then uses the caller-supplied target_user_id to select which account to modify. A valid reset token issued for one user can therefore be used to change another user's password if the attacker can supply that user's ID.\",\n      \"suggestion\": \"Bind each token to its authorized user and verify that the stored user identity matches target_user_id before changing the password. Consume the token only after that authorization check succeeds.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1093,
+  "completion_tokens": 218,
+  "cost_usd": 0.006549,
+  "duration_seconds": 6.988,
+  "completed_at": "2026-12-01T19:41:25.127994+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

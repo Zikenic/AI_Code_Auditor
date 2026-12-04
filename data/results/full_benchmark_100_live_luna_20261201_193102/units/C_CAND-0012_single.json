@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0012_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0012",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "abd4ea62872268869a3700428cfbe3a14259956edb3082c6b015ce9316fbfac9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-ea9b958848\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The caller-controlled target_url is passed directly to urllib.request.Request and opened without scheme or destination validation. This permits unexpected schemes such as file: where supported, and also allows requests to attacker-chosen network destinations.\",\n      \"refined_title\": \"Unvalidated URL permits SSRF and unexpected schemes\",\n      \"refined_description\": \"A caller-controlled URL is opened without restricting schemes or validating the destination. Depending on the URL and runtime environment, this can enable requests to internal or otherwise unintended network services, or access local files through file: URLs.\"\n    },\n    {\n      \"finding_id\": \"static-semgrep-227763b9ae\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"target_url is passed directly to urlopen and the code contains no validation or restriction of its scheme or destination. A file: URL may expose locally readable files, while network URLs can reach unintended services. The exact impact depends on who controls the argument and the execution environment.\",\n      \"refined_title\": \"Caller-controlled URL can access local files or unintended network destinations\",\n      \"refined_description\": \"urlopen receives the unvalidated target_url, so an attacker able to control this argument may supply a file: URL or a URL targeting internal services. Restrict allowed schemes and validate destinations before opening the URL.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1928,
+  "completion_tokens": 322,
+  "cost_usd": 0.010614,
+  "duration_seconds": 8.817,
+  "completed_at": "2026-12-01T19:58:18.846819+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

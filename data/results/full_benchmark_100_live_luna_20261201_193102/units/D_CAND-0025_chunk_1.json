@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0025_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0025",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0a22f7940104bb7e516756db65f160e7763af2d4a8d030b4ed4be7d13a641cb5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"jwt/algorithms.py\",\"start_line\":671,\"end_line\":678,\"category_id\":1,\"primary_cwe\":\"CWE-281\",\"alternative_cwes\":[\"CWE-345\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Private OKP JWK ignores its public `x` value\",\"description\":\"When an OKP JWK contains `d`, this method constructs and returns a private key solely from `d`; it never checks that the supplied `x` matches the public key derived from that private key. A JWK with inconsistent public and private key parameters is therefore accepted, and callers that rely on the JWK's `x` value to identify or validate the key can operate on a different key than the one advertised. Derive the public key from `d` and compare its raw bytes with the decoded `x`, rejecting mismatches.\",\"suggestion\":\"After constructing the private key from `d`, derive its public bytes and compare them with `x`; raise InvalidKeyError on mismatch.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 8990,
+  "completion_tokens": 228,
+  "cost_usd": 0.03039,
+  "duration_seconds": 7.046,
+  "completed_at": "2026-12-01T20:18:17.708023+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

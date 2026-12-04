@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0031_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0031",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "bc6cca307cdc05c93a836a3081ba569ad37820eb135b6c7bb2c519d4d7885b94",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-fd20b0f3c5\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The exception is deliberately converted to an HTTP 400 response when user creation fails. Omitting explicit exception chaining may affect traceback presentation, but this finding does not establish a functional or security defect.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-fb6a0af44d\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The handler converts a username parse failure into a 404 response. The missing explicit exception chain is a diagnostic-style concern, not a demonstrated functional or security flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-b3e478b7e2\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"Authentication errors are intentionally suppressed and mapped to HTTP 403 so callers do not receive authentication details. The omission of exception chaining does not demonstrate a defect in that behavior.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-4ac24dd9e2\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"Unexpected authentication exceptions are logged and intentionally converted to HTTP 403. Explicit chaining could change traceback handling, but no concrete operational or security consequence is established here.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-f13d3a07c8\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"An invalid token identifier is intentionally normalized to a 404 response. The missing explicit exception chain is not a demonstrated functional or security vulnerability.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-6b10d12f53\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The handler intentionally maps authentication failures to HTTP 403. Suppressing the original exception details is consistent with that behavior; this lint finding alone does not demonstrate a defect.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-6bcdbe9165\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"Timestamp parsing errors are intentionally converted into HTTP 400 responses. The absence of explicit exception chaining affects diagnostic presentation, not the shown request-handling behavior.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-fa09a578b0\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The handler intentionally turns a failed user creation into an HTTP error after logging the exception. The missing explicit chain does not establish a concrete functional or security flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 9653,
+  "completion_tokens": 1081,
+  "cost_usd": 0.045174,
+  "duration_seconds": 22.394,
+  "completed_at": "2026-12-01T20:02:44.409516+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

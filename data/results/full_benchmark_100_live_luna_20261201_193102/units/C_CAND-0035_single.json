@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0035_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0035",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a26f644c84a6cc78c26339c64327db68b2de92dd37945ff6c44ffda4ce58c6ff",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0035_file_reader_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-23\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled filename permits reading outside the upload directory\",\"description\":\"The client-supplied user_filename is joined directly to STORAGE_DIR and the resulting path is opened without checking that it remains inside the intended directory. A filename containing traversal components such as ../ can resolve to files outside /var/data/uploads; an absolute path may also cause os.path.join to discard STORAGE_DIR. If callers can supply arbitrary filenames, this can expose readable server files.\",\"suggestion\":\"Resolve the candidate path and verify it is contained within the resolved storage directory before opening it; reject absolute paths and traversal components, and consider opening files relative to a trusted directory descriptor.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1652,
+  "completion_tokens": 209,
+  "cost_usd": 0.008091,
+  "duration_seconds": 6.746,
+  "completed_at": "2026-12-01T20:03:46.424758+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

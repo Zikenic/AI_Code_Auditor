@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0011_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0011",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "48a8b930a2db0822eb2e6a5aa07e9d0431437c42e672db59a12fb02536599a75",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0011_retry_backoff_jitter.py\",\"start_line\":11,\"end_line\":13,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Unvalidated delay parameters can produce negative backoff intervals\",\"description\":\"The function accepts negative `base_delay` and `max_delay` values without validation. With a negative `base_delay`, `exp_delay` is negative and the jitter calculation can produce a negative result; with a negative `max_delay`, `min` can also make the returned delay negative. Passing that result to a sleep operation raises an error rather than performing a retry delay.\",\"suggestion\":\"Validate that `base_delay` is nonnegative and `max_delay` is nonnegative, and reject configurations where `max_delay` is less than `base_delay` if that is not an intended configuration.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1281,
+  "completion_tokens": 619,
+  "cost_usd": 0.013128,
+  "duration_seconds": 14.281,
+  "completed_at": "2026-12-01T20:15:58.049921+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

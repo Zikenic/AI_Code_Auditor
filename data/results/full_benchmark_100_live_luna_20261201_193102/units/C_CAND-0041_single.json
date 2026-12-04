@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0041_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0041",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b84cb623bbb5175e2cd0e264163b574401b6c16b7199fec570624247099fd853",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0041_timing_attack_hmac.py\",\n      \"start_line\": 13,\n      \"end_line\": 13,\n      \"category_id\": 5,\n      \"primary_cwe\": \"CWE-208\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Signature verification uses timing-variable equality\",\n      \"description\": \"The signature comparison uses Python's standard string equality operator, which may return as soon as it finds a differing character. If an attacker can submit signatures and observe response timing, repeated measurements may reveal information about the expected HMAC and enable signature forgery. This is reachable whenever this verifier processes attacker-controlled provided_sig values and its timing is observable.\",\n      \"suggestion\": \"Compare the supplied signature using hmac.compare_digest, and ensure the signature's expected encoding and length are validated consistently.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1629,
+  "completion_tokens": 225,
+  "cost_usd": 0.008262,
+  "duration_seconds": 7.043,
+  "completed_at": "2026-12-01T20:04:56.331604+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

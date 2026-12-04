@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0008_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0008",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "aa52d0b6bb99e0a81c80d138e690e7ec61e46edc7ce68c3d574934b958f0a255",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"multipart/multipart.py\",\"start_line\":423,\"end_line\":426,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-73\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted upload filename can escape the upload directory\",\"description\":\"When UPLOAD_DIR and UPLOAD_KEEP_FILENAME are enabled, the client-controlled filename base is joined directly to the configured directory and opened for writing. A filename containing path separators and traversal components (or an absolute path, depending on platform path semantics) can cause the upload to overwrite or create files outside the intended upload directory. The option parsing only strips certain Windows full-path forms and does not provide general path containment.\",\"suggestion\":\"Sanitize the filename to a safe basename, reject traversal and absolute paths, and verify the resolved destination remains beneath the configured upload directory. Use exclusive creation where appropriate to avoid overwriting existing files.\",\"category_1_impact\":null},{\"file_path\":\"multipart/multipart.py\",\"start_line\":763,\"end_line\":778,\"category_id\":1,\"primary_cwe\":\"CWE-682\",\"alternative_cwes\":[\"CWE-835\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Querystring size accounting counts only bytes before an exception\",\"description\":\"The size limit is enforced using _current_size, but that counter is incremented by the value returned from _internal_write only in the finally block. If parsing raises after consuming part of a chunk, _internal_write never returns and l remains zero, so none of that chunk is charged. A caller that catches a QuerystringParseError and continues writing can repeatedly submit data without advancing the size counter, bypassing max_size and causing unbounded parsing and callback work.\",\"suggestion\":\"Account for the consumed input bytes even when parsing raises, or make the parser terminal after a parse error so subsequent writes cannot bypass the limit.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 13971,
+  "completion_tokens": 405,
+  "cost_usd": 0.047988,
+  "duration_seconds": 10.219,
+  "completed_at": "2026-12-01T20:15:05.389320+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

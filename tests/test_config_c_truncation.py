@@ -12,6 +12,7 @@ from auditor.evaluation.metrics import compute_configuration_metrics
 from auditor.evaluation.runner import EvaluationRunner
 from auditor.llm.anthropic_client import AnthropicApiClient, LlmTruncationError
 from auditor.llm.config import DEFAULT_CONFIG_C_PARAMS
+from auditor.llm.credentials import GatewayCredentials
 from auditor.llm.hybrid_engine import ConfigCHybridReviewEngine
 from auditor.models.finding import (
     ConfidenceLevel,
@@ -79,7 +80,13 @@ class MockSuccessClient:
 
 def test_stop_reason_max_tokens_raises_llm_truncation_error():
     """Verify that stop_reason='max_tokens' in SSE stream raises structured LlmTruncationError."""
-    client = AnthropicApiClient()
+    client = AnthropicApiClient(
+        credentials=GatewayCredentials(
+            api_key="test-key",
+            base_url="https://example.invalid",
+            model_id="test-model",
+        )
+    )
     mock_sse = (
         b'event: message_start\ndata: {"type":"message_start","message":{"usage":{"input_tokens":100}}}\n\n'
         b'event: content_block_delta\ndata: {"type":"content_block_delta","delta":{"type":"text_delta","text":"partial json"}}\n\n'
@@ -131,8 +138,7 @@ def test_runner_marks_static_fallback_as_partial_with_provenance_metadata(tmp_pa
     """Verify runner marks truncated cases as PARTIAL and preserves fallback/truncation metadata."""
 
     manifest = load_benchmark_manifest(Path("data/benchmark_manifest.json"))
-    runner = EvaluationRunner(manifest=manifest, mode="live")
-    runner.api_client = MockTruncatedClient()
+    runner = EvaluationRunner(manifest=manifest, mode="live", api_client=MockTruncatedClient())
 
     case = manifest.cases[0]
     status, findings, dur, telemetry = runner.run_case_config_c(
@@ -185,8 +191,7 @@ def test_normal_completed_response_follows_successful_path(tmp_path: Path):
     """Verify that a successful non-truncated response follows the existing clean review path."""
 
     manifest = load_benchmark_manifest(Path("data/benchmark_manifest.json"))
-    runner = EvaluationRunner(manifest=manifest, mode="live")
-    runner.api_client = MockSuccessClient()
+    runner = EvaluationRunner(manifest=manifest, mode="live", api_client=MockSuccessClient())
 
     case = manifest.cases[0]
     status, findings, dur, telemetry = runner.run_case_config_c(

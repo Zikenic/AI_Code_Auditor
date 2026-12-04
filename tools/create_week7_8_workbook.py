@@ -85,7 +85,7 @@ TASKS = [
         "content": (
             "Đánh giá hiệu năng và đối soát kết quả Cấu hình A, B, C, D\n"
             "- Thu thập và tính toán các chỉ số cơ học Naive và hiệu chỉnh Adjusted qua thuật toán Bipartite Matching.\n"
-            "- Cấu hình A (Static Baseline): Recall 18.18%, Precision 76.92%, F1 29.41%, 137 FP.\n"
+            "- Cấu hình A (Static Baseline): Recall 25.45%, Precision 9.27% (Adjusted 56.00%), F1 13.59%, 137 FP.\n"
             "- Cấu hình B (Direct LLM): Recall 60.00%, Precision 50.00%, F1 54.55%, 33 FP.\n"
             "- Cấu hình C (Static + Triage): Recall 63.64%, Precision 18.92%, F1 29.17%, 150 FP.\n"
             "- Cấu hình D (Contextual Hybrid): Recall 61.82%, Precision 52.31% (Adjusted 75.56%), F1 56.67% (Adjusted 68.00%), 31 FP."

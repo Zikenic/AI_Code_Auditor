@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0038_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0038",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5dcd2a094d7de18e9138e316a78d49ba0f2458629442f8929e6a2530f26b85a3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0038_file_upload_ext.py\",\"start_line\":13,\"end_line\":15,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-434\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client filename enables path traversal and unsafe upload\",\"description\":\"The code checks only whether the client-supplied filename ends with the case-sensitive string \\\".png\\\", then joins it directly to UPLOAD_DIR. A filename such as \\\"../../target.png\\\" passes the check and resolves outside the upload directory, allowing the upload to overwrite files accessible to the process. The extension check also does not verify that the content is actually a safe PNG, so dangerous content can be stored under a .png name.\",\"suggestion\":\"Use a server-generated filename and verify the resolved destination remains within the intended upload directory. Validate the file content as a PNG rather than relying only on its filename extension.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1114,
+  "completion_tokens": 209,
+  "cost_usd": 0.006477,
+  "duration_seconds": 7.214,
+  "completed_at": "2026-12-01T19:40:13.949163+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

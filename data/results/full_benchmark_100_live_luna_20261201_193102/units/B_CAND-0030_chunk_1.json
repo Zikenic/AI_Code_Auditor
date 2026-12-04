@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0030_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0030",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ef2ea36ec35c174c926baf0c0566fd0f26cf556df89611832dadebc4b98418f3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0030_orm_raw_filter.py\",\"start_line\":11,\"end_line\":11,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled status interpolated into raw SQL\",\"description\":\"The status_value is interpolated directly into a raw WHERE clause and enclosed in quotes. If it contains SQL syntax, an attacker can alter the predicate or inject additional SQL, depending on the database and query builder behavior. This can expose or modify records beyond the intended status filter.\",\"suggestion\":\"Use a parameterized raw clause with a bound parameter, or the query builder's structured comparison API; do not interpolate status_value into SQL.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1048,
+  "completion_tokens": 167,
+  "cost_usd": 0.005649,
+  "duration_seconds": 5.875,
+  "completed_at": "2026-12-01T19:39:00.797546+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

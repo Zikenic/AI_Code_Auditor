@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0032_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0032",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "58c88ff144d30a307cb1e27e630e5e7023b4d213f41bb95d61b0f8456b58031d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\": []}",
+  "prompt_tokens": 17213,
+  "completion_tokens": 10,
+  "cost_usd": 0.051789,
+  "duration_seconds": 3.359,
+  "completed_at": "2026-12-01T20:19:15.271151+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

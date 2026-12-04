@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0012_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0012",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0d7d4e8684649ca3fdbe4c88a58887fab116fcb04d3d6931b205f78cbf189a28",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0012_ssrf_fetcher.py\",\"start_line\":11,\"end_line\":12,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unvalidated URL enables server-side request forgery\",\"description\":\"The function passes the caller-provided target_url directly to urllib.request.urlopen without validating its scheme, host, or resolved IP address. If an attacker can control this value, they can make the server issue requests to internal services or other restricted destinations, including through DNS resolution to private or loopback addresses.\",\"suggestion\":\"Validate the URL against an explicit allowlist of schemes and permitted hosts, and reject resolved addresses in prohibited ranges. Apply validation to each redirect target as well, or disable redirects where appropriate.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1068,
+  "completion_tokens": 182,
+  "cost_usd": 0.005934,
+  "duration_seconds": 6.082,
+  "completed_at": "2026-12-01T19:36:27.709107+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -13,14 +13,34 @@ CRITICAL POLICY:
 
 from __future__ import annotations
 
+import datetime
 import json
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 from auditor.llm.credentials import GatewayCredentials, load_gateway_credentials
 from auditor.llm.engine import ILlmApiClient
+
+_SAFE_ROUTER_HEADERS = {
+    "server",
+    "x-model",
+    "x-request-id",
+    "anthropic-version",
+    "content-type",
+    "via",
+    "x-powered-by",
+}
+
+
+def _append_token_log(token_log_path: Path | None, entry: dict[str, Any]) -> None:
+    if token_log_path is None:
+        return
+    token_log_path.parent.mkdir(parents=True, exist_ok=True)
+    with token_log_path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
 class LlmTruncationError(RuntimeError):
@@ -51,11 +71,28 @@ class AnthropicApiClient(ILlmApiClient):
         credentials: GatewayCredentials | None = None,
         timeout: float = 180.0,
         max_retries: int = 3,
+        token_log_path: Path | str | None = None,
     ):
         self.credentials = credentials or load_gateway_credentials()
         self.timeout = timeout
         self.max_retries = max_retries
         self.endpoint_url = f"{self.credentials.base_url}/v1/messages"
+        self.token_log_path = Path(token_log_path) if token_log_path is not None else None
+        self._req_run_id: str | None = None
+        self._req_config: str | None = None
+        self._req_case_id: str | None = None
+        self.last_response_metadata: dict[str, Any] = {}
+
+    def set_request_context(
+        self,
+        run_id: str | None = None,
+        config: str | None = None,
+        case_id: str | None = None,
+    ) -> None:
+        """Set attribution fields for subsequent token_log.jsonl entries."""
+        self._req_run_id = run_id
+        self._req_config = config
+        self._req_case_id = case_id
 
     def generate(
         self,
@@ -91,16 +128,47 @@ class AnthropicApiClient(ILlmApiClient):
 
         for attempt in range(1, self.max_retries + 1):
             req = urllib.request.Request(self.endpoint_url, data=data_bytes, headers=headers, method="POST")
+            t0 = time.monotonic()
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    http_status = getattr(resp, "status", 200)
+                    raw_hdrs = dict(getattr(resp, "headers", {}).items()) if getattr(resp, "headers", None) else {}
+                    router_headers = {k: v for k, v in raw_hdrs.items() if k.lower() in _SAFE_ROUTER_HEADERS}
                     resp_bytes = resp.read()
+                    latency_s = round(time.monotonic() - t0, 3)
 
-                    # Check if response is Server-Sent Events (SSE)
+                    resp_model: str | None = None
                     if resp_bytes.startswith(b"event:") or b"data: " in resp_bytes:
                         completion_text, p_tokens, c_tokens, stop_reason = self._parse_sse_stream(resp_bytes)
                     else:
                         resp_data = json.loads(resp_bytes.decode("utf-8"))
+                        resp_model = resp_data.get("model") if isinstance(resp_data, dict) else None
                         completion_text, p_tokens, c_tokens, stop_reason = self._parse_json_response(resp_data)
+
+                    self.last_response_metadata = {
+                        "http_status": http_status,
+                        "response_model": resp_model,
+                        "router_headers": router_headers,
+                        "stop_reason": stop_reason,
+                    }
+                    _append_token_log(
+                        self.token_log_path,
+                        {
+                            "timestamp_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+                            "run_id": self._req_run_id,
+                            "config": self._req_config,
+                            "case_id": self._req_case_id,
+                            "endpoint": "/v1/messages",
+                            "model": model_id,
+                            "input_tokens": p_tokens,
+                            "output_tokens": c_tokens,
+                            "stop_reason": stop_reason,
+                            "http_status": http_status,
+                            "latency_s": latency_s,
+                            "response_model": resp_model,
+                            "router_headers": router_headers,
+                        },
+                    )
 
                     if stop_reason == "max_tokens":
                         raise LlmTruncationError(
@@ -115,12 +183,46 @@ class AnthropicApiClient(ILlmApiClient):
                     return completion_text, p_tokens, c_tokens
 
             except urllib.error.HTTPError as e:
+                latency_s = round(time.monotonic() - t0, 3)
                 err_content = e.read().decode("utf-8", errors="replace")
+                _append_token_log(
+                    self.token_log_path,
+                    {
+                        "timestamp_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+                        "run_id": self._req_run_id,
+                        "config": self._req_config,
+                        "case_id": self._req_case_id,
+                        "endpoint": "/v1/messages",
+                        "model": model_id,
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "stop_reason": "http_error",
+                        "http_status": e.code,
+                        "latency_s": latency_s,
+                    },
+                )
                 if e.code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
                     time.sleep(2**attempt * 2)
                     continue
                 raise RuntimeError(f"HTTP error {e.code} during LLM generation: {err_content}") from e
             except urllib.error.URLError as e:
+                latency_s = round(time.monotonic() - t0, 3)
+                _append_token_log(
+                    self.token_log_path,
+                    {
+                        "timestamp_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+                        "run_id": self._req_run_id,
+                        "config": self._req_config,
+                        "case_id": self._req_case_id,
+                        "endpoint": "/v1/messages",
+                        "model": model_id,
+                        "input_tokens": 0,
+                        "output_tokens": 0,
+                        "stop_reason": "url_error",
+                        "http_status": None,
+                        "latency_s": latency_s,
+                    },
+                )
                 if attempt < self.max_retries:
                     time.sleep(2**attempt)
                     continue

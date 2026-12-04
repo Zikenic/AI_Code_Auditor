@@ -28,6 +28,8 @@ class RepositoryRecord(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     full_name: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
     html_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    default_configuration: Mapped[str] = mapped_column(String(10), default="A", nullable=False)
+    config: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime,
@@ -53,9 +55,11 @@ class AuditRecord(Base):
     base_commit: Mapped[str | None] = mapped_column(String(40), nullable=True)
     configuration: Mapped[str] = mapped_column(String(10), default="D", nullable=False)
 
-    # Lifecycle status: pending, running, completed, partial, failed
+    # Lifecycle status: pending, running, completed, partial, failed, superseded
     status: Mapped[str] = mapped_column(String(20), default="pending", nullable=False, index=True)
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    superseded_by_audit_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
+    cache_hit_from_audit_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
 
     # Durable queue lease, worker ownership, claim fencing, and retry tracking
     locked_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
@@ -104,6 +108,12 @@ class FindingRecord(Base):
     description: Mapped[str] = mapped_column(Text, nullable=False)
     suggestion: Mapped[str | None] = mapped_column(Text, nullable=True)
     provenance: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+
+    # Reviewer verification feedback
+    verification_status: Mapped[str] = mapped_column(String(24), default="unverified", nullable=False)
+    feedback_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    feedback_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    feedback_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
 

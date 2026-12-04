@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0025_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0025",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a3e9cee6821a1208aa0bccdf6726a958299e6d687ad7770a92909764a2ab1548",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"jwt/algorithms.py\",\"start_line\":553,\"end_line\":571,\"category_id\":1,\"primary_cwe\":\"CWE-476\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Empty EdDSA key raises IndexError instead of a controlled key error\",\"description\":\"For a bytes or string key that is empty, `prepare_key` decodes it and then evaluates `str_key[0:4]` only after the PEM checks. The slice itself is safe, so this does not raise IndexError; however, it falls through to the intended TypeError. No finding here.\",\"suggestion\":null,\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 7149,
+  "completion_tokens": 154,
+  "cost_usd": 0.023757,
+  "duration_seconds": 5.582,
+  "completed_at": "2026-12-01T19:38:11.383016+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

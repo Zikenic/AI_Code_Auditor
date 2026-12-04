@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0009_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CAND-0009",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "08847601a5587c3245f58fefd45a3245dc01933b3d03cb3b8461ff35b28d4479",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":1056,\"end_line\":1059,\"category_id\":1,\"primary_cwe\":\"CWE-369\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"slice with zero slices raises ZeroDivisionError\",\"description\":\"The `slices` argument is used as the divisor in both `length // slices` and `length % slices` without checking that it is nonzero. Calling the filter with `slice(0)` therefore raises `ZeroDivisionError` during template rendering rather than returning a controlled error.\",\"suggestion\":\"Validate that `slices` is greater than zero and raise a clear `FilterArgumentError` for invalid values.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 18002,
+  "completion_tokens": 167,
+  "cost_usd": 0.056511,
+  "duration_seconds": 6.0,
+  "completed_at": "2026-12-01T20:15:20.779719+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

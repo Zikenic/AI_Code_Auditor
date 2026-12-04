@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0028_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0028",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b28f8c14fcaa570eb4b5e45dc13cb57f2f003279c7583880d768b93ed950650d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-5639463446\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The email value is interpolated directly into the SQL statement at line 11, then executed at line 13. An attacker-controlled email containing SQL syntax can alter the query, potentially bypassing the email condition or changing the statement.\",\n      \"refined_title\": \"SQL injection via interpolated email\",\n      \"refined_description\": \"The function inserts email directly into a SQL string enclosed in quotes instead of binding it as a parameter. If email is attacker-controlled, crafted input can change the SQL query's meaning.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1753,
+  "completion_tokens": 159,
+  "cost_usd": 0.007644,
+  "duration_seconds": 5.977,
+  "completed_at": "2026-12-01T20:01:56.206035+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

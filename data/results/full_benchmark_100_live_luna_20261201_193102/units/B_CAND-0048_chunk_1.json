@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0048_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0048",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a61608fdd74d3b6cddb3d5dd5f9b09cf479d75426a61286fc7123f65d6c44c7c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0048_mass_assignment.py\",\"start_line\":11,\"end_line\":11,\"category_id\":6,\"primary_cwe\":\"CWE-915\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unrestricted mass assignment of user-controlled fields\",\"description\":\"The function copies every key in incoming_data into user_record without restricting which attributes may be changed. If callers pass request data containing privileged or security-sensitive fields (for example, a role, account status, or ownership identifier), the caller can modify those fields and potentially gain privileges or alter account control.\",\"suggestion\":\"Allowlist profile fields that users are permitted to update, validate their values, and update only those fields. Keep privileged attributes in separate update paths with explicit authorization checks.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1056,
+  "completion_tokens": 179,
+  "cost_usd": 0.005853,
+  "duration_seconds": 6.205,
+  "completed_at": "2026-12-01T19:41:18.126702+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

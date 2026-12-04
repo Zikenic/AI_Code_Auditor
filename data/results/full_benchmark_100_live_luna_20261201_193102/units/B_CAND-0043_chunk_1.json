@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0043_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CAND-0043",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "41b07d338b32a488464d764acbfc424ccf9315a93d09179312d7692b44a5dd86",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0043_weak_hash_md5.py\",\"start_line\":11,\"end_line\":11,\"category_id\":5,\"primary_cwe\":\"CWE-327\",\"alternative_cwes\":[\"CWE-916\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Passwords are hashed with fast, unsalted MD5\",\"description\":\"MD5 is a fast, obsolete general-purpose hash and the function uses no per-password salt. If these digests are exposed, attackers can efficiently test guessed passwords offline using precomputed or parallelized cracking techniques, potentially compromising user accounts.\",\"suggestion\":\"Use a password-hashing function designed to resist guessing, such as Argon2id, scrypt, or bcrypt, with a unique salt per password and appropriate cost parameters.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1042,
+  "completion_tokens": 269,
+  "cost_usd": 0.007161,
+  "duration_seconds": 8.884,
+  "completed_at": "2026-12-01T19:40:48.077291+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

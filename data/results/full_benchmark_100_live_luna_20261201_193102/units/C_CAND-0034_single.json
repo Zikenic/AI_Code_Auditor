@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0034_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CAND-0034",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "71cfe5315579ae8dc8a530369355b10b5d0b577d1ada941013ebec866b419266",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-84e341e7f6\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The query interpolates both tenant_id and action directly into SQL string literals and executes the resulting string. If either value contains SQL syntax, it can alter the query; for example, a quote can terminate the literal and add SQL conditions. No validation or escaping is shown.\",\n      \"refined_title\": \"User-controlled values are interpolated into SQL\",\n      \"refined_description\": \"The f-string at line 11 embeds tenant_id and action directly in the SQL statement executed at line 13. Inputs containing SQL syntax can change the query's predicates and return counts for unintended rows. Use parameterized placeholders and pass both values separately to execute().\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1789,
+  "completion_tokens": 189,
+  "cost_usd": 0.008202,
+  "duration_seconds": 6.599,
+  "completed_at": "2026-12-01T20:03:34.401350+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

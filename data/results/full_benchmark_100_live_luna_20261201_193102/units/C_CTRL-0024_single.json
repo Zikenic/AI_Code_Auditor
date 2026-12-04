@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0024_single",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "C",
+  "case_id": "CTRL-0024",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "93575aa75b5f50f410f769c79c7a5d9384460dbd79d0af7fa0217d9a606d19cd",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-6d03908328\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The URL passed to urlopen is first checked by is_safe_webhook_url, which allows only http and https schemes and rejects URLs without a hostname. The finding's concern about directly opening file: or custom-scheme URLs is therefore not supported for the initial target URL. Redirects and DNS rebinding remain separate concerns.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-semgrep-351b5e74ce\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"Although target_url is dynamic, fetch_webhook_payload calls is_safe_webhook_url before urlopen, and that function rejects schemes other than http and https. Thus an attacker cannot directly supply a file: URL through this path. The validation does not, however, ensure that the eventual connection after redirects or a second DNS lookup stays within the validated destination.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0024_ssrf_fetcher.py\",\n      \"start_line\": 27,\n      \"end_line\": 30,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-918\",\n      \"alternative_cwes\": [\n        \"CWE-367\"\n      ],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"URL validation does not constrain redirects or the connected IP\",\n      \"description\": \"The code validates the original URL's resolved IPv4 address, then passes the URL to urlopen without constraining redirect destinations or binding the connection to the address that was checked. An attacker-controlled public HTTP endpoint can redirect the request to a private or loopback address, which urlopen may then access without this function revalidating the redirect target. Separately, a hostname can resolve to a public address during validation and to a private address when urlopen resolves it for the connection. Either path can enable server-side requests to unintended internal services.\",\n      \"suggestion\": \"Disable automatic redirects or validate every redirect target with the same policy. Resolve and validate all candidate addresses, then ensure the actual connection uses a validated address; do not rely on a separate DNS lookup before urlopen.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 2143,
+  "completion_tokens": 806,
+  "cost_usd": 0.018519,
+  "duration_seconds": 17.535,
+  "completed_at": "2026-12-01T20:10:13.564016+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

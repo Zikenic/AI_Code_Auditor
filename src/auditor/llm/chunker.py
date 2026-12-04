@@ -52,20 +52,24 @@ def render_source_lines(
     file_path: str,
     total_lines: int,
     preamble_lines: list[tuple[int, str]] | None = None,
+    add_line_numbers: bool = True,
 ) -> str:
-    """Render source lines with 1-indexed line prefixes and canonical header/footer."""
+    """Render source lines with 1-indexed line prefixes (optional) and canonical header/footer."""
     header = f"=== AUDIT TARGET: {file_path} (Lines {start_line} to {end_line} of {total_lines}) ===\n"
     rendered_parts: list[str] = [header]
 
     if preamble_lines:
         rendered_parts.append("# --- SHARED PREAMBLE (IMPORTS & CONSTANTS) ---\n")
         for line_no, content in preamble_lines:
-            rendered_parts.append(f"{line_no}: {content}")
+            rendered_parts.append(f"{line_no}: {content}" if add_line_numbers else content)
         rendered_parts.append("# --- AUDIT BODY ---\n")
 
     for i in range(start_line - 1, end_line):
-        line_num = i + 1
-        rendered_parts.append(f"{line_num}: {lines[i]}")
+        if add_line_numbers:
+            line_num = i + 1
+            rendered_parts.append(f"{line_num}: {lines[i]}")
+        else:
+            rendered_parts.append(lines[i])
 
     rendered_parts.append(f"=== END AUDIT TARGET: {file_path} ===\n")
     return "".join(rendered_parts)
@@ -90,7 +94,12 @@ class SourceChunker:
             self.token_count_method = token_count_method or "fallback_heuristic"
         self.tier3_overlap = tier3_overlap
 
-    def chunk_source(self, raw_source: str, file_path: str) -> list[SourceChunk]:
+    def chunk_source(
+        self,
+        raw_source: str,
+        file_path: str,
+        add_line_numbers: bool = True,
+    ) -> list[SourceChunk]:
         """Split raw Python source code into deterministic chunks satisfying the token budget."""
         if not raw_source.endswith("\n"):
             raw_source += "\n"
@@ -102,7 +111,14 @@ class SourceChunker:
             return []
 
         # 1. Evaluate Tier 1: Single-pass whole-file check
-        full_rendered = render_source_lines(lines, 1, total_lines, file_path, total_lines)
+        full_rendered = render_source_lines(
+            lines,
+            1,
+            total_lines,
+            file_path,
+            total_lines,
+            add_line_numbers=add_line_numbers,
+        )
         full_tokens = self.count_tokens(full_rendered)
 
         if full_tokens <= self.token_budget:
@@ -123,13 +139,14 @@ class SourceChunker:
                 )
             ]
 
-        # 2. Evaluate Tier 2: Syntax-Aware AST Chunking
-        ast_chunks = self._try_tier2_ast_chunking(raw_source, lines, file_path)
-        if ast_chunks is not None:
-            return ast_chunks
+        # 2. Evaluate Tier 2: Syntax-Aware AST Chunking (only for full source code)
+        if add_line_numbers:
+            ast_chunks = self._try_tier2_ast_chunking(raw_source, lines, file_path)
+            if ast_chunks is not None:
+                return ast_chunks
 
         # 3. Fallback to Tier 3: Intra-component deterministic line windowing with overlap
-        return self._tier3_windowed_chunking(lines, file_path)
+        return self._tier3_windowed_chunking(lines, file_path, add_line_numbers=add_line_numbers)
 
     def _try_tier2_ast_chunking(
         self,
@@ -305,7 +322,12 @@ class SourceChunker:
 
         return final_chunks
 
-    def _tier3_windowed_chunking(self, lines: list[str], file_path: str) -> list[SourceChunk]:
+    def _tier3_windowed_chunking(
+        self,
+        lines: list[str],
+        file_path: str,
+        add_line_numbers: bool = True,
+    ) -> list[SourceChunk]:
         """Tier 3: Deterministic sliding line window with fixed N=100 overlap."""
         total_lines = len(lines)
         overlap = min(self.tier3_overlap, total_lines // 2) if total_lines > 1 else 0
@@ -321,7 +343,14 @@ class SourceChunker:
 
             while low <= high:
                 mid = (low + high) // 2
-                rendered = render_source_lines(lines, start_line, mid, file_path, total_lines)
+                rendered = render_source_lines(
+                    lines,
+                    start_line,
+                    mid,
+                    file_path,
+                    total_lines,
+                    add_line_numbers=add_line_numbers,
+                )
                 tokens = self.count_tokens(rendered)
                 if tokens <= self.token_budget:
                     best_end = mid
@@ -331,13 +360,29 @@ class SourceChunker:
 
             if (
                 best_end == start_line
-                and self.count_tokens(render_source_lines(lines, start_line, best_end, file_path, total_lines))
+                and self.count_tokens(
+                    render_source_lines(
+                        lines,
+                        start_line,
+                        best_end,
+                        file_path,
+                        total_lines,
+                        add_line_numbers=add_line_numbers,
+                    )
+                )
                 > self.token_budget
             ):
                 # Even a single line exceeds budget (extreme case)
                 best_end = start_line
 
-            rendered = render_source_lines(lines, start_line, best_end, file_path, total_lines)
+            rendered = render_source_lines(
+                lines,
+                start_line,
+                best_end,
+                file_path,
+                total_lines,
+                add_line_numbers=add_line_numbers,
+            )
             chunk_raw = "".join(lines[start_line - 1 : best_end])
             chunks.append(
                 SourceChunk(

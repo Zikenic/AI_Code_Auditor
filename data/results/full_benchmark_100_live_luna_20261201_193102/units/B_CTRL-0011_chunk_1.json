@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0011_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "B",
+  "case_id": "CTRL-0011",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6992431013ab858edb0bba6c8b3189b400d47f1ec8d52261d6245cc988714319",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0011_staticfiles_safe.py\",\"start_line\":18,\"end_line\":24,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Symlinks can escape the asset base directory\",\"description\":\"`abspath` and `commonpath` validate only the lexical path; they do not resolve symlinks. If a symlink inside `base_dir` points outside it, a relative path through that symlink passes this check even though opening the resulting path accesses a file outside the asset directory. This defeats the intended containment check when the returned result is used to authorize a file access.\",\"suggestion\":\"Resolve both paths with `realpath` (or an equivalent operation that accounts for symlinks) and verify the resolved target is contained in the resolved base. Where paths may change between validation and opening, use a race-resistant open strategy that enforces directory containment.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0011_staticfiles_safe.py\",\"start_line\":15,\"end_line\":16,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Rejects valid filenames containing two dots\",\"description\":\"The check rejects any occurrence of `..`, not just a parent-directory path component. Consequently, ordinary filenames such as `release..txt` or `image..backup` are treated as unsafe even though they do not traverse directories, making those assets unavailable.\",\"suggestion\":\"Validate path components for traversal (for example, reject components equal to `..`) and retain the containment check rather than rejecting the substring in all filenames.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1207,
+  "completion_tokens": 712,
+  "cost_usd": 0.014301,
+  "duration_seconds": 15.91,
+  "completed_at": "2026-12-01T19:42:35.741936+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

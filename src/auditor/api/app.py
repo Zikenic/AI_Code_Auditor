@@ -1,19 +1,25 @@
 """FastAPI application factory and unified JSON error envelope handlers."""
 
+import logging
 import os
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from auditor.api.audits import router as audits_router
+from auditor.api.findings import router as findings_router
+from auditor.api.repositories import router as repositories_router
 from auditor.api.schemas import HealthResponse
 from auditor.api.webhooks import router as webhooks_router
 from auditor.api.worker import get_queue_worker
 from auditor.db.session import get_db
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -37,6 +43,28 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    cors_origins = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+    ]
+    extra_origins = os.environ.get("AUDITOR_CORS_ORIGINS", "")
+    for origin in extra_origins.split(","):
+        cleaned = origin.strip()
+        if cleaned and cleaned not in cors_origins:
+            cors_origins.append(cleaned)
+
+    if not os.environ.get("AUDITOR_API_TOKEN", "").strip():
+        logger.warning("AUDITOR_API_TOKEN is not configured; audit, finding, and repository API routes are unauthenticated.")
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cors_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization", "X-API-Key"],
+    )
+
     # Health check endpoints
     @app.get("/health", response_model=HealthResponse, tags=["system"])
     @app.get("/api/v1/health", response_model=HealthResponse, tags=["system"])
@@ -52,6 +80,8 @@ def create_app() -> FastAPI:
     # Register routers
     app.include_router(webhooks_router)
     app.include_router(audits_router)
+    app.include_router(findings_router)
+    app.include_router(repositories_router)
 
     # Unified exception handler for HTTPExceptions adhering to canonical JSON Error Envelope
     @app.exception_handler(HTTPException)

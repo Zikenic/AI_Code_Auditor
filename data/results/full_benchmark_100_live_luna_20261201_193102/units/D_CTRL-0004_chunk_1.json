@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0004_chunk_1",
+  "run_id": "eval-run-7601cbae",
+  "configuration": "D",
+  "case_id": "CTRL-0004",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7f3ad54a397d7307ba0a6053303690cb50befd8bf4329941a8a2cf0d5c96f185",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0004_form_csrf.py\",\"start_line\":18,\"end_line\":18,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Username validation accepts a trailing newline\",\"description\":\"In Python, the `$` anchor can match immediately before a final newline. Consequently, a value such as `\\\"alice\\\\n\\\"` passes this regex even though it contains a character outside the stated alphanumeric-and-underscore allowlist. This can let invalid input through downstream validation.\",\"suggestion\":\"Use `re.fullmatch(r\\\"[a-zA-Z0-9_]+\\\", username)` or an absolute end-of-string anchor such as `\\\\Z`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1251,
+  "completion_tokens": 477,
+  "cost_usd": 0.010908,
+  "duration_seconds": 12.391,
+  "completed_at": "2026-12-01T20:23:28.592739+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}
