@@ -1,8 +1,8 @@
-"""Generate Week 13 progress report workbook matching Week 11-12 layout and styling.
+"""Generate Week 13-14 progress report workbook matching Week 11-12 layout and styling.
 
 Creates:
-- Project Documents/reports/BaoCaoTienDo_DA1_Tuan13.xlsx
-- reports/BaoCaoTienDo_DA1_Tuan13.xlsx
+- Project Documents/reports/BaoCaoTienDo_DA1_Tuan13-14.xlsx
+- reports/BaoCaoTienDo_DA1_Tuan13-14.xlsx
 """
 
 from __future__ import annotations
@@ -14,8 +14,8 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_PATHS = [
-    REPO_ROOT / "Project Documents" / "reports" / "BaoCaoTienDo_DA1_Tuan13.xlsx",
-    REPO_ROOT / "reports" / "BaoCaoTienDo_DA1_Tuan13.xlsx",
+    REPO_ROOT / "Project Documents" / "reports" / "BaoCaoTienDo_DA1_Tuan13-14.xlsx",
+    REPO_ROOT / "reports" / "BaoCaoTienDo_DA1_Tuan13-14.xlsx",
 ]
 PUBLIC_REPO_URL = "https://github.com/Zikenic/AI_Code_Auditor/blob/main"
 
@@ -168,7 +168,7 @@ TASKS = [
         "content": (
             "Cập nhật tài liệu kỹ thuật, phân định phiên bản thực nghiệm & báo cáo Đồ án 1 (bản v2)\n"
             "- Biên soạn docs/weekly_sprint_bulk_pr_and_guardrails.md và docs/stabilization_and_verification_report.md.\n"
-            "- Tạo bản báo cáo Word mới BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13.docx (giữ nguyên bản gốc) bổ sung chương/mục cập nhật Tuần 13.\n"
+            "- Tạo bản báo cáo Word mới BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13-14.docx (giữ nguyên bản gốc) bổ sung chương/mục cập nhật Tuần 13-14.\n"
             "- Tách bạch rõ Experimental Baseline (kết quả benchmark 100 ca cũ) và Enhanced Implementation (phiên bản mở rộng hiện tại) để đảm bảo trung thực học thuật."
         ),
         "status": "Hoàn thành",
@@ -179,7 +179,7 @@ TASKS = [
         "evidence": (
             "docs/weekly_sprint_bulk_pr_and_guardrails.md\n"
             "docs/stabilization_and_verification_report.md\n"
-            "Project Documents/DA1_Final_Report/BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13.docx"
+            "Project Documents/DA1_Final_Report/BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13-14.docx"
         ),
         "link_target": f"{PUBLIC_REPO_URL}/docs/stabilization_and_verification_report.md",
     },
@@ -189,7 +189,7 @@ TASKS = [
 def _build_workbook() -> openpyxl.Workbook:
     wb = openpyxl.Workbook()
     ws = wb.active
-    ws.title = "Tiến độ Tuần 13"
+    ws.title = "Tiến độ Tuần 13-14"
 
     title_font = Font(name="Calibri", size=14, bold=True, color="000000")
     subtitle_font = Font(name="Calibri", size=11, bold=False, italic=True, color="000000")
@@ -199,7 +199,7 @@ def _build_workbook() -> openpyxl.Workbook:
     ws["A1"] = "BÁO CÁO TIẾN ĐỘ THỰC HIỆN ĐỀ TÀI KHÓA LUẬN TỐT NGHIỆP"
     ws["A1"].font = title_font
 
-    ws["A2"] = "Giai đoạn: Tuần 13 (05/12/2026 – 25/12/2026) — Bulk PR Review, AI Guardrails, UI & Stabilization"
+    ws["A2"] = "Giai đoạn: Tuần 13 – Tuần 14 (05/12/2026 – 25/12/2026) — Bulk PR Review, AI Guardrails, UI & Stabilization"
     ws["A2"].font = subtitle_font
 
     metadata = [
@@ -290,7 +290,7 @@ def _build_workbook() -> openpyxl.Workbook:
             "Ghi chú học thuật: Kết quả benchmark 100 ca cũ thuộc Experimental Baseline; phiên bản hiện tại là "
             "Enhanced Implementation (bổ sung bulk PR review, AI guardrails và ổn định hóa khôi phục). "
             "Cần chạy lại đánh giá đối chứng có kiểm soát trước khi khẳng định tương đương chỉ số Precision/Recall/F1. "
-            "Không có lời gọi LLM trả phí hay bình luận GitHub thật nào được thực hiện trong tuần này."
+            "Không có lời gọi LLM trả phí hay bình luận GitHub thật nào được thực hiện trong giai đoạn này."
         ),
     )
     note_cell.font = Font(name="Calibri", size=9.5, italic=True, color="00555555")

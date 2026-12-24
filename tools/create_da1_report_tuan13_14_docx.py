@@ -1,7 +1,7 @@
-"""Create a new versioned copy of the DA1 final report DOCX with Week 13 updates.
+"""Create a new versioned copy of the DA1 final report DOCX with Week 13-14 updates.
 
 Leaves BaoCao_DoAn1_Bui_Van_Khai_Fixed.docx untouched and writes:
-  Project Documents/DA1_Final_Report/BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13.docx
+  Project Documents/DA1_Final_Report/BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13-14.docx
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from docx.shared import Pt, RGBColor
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DOCX = REPO_ROOT / "Project Documents" / "DA1_Final_Report" / "BaoCao_DoAn1_Bui_Van_Khai_Fixed.docx"
-DST_DOCX = REPO_ROOT / "Project Documents" / "DA1_Final_Report" / "BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13.docx"
+DST_DOCX = REPO_ROOT / "Project Documents" / "DA1_Final_Report" / "BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13-14.docx"
 
 
 def _add_heading(doc: Document, text: str, level: int = 2, page_break: bool = False):
@@ -104,13 +104,13 @@ def build_v2_docx() -> None:
 
     _add_heading(
         doc,
-        "PHỤ LỤC CẬP NHẬT TUẦN 13 — REVIEW HÀNG LOẠT PR, AI GUARDRAILS & ỔN ĐỊNH HÓA HỆ THỐNG",
+        "PHỤ LỤC CẬP NHẬT TUẦN 13-14 — REVIEW HÀNG LOẠT PR, AI GUARDRAILS & ỔN ĐỊNH HÓA HỆ THỐNG",
         level=1,
         page_break=True,
     )
     _add_para(
         doc,
-        "Phụ lục này tổng hợp các cải tiến kỹ thuật và kết quả xác minh bổ sung trong giai đoạn Tuần 13 "
+        "Phụ lục này tổng hợp các cải tiến kỹ thuật và kết quả xác minh bổ sung trong giai đoạn Tuần 13 – Tuần 14 "
         "(05/12/2026 – 25/12/2026), phát triển trên nền tảng kiến trúc sẵn có mà không làm thay đổi dữ liệu "
         "benchmark 100 ca, nhãn chuẩn (ground truth) hoặc kết quả đánh giá lịch sử.",
     )
@@ -208,7 +208,7 @@ def build_v2_docx() -> None:
         "Audit Details (chi tiết finding, guardrails, phản hồi kiểm duyệt, duyệt đăng bình luận GitHub) và Settings.",
     )
 
-    _add_heading(doc, "5. Tổng hợp kết quả xác minh Tuần 13", level=2)
+    _add_heading(doc, "5. Tổng hợp kết quả xác minh Tuần 13-14", level=2)
     _add_table(
         doc,
         ["Hạng mục kiểm thử", "Kết quả", "Ghi chú"],
@@ -228,7 +228,7 @@ def build_v2_docx() -> None:
         doc,
         "Khóa đồng bộ batch (_batch_locks) và trạng thái _active_batch_ids mang phạm vi cục bộ trong một tiến trình "
         "(phù hợp triển khai đồ án đơn tiến trình); đối soát tự động khi khởi động chạy khi AUDITOR_DISABLE_WORKER không bật "
-        "(nếu tắt worker thì gọi POST /api/v1/batches/reconcile thủ công). Mọi kiểm thử GitHub và LLM trong tuần đều dùng mock "
+        "(nếu tắt worker thì gọi POST /api/v1/batches/reconcile thủ công). Mọi kiểm thử GitHub và LLM trong giai đoạn này đều dùng mock "
         "để không phát sinh chi phí API hay bình luận thật.",
         bold_prefix="Giới hạn vận hành: ",
     )
