@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0011_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0011",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f80461fac38f961554569343ef4e62383cda68e3dae30f691300f4190db2e5ab",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-836f886cec\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The code uses random.uniform only to add jitter to a retry delay. Nothing in the provided code uses this value for cryptographic purposes, so the generator's lack of cryptographic security is not a defect here.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0011_retry_backoff_jitter.py\",\n      \"start_line\": 11,\n      \"end_line\": 13,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-248\",\n      \"alternative_cwes\": [\"CWE-755\"],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Large attempt values can raise an uncaught overflow exception\",\n      \"description\": \"The function computes the unbounded exponential before applying max_delay. For sufficiently large nonnegative attempts (for example, around 1024 with the default base_delay), converting the enormous integer result of 2 ** attempt to a float during multiplication can raise OverflowError. The cap on line 13 is never reached, so a caller retrying with a large attempt value gets an exception instead of a bounded delay.\",\n      \"suggestion\": \"Validate or cap attempt before exponentiation, or compute the capped delay without constructing an unbounded exponential (for example, return max_delay once the attempt is beyond the cap threshold).\",\n      \"category_1_impact\": \"unhandled_exception\"\n    }\n  ]\n}",
+  "prompt_tokens": 1788,
+  "completion_tokens": 715,
+  "cost_usd": 0.016089,
+  "duration_seconds": 15.954,
+  "completed_at": "2026-12-24T18:39:41.517689+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

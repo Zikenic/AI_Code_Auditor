@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0025_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0025",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "bef82f415b2dd295aa9b7e80d4a0221684999b2173a7b33347ae02ed54f2fea9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-14e8d942f9\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The raise at the reported location converts a ValueError caught while parsing an HMAC JWK into InvalidKeyError. Omitting explicit exception chaining affects diagnostic context, but the code still raises the intended error and no concrete functional or security flaw is established.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-f47db5018f\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The raise at the reported location converts a ValueError caught while parsing an RSA JWK into InvalidKeyError. The missing explicit exception chain is a diagnostic/style concern and does not establish a concrete runtime or security defect.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-046998ed57\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The raise at the reported location converts a ValueError caught while parsing an EC JWK into InvalidKeyError. Exception chaining could improve debugging, but the intended error is raised and no concrete functional or security flaw follows from its omission.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-033aa0400b\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The raise at the reported location converts a ValueError caught while parsing an OKP JWK into InvalidKeyError. Omitting explicit exception chaining is a diagnostic/style concern, not a demonstrated functional or security defect.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 6666,
+  "completion_tokens": 814,
+  "cost_usd": 0.032208,
+  "duration_seconds": 17.61,
+  "completed_at": "2026-12-24T18:43:46.450517+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

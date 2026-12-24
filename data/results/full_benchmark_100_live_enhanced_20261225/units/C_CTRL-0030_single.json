@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0030_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0030",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "870d30b5844317623633740dd9e520656060440e13290a06220959abb2b39bab",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-02afed631a\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The interpolated value is restricted at line 14 to exact members of the fixed ALLOWED_SORT_COLUMNS set; any other value is replaced with the constant \\\"created_at\\\" at line 15. Thus user-controlled SQL syntax cannot reach the ORDER BY clause.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1831,
+  "completion_tokens": 205,
+  "cost_usd": 0.008568,
+  "duration_seconds": 6.585,
+  "completed_at": "2026-12-24T18:57:20.530967+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

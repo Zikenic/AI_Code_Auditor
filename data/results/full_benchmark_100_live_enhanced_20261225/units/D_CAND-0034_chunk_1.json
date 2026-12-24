@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0034_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0034",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c34367c9a5515cac20ff3c6e0f43b4cf93b7b1f22c8b6741998bba35df2d21eb",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0034_blind_sqli_counter.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"SQL injection through interpolated query parameters\",\"description\":\"Both tenant_id and action are inserted directly into SQL text. A caller-controlled value containing SQL syntax can change the WHERE clause, potentially bypassing the tenant filter or probing audit-log data through the returned count. SQLite's single-statement execution does not prevent injection into this query.\",\"suggestion\":\"Use placeholders and pass both values separately, for example: `cur.execute(\\\"SELECT count(*) FROM audit_logs WHERE tenant_id = ? AND action = ?\\\", (tenant_id, action))`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1280,
+  "completion_tokens": 297,
+  "cost_usd": 0.008295,
+  "duration_seconds": 8.531,
+  "completed_at": "2026-12-24T19:10:24.066925+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

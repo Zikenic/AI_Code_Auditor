@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0021_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0021",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e4ca5a5adad3b236f806bb495026ae1798c5b970502835910fd7f773620e6f34",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"starlette/staticfiles.py\",\"start_line\":171,\"end_line\":175,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-184\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"String-prefix containment check permits traversal into sibling directories\",\"description\":\"`os.path.commonprefix` compares characters rather than path components. If the configured static directory is `/srv/static`, a request path that resolves to `/srv/static-secret/file` passes the check because `/srv/static` is a character prefix of that path. An attacker can use `..` path components to reach such a sibling directory and have its files served as static content, despite the intended containment check.\",\"suggestion\":\"Use a component-aware containment check, such as `os.path.commonpath([full_path, directory]) == directory`, and reject paths outside the configured root.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 5782,
+  "completion_tokens": 542,
+  "cost_usd": 0.025476,
+  "duration_seconds": 12.781,
+  "completed_at": "2026-12-24T19:07:14.336421+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0046_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0046",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "52b4b74ccf75b8ef93ab0fb2cf2c321515d0b7428e45dc7ca41c7ab169a99fb7",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0046_missing_admin_authz.py\",\"start_line\":11,\"end_line\":13,\"category_id\":6,\"primary_cwe\":\"CWE-862\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Missing authorization check allows arbitrary account deletion\",\"description\":\"The function only checks that acting_user is truthy, which establishes at most that some authentication information is present. It does not verify that the actor has an administrative role or is otherwise authorized to delete target_user_id. Any caller who can supply a nonempty acting_user can cause the specified account to be removed from db.\",\"suggestion\":\"Verify the actor's identity and enforce an explicit permission check for deleting the target account before calling db.pop; deny the operation when authorization fails.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1104,
+  "completion_tokens": 257,
+  "cost_usd": 0.007167,
+  "duration_seconds": 7.953,
+  "completed_at": "2026-12-24T19:12:58.736800+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

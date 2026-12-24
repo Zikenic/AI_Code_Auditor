@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0011_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0011",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6992431013ab858edb0bba6c8b3189b400d47f1ec8d52261d6245cc988714319",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0011_staticfiles_safe.py\",\"start_line\":18,\"end_line\":24,\"category_id\":4,\"primary_cwe\":\"CWE-59\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Symlinked paths can escape the base directory\",\"description\":\"The check uses abspath and commonpath, which normalize path components but do not resolve symbolic links. If a path within base_dir traverses a symlink that points outside the directory, target_path still appears lexically contained and this function returns True. A caller that then opens the path can access files outside the permitted asset directory.\",\"suggestion\":\"Resolve both paths with realpath before comparing containment, and ensure the resolved target remains beneath the resolved base directory. Where validation and file opening are separate, also account for symlink changes between the check and use.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1207,
+  "completion_tokens": 503,
+  "cost_usd": 0.011166,
+  "duration_seconds": 12.027,
+  "completed_at": "2026-12-24T18:29:47.594447+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

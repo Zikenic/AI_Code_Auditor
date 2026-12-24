@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0035_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0035",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7199c8fdddd91c985be849a6a93b0ac2ce7f0a0e3c831421f0a954f115f81757",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0035_file_reader_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled filename permits reading files outside the storage directory\",\"description\":\"The client-controlled `user_filename` is joined to `STORAGE_DIR` without validation or containment checking. A filename containing `..` components can traverse to parent directories, and an absolute filename causes `os.path.join` to discard `STORAGE_DIR` entirely. The resulting path is opened and returned, allowing callers to read files accessible to the process outside the upload directory.\",\"suggestion\":\"Resolve the candidate path and verify it remains within the resolved storage directory before opening it; reject absolute paths and traversal components, and account for symlinks if the directory contents are attacker-controlled.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1124,
+  "completion_tokens": 241,
+  "cost_usd": 0.006987,
+  "duration_seconds": 7.672,
+  "completed_at": "2026-12-24T19:10:37.027712+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

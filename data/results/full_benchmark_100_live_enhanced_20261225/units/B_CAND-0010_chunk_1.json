@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0010_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0010",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c9e29f8416efa571242bcb82c7b938e184d0b11d32969460ca4a434bac8028e5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0010_ring_buffer_loop.py\",\"start_line\":19,\"end_line\":22,\"category_id\":1,\"primary_cwe\":\"CWE-835\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Drain loop never exits when the buffer is full\",\"description\":\"When `is_full` is true, the loop continues even after `head` wraps around to `tail`. The method never clears `is_full`, so the condition remains true indefinitely; it repeatedly appends buffer entries and consumes unbounded time and memory.\",\"suggestion\":\"After draining a full buffer, clear `is_full` (and update the buffer state consistently), or use a drain count that guarantees termination.\",\"category_1_impact\":\"denial_of_service\"}]}",
+  "prompt_tokens": 1142,
+  "completion_tokens": 431,
+  "cost_usd": 0.009891,
+  "duration_seconds": 10.735,
+  "completed_at": "2026-12-24T18:20:13.752888+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

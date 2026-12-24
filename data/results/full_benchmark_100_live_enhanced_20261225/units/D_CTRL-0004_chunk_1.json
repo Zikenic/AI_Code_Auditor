@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0004_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0004",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7f3ad54a397d7307ba0a6053303690cb50befd8bf4329941a8a2cf0d5c96f185",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"ctrl_0004_form_csrf.py\",\n      \"start_line\": 18,\n      \"end_line\": 18,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-20\",\n      \"alternative_cwes\": [],\n      \"severity\": \"low\",\n      \"confidence\": \"high\",\n      \"title\": \"Username validation accepts a trailing newline\",\n      \"description\": \"In Python regular expressions, `$` can match immediately before a final newline. Consequently, values such as `\\\"abc\\\\n\\\"` satisfy this expression even though the function claims to accept only alphanumeric characters and underscores. Downstream code may receive a username containing a newline despite validation.\",\n      \"suggestion\": \"Use `re.fullmatch(r\\\"[a-zA-Z0-9_]+\\\", username)` so the entire input must consist of allowed characters.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1251,
+  "completion_tokens": 394,
+  "cost_usd": 0.009663,
+  "duration_seconds": 10.562,
+  "completed_at": "2026-12-24T19:14:50.037888+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

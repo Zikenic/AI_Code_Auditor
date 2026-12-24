@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0001_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0001",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e1593b8fa0078b6d79c9485d7270222657a2e02bd29753aebf81011770a6c98c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":20,\"end_line\":24,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-444\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Transfer-Encoding is matched by substring instead of parsed as a coding token\",\"description\":\"The substring check accepts any value containing `chunked`, including malformed or unrelated values such as `notchunked` or `xchunked`, and enables chunk framing for them. The Content-Length check also treats malformed values as absent, potentially selecting chunked framing rather than rejecting an invalid framing header. If another HTTP component parses these headers differently, the disagreement can cause invalid framing or response desynchronization.\",\"suggestion\":\"Parse and validate Transfer-Encoding according to HTTP token/list grammar, requiring an exact `chunked` coding token in a valid position. Validate Content-Length using the HTTP ASCII-digit grammar and reject malformed or conflicting framing headers instead of silently treating them as absent.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1323,
+  "completion_tokens": 686,
+  "cost_usd": 0.014259,
+  "duration_seconds": 15.425,
+  "completed_at": "2026-12-24T18:28:22.765637+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

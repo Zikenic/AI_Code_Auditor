@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0027_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0027",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "94876c68ba1bae6cdb4139248b04cea80e5d81bdd0f95f8098477812af0478a4",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0027_xxe_parser.py\",\"start_line\":12,\"end_line\":15,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-611\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"DTD and entity checks can be bypassed with non-UTF-8 XML\",\"description\":\"The guard decodes the bytes as UTF-8 with replacement characters, but ElementTree subsequently parses the original bytes and honors XML encoding declarations. A document encoded as UTF-16 can therefore contain a DTD or entity declaration that is not visible to the substring checks, yet is parsed by `ET.fromstring`. This violates the stated requirement to reject DTD declarations and entity expansions; internal entity references may be expanded during parsing.\",\"suggestion\":\"Use an XML parser configured to prohibit DTDs and entity processing, or consistently decode and validate the exact byte representation that will be parsed while rejecting unsupported encodings. Do not rely on substring checks as the parser security boundary.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1136,
+  "completion_tokens": 514,
+  "cost_usd": 0.011118,
+  "duration_seconds": 12.198,
+  "completed_at": "2026-12-24T18:32:22.071471+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

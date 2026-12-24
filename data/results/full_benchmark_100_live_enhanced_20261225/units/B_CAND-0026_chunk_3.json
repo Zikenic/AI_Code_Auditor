@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0026_chunk_3",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0026",
+  "chunk_index": 3,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "d9b08cb3e414c94d5801c972af2141c3c7808525b650a88c8caf7615565269f6",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"paramiko/transport.py\",\"start_line\":2381,\"end_line\":2387,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[\"CWE-284\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"Unsolicited channel-open failures poison transport state\",\"description\":\"The handler stores a ChannelException in the transport-wide `saved_exception` field for every received CHANNEL_OPEN_FAILURE, before checking whether `chanid` belongs to a pending channel-open request. A peer can send a failure for an unknown or unsolicited channel ID, leaving a stale exception that can be observed by a later channel-open operation instead of that operation's actual result. The channel-event membership check only controls channel deletion and notification; it does not guard the exception assignment.\",\"suggestion\":\"Only record the exception when `chanid` identifies a currently pending channel-open operation, and associate the failure with that operation rather than shared transport state.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 7824,
+  "completion_tokens": 640,
+  "cost_usd": 0.033072,
+  "duration_seconds": 14.479,
+  "completed_at": "2026-12-24T18:24:20.733345+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

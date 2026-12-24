@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0020_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0020",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8a9e2ad60ddf8f1fdec48d658fb6024688166c88b3e79f33a25fc44c9301c47c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"src/werkzeug/security.py\",\"start_line\":123,\"end_line\":128,\"category_id\":2,\"primary_cwe\":\"CWE-400\",\"alternative_cwes\":[\"CWE-789\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted stored-hash parameters can exhaust CPU or memory\",\"description\":\"The stored hash's method and work-factor parameters are parsed and passed directly to the key-derivation functions without bounds. An attacker who can influence `pwhash` can supply a very large PBKDF2 iteration count or scrypt parameters, causing `check_password_hash` to consume excessive CPU or memory. The function performs this work before it can return a comparison result, so repeated checks can cause denial of service.\",\"suggestion\":\"Validate the parsed method parameters against safe upper and lower bounds before invoking the derivation functions, and return `False` for malformed or out-of-policy stored hashes.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 2589,
+  "completion_tokens": 692,
+  "cost_usd": 0.018147,
+  "duration_seconds": 16.414,
+  "completed_at": "2026-12-24T18:22:29.790911+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

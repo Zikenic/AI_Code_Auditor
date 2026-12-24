@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0012_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0012",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2f63e9ba10305de206ca02f7226e768482f2ef4da7b3778e8369bad2fd6e2da2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0012_ssrf_fetcher.py\",\"start_line\":11,\"end_line\":12,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unvalidated URL enables server-side request forgery\",\"description\":\"The function passes target_url directly to urllib.request.urlopen without validating the scheme, host, or destination. If an attacker can influence this parameter, they can make the server issue requests to internal or otherwise restricted endpoints; urllib may also accept file URLs, potentially exposing local file contents through the returned response body.\",\"suggestion\":\"Validate and allowlist the URL scheme and destination hosts before opening the request. Resolve and check destination addresses, and block loopback, private, link-local, and other restricted ranges, including after redirects.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1367,
+  "completion_tokens": 310,
+  "cost_usd": 0.008751,
+  "duration_seconds": 8.578,
+  "completed_at": "2026-12-24T19:05:03.055685+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

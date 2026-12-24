@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0016_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0016",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "71ccfaa72d7c24dcebebb3b240fc8e5e0c86c511f3e57737bd37451932514c9d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0016_user_api_authz.py\",\"start_line\":25,\"end_line\":26,\"category_id\":6,\"primary_cwe\":\"CWE-863\",\"alternative_cwes\":[\"CWE-269\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Non-admin role can modify any user's profile\",\"description\":\"The function grants unrestricted profile modification to any caller whose roles include \\\"user_admin\\\", without checking that the caller is a system admin or owns the target profile. This contradicts the stated policy that only system admins or self-owners are permitted, allowing a caller with this role to modify other users' profiles.\",\"suggestion\":\"Remove this unconditional role-based grant, or explicitly define and enforce the intended scope of the \\\"user_admin\\\" role (including any required target-ownership or privilege checks).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1223,
+  "completion_tokens": 318,
+  "cost_usd": 0.008439,
+  "duration_seconds": 8.875,
+  "completed_at": "2026-12-24T19:17:31.558106+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

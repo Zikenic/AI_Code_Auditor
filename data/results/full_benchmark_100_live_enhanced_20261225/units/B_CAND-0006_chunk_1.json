@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0006_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0006",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "da95440e26db969b9c5ebc6e41cc08faa117069a1967ca062ba86e78849f9119",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":313,\"end_line\":319,\"category_id\":1,\"primary_cwe\":\"CWE-755\",\"alternative_cwes\":[\"CWE-129\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Default cache limit causes TypeError on insertion\",\"description\":\"`limit` defaults to `None`, but every assignment evaluates `len(self) >= self.limit`. In Python, comparing an integer with `None` raises `TypeError`, so a `LocalCache()` instance cannot accept any item using normal assignment. A limit of zero or a negative value also reaches `popitem()` on an empty cache and raises `KeyError`.\",\"suggestion\":\"Define and implement the intended behavior for `None` (for example, skip eviction when unbounded), and validate or explicitly handle zero and negative limits.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":317,\"end_line\":320,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[\"CWE-840\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Updating an existing cache key evicts another entry\",\"description\":\"The eviction loop runs before checking whether `key` is already present. When the cache is at capacity, assigning a new value to an existing key first removes the oldest entry, then updates the existing key. This unnecessarily loses an unrelated cached item even though the assignment does not increase the number of keys.\",\"suggestion\":\"Only evict when inserting a key that is not already present, while preserving the intended ordering policy for updates.\",\"category_1_impact\":\"data_loss\"}]}",
+  "prompt_tokens": 3903,
+  "completion_tokens": 706,
+  "cost_usd": 0.022299,
+  "duration_seconds": 15.655,
+  "completed_at": "2026-12-24T18:18:02.105711+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

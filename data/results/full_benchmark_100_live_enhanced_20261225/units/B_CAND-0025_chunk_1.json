@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0025_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0025",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a3e9cee6821a1208aa0bccdf6726a958299e6d687ad7770a92909764a2ab1548",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"jwt/algorithms.py\",\"start_line\":566,\"end_line\":571,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[\"CWE-668\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"EdDSA key preparation accepts non-EdDSA PEM and SSH keys\",\"description\":\"The direct key-object path checks that the key is Ed25519 or Ed448, but the PEM/OpenSSH paths return whatever key type the loader accepts without applying the same check. Passing an RSA or EC PEM/SSH key therefore succeeds in prepare_key; later sign or verify calls attempt EdDSA operations on that incompatible key and raise an unhandled exception instead of rejecting the key during preparation.\",\"suggestion\":\"After loading a PEM or SSH key, require an Ed25519PrivateKey, Ed25519PublicKey, Ed448PrivateKey, or Ed448PublicKey before returning it; otherwise raise InvalidKeyError.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"jwt/algorithms.py\",\"start_line\":671,\"end_line\":678,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"EdDSA private JWK ignores the supplied public key\",\"description\":\"When a JWK contains both `d` and `x`, the private-key branch constructs a key solely from `d` and never checks that its derived public key matches the decoded `x`. A malformed or inconsistent JWK is thus accepted and silently resolves to a different public key than the one declared in the input, which can cause key-identity and verification inconsistencies in callers relying on the JWK's `x` value.\",\"suggestion\":\"Derive the public key from the private key created from `d` and compare its raw public bytes with `x`; reject the JWK if they differ.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 7149,
+  "completion_tokens": 979,
+  "cost_usd": 0.036132,
+  "duration_seconds": 20.587,
+  "completed_at": "2026-12-24T18:23:33.362854+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

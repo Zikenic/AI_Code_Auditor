@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0013_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0013",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "840b4f0275932396053317630e816273295261661a9674978aeb89260b554dd7",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0013_jwt_alg_whitelist.py\",\n      \"start_line\": 23,\n      \"end_line\": 23,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-20\",\n      \"alternative_cwes\": [],\n      \"severity\": \"low\",\n      \"confidence\": \"medium\",\n      \"title\": \"Unhashable algorithm values can raise an exception\",\n      \"description\": \"If an untrusted JWT header supplies a non-string, unhashable value for `alg` (for example, a JSON array or object), membership testing against `ALLOWED_ALGORITHMS` raises `TypeError` rather than rejecting the token. If the caller does not catch that exception, a malformed token can interrupt request processing. This is reachable when decoded header values are passed directly to this function despite the `str` annotation, which is not enforced at runtime.\",\n      \"suggestion\": \"Validate that `header_alg` is a string before set membership and return `False` for other types.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1867,
+  "completion_tokens": 480,
+  "cost_usd": 0.012801,
+  "duration_seconds": 11.703,
+  "completed_at": "2026-12-24T18:53:02.431089+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

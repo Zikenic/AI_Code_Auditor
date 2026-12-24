@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0022_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0022",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c30c025614962e81a61c334f501a54309d4e54e5aa4e5d2b9496741491d260db",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0022_insecure_deserializer.py\",\"start_line\":14,\"end_line\":14,\"category_id\":2,\"primary_cwe\":\"CWE-502\",\"alternative_cwes\":[],\"severity\":\"critical\",\"confidence\":\"high\",\"title\":\"Untrusted token data is deserialized with pickle\",\"description\":\"The function passes bytes decoded directly from the caller-controlled token to pickle.loads. Pickle deserialization can execute arbitrary code while reconstructing objects, so an attacker who can supply a token can cause code execution in the application process. Base64 encoding does not provide integrity or make the content safe.\",\"suggestion\":\"Do not use pickle to decode untrusted tokens. Use a data-only format such as JSON with strict schema validation, and authenticate tokens with an appropriate signature or authenticated encryption before trusting their contents.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1063,
+  "completion_tokens": 181,
+  "cost_usd": 0.005904,
+  "duration_seconds": 6.463,
+  "completed_at": "2026-12-24T18:22:57.719553+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

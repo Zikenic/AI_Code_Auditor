@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0028_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0028",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c4985aedb13a8dee42f171ccab83beed2257289d6802d588da1286f8d9fd4dc0",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0028_insecure_deserializer.py\",\n      \"start_line\": 15,\n      \"end_line\": 15,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-704\",\n      \"alternative_cwes\": [\"CWE-20\"],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"JSON values that are not dictionaries are returned as session data\",\n      \"description\": \"json.loads accepts any valid JSON value, including arrays, strings, numbers, booleans, and null. The function declares a dict[str, Any] return type but does not verify the decoded value is a dictionary, so a base64-encoded non-object JSON value is returned despite that contract. Callers that rely on session data being a dictionary can fail when accessing or updating it.\",\n      \"suggestion\": \"After parsing, verify the result is a dict and reject other JSON types with a controlled error.\",\n      \"category_1_impact\": \"inconsistent_return\"\n    }\n  ]\n}",
+  "prompt_tokens": 1650,
+  "completion_tokens": 409,
+  "cost_usd": 0.011085,
+  "duration_seconds": 10.393,
+  "completed_at": "2026-12-24T18:56:45.989980+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0041_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0041",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5de711a0097480030a92349d745ac3f1cbfba9831ac1be661724f63961ad57d0",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0041_timing_attack_hmac.py\",\"start_line\":13,\"end_line\":13,\"category_id\":5,\"primary_cwe\":\"CWE-208\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Signature comparison leaks timing information\",\"description\":\"The standard string equality operator may return as soon as it finds the first differing character. An attacker able to submit signatures and measure response times may use this timing variation to learn the expected HMAC incrementally, potentially enabling forged payload signatures.\",\"suggestion\":\"Use hmac.compare_digest(expected_sig, provided_sig) to compare the signatures in constant time.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1071,
+  "completion_tokens": 206,
+  "cost_usd": 0.006303,
+  "duration_seconds": 6.639,
+  "completed_at": "2026-12-24T18:26:55.478120+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

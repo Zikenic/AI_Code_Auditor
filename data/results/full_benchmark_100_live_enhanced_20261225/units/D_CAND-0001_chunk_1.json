@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0001_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0001",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0cf8f8ce5e8d308c90ad6bd6879d0d97eff33acda82e4ead954bf61e3b01caf1",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"tornado/http1connection.py\",\"start_line\":638,\"end_line\":642,\"category_id\":1,\"primary_cwe\":\"CWE-444\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unsupported Transfer-Encoding leaves request body unread\",\"description\":\"When a message has Transfer-Encoding but its value is not exactly `chunked`, this code falls through to the server-side `return None` without consuming or rejecting the body. For an HTTP/1.1 request, `_can_keep_alive` permits connection reuse by default. The server can therefore parse bytes belonging to the unread body as the next request, creating a framing disagreement and potential request-smuggling or connection desynchronization.\",\"suggestion\":\"Reject transfer codings that are unsupported or not validly terminated by `chunked`; do not keep the connection alive after an invalid or unconsumed body.\",\"category_1_impact\":\"request_smuggling_and_connection_desynchronization\"},{\"file_path\":\"tornado/http1connection.py\",\"start_line\":247,\"end_line\":253,\"category_id\":1,\"primary_cwe\":\"CWE-835\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Interim 1xx response handling falls through to body reading\",\"description\":\"After recursively reading the response that follows a 1xx response, the outer call continues instead of returning. Because `skip_body` remains false and the outer response's headers are used, an interim response without framing headers reaches `_read_body` as a client response with no Content-Length or chunked encoding. That invokes read-until-close and can hang or consume the final response as body data, preventing correct completion of the response.\",\"suggestion\":\"After successfully handling a 1xx response, return or otherwise continue the response loop without running body handling for the interim response.\",\"category_1_impact\":\"incorrect_response_processing_and_possible_indefinite_wait\"}]}",
+  "prompt_tokens": 13323,
+  "completion_tokens": 921,
+  "cost_usd": 0.053784,
+  "duration_seconds": 19.562,
+  "completed_at": "2026-12-24T19:01:27.200795+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

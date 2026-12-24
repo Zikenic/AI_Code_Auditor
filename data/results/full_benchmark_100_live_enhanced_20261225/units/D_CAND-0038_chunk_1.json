@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0038_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0038",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a52988d468eebbf6abed869c98fa028642715f443f501f489daac0906666e9a6",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0038_file_upload_ext.py\",\"start_line\":13,\"end_line\":15,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-434\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client filename permits path traversal and arbitrary file overwrite\",\"description\":\"The code checks only whether the client-controlled filename ends with \\\".png\\\", then joins it directly to UPLOAD_DIR. A filename containing traversal components, such as \\\"../../somewhere/file.png\\\", can escape the upload directory and cause the process to write or overwrite a file wherever it has permission. The extension check does not constrain the resolved destination path.\",\"suggestion\":\"Discard client-supplied path components and generate a server-side filename, or strictly validate a basename and verify the resolved destination remains within the upload directory before opening it. Use safe creation options to prevent unintended overwrites.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1148,
+  "completion_tokens": 313,
+  "cost_usd": 0.008139,
+  "duration_seconds": 8.703,
+  "completed_at": "2026-12-24T19:11:20.392552+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

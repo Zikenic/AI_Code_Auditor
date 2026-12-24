@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0049_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0049",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8ebfa92558fa0d1092a9d4d3ce04ea379e4639257c3dc91acc645e9d4a2575c7",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0049_reset_token_binding.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-703\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"medium\",\"title\":\"Missing user record causes an unhandled exception\",\"description\":\"If a token is valid and bound to target_user_id but that user no longer exists in user_store, indexing user_store[target_user_id] raises KeyError. The reset then fails with an exception rather than returning False, and the token remains in the store because it is only removed afterward.\",\"suggestion\":\"Check that target_user_id exists in user_store before updating the password; return False or handle the stale-token case explicitly.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1544,
+  "completion_tokens": 478,
+  "cost_usd": 0.011802,
+  "duration_seconds": 11.594,
+  "completed_at": "2026-12-24T19:24:16.913329+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

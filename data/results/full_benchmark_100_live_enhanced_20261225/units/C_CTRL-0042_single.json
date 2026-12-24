@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0042_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0042",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "d3ac94b8c701f86efcbe7e6b7e765ea77c0e015e8a84a0d0ddae3b53cfb0ba6c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0042_missing_token_expiration.py\",\n      \"start_line\": 16,\n      \"end_line\": 16,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-20\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Expiration claim type is not validated\",\n      \"description\": \"The function compares the unvalidated `claims[\\\"exp\\\"]` value to an integer timestamp. If a token supplies a non-comparable value such as a string or `None`, the comparison raises `TypeError` instead of rejecting the claims. Callers that rely on a boolean result may therefore fail while processing malformed token input.\",\n      \"suggestion\": \"Validate that `exp` has an accepted timestamp type and value before comparing it, and return `False` for invalid claims.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1656,
+  "completion_tokens": 379,
+  "cost_usd": 0.010653,
+  "duration_seconds": 9.89,
+  "completed_at": "2026-12-24T18:59:42.538406+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

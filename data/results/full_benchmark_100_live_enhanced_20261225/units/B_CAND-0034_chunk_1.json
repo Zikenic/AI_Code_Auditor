@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0034_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0034",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b7d0cbc719d4eddcc28dc7d2a97c86633d89e64c29122ec6b79524d5f9035b62",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0034_blind_sqli_counter.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"SQL injection through interpolated tenant and action values\",\"description\":\"Both tenant_id and action are inserted directly into the SQL statement using an f-string. If either value is attacker-controlled, quotes and SQL syntax can alter the query's structure, potentially bypassing the intended filters or changing the count returned. The result is observable through the function's return value, so the injection can be exploited as a blind SQL injection against the database.\",\"suggestion\":\"Use placeholders and pass the values separately, for example: cur.execute(\\\"SELECT count(*) FROM audit_logs WHERE tenant_id = ? AND action = ?\\\", (tenant_id, action)).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1100,
+  "completion_tokens": 282,
+  "cost_usd": 0.00753,
+  "duration_seconds": 7.999,
+  "completed_at": "2026-12-24T18:25:52.888353+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

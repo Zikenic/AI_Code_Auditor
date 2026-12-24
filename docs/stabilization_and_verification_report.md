@@ -48,9 +48,19 @@ No existing benchmark datasets, ground truth, or historical evaluation results w
 - **Potentially behavior-affecting changes**: Strict file-path rejection (`parser.py`, `hybrid_engine.py`), quoted/excluded diff filtering (`guardrails.py`), static tool failure surfacing (`engine.py`, `dispatcher.py`).
 - **Benchmark versioning recommendation**: Treat the published 100-case benchmark artifacts as **Experimental Baseline** and the current working tree as **Enhanced Implementation**. Do not claim identical benchmark metrics until a controlled rerun is performed and authorized.
 
-## 6. Remaining Limitations
+## 6. Completed Controlled 100-Case Rerun (`eval-run-e49ed31f`)
 
-- Live GitHub REST API and live paid LLM provider requests were not executed during automated verification (mocked at network boundary).
+A controlled live rerun against the Enhanced Implementation (`031166f`) was completed on `2026-12-25` in the isolated directory `data/results/full_benchmark_100_live_enhanced_20261225/` (leaving all historical benchmark artifacts and `.benchmark_budget_ledger.json` untouched).
+
+- **Scope:** 100/100 cases (`50` defective + `50` clean) × Configs `A`, `B`, `C`, `D`, model `cx/gpt-6-luna` via `http://localhost:20128/v1`, **0 errors / 0 truncations** across 312 requests (`929,997` prompt + `124,941` completion = `1,054,938` tokens; `unknown/unpriced`).
+- **Config A parity:** Identical to both historical baselines (`TP=14`, `FN=41`, `Clean Alert Rate=10.00%`, `Recall=25.45%`, `Naive F1=13.59%`).
+- **Prompt parity:** `B=277,689` (0 diff), `D=350,594` (0 diff), `C=301,714` vs `301,689` (+25 tokens).
+- **Model output shift vs. Dec 1 Luna Baseline:** Completion tokens nearly doubled (`64,085` → `124,941`, +95%). Config B recall rose `56.36%` → `65.45%` (`+5 TP`, `0` lost), while clean-control alert rates increased across all LLM configs (`B: 18%→38%`, `C: 20%→38%`, `D: 20%→30%`). Config C static FP refutation stayed identical (`127/131`).
+- **Full report:** See `docs/enhanced_benchmark_comparison_20261225.md`.
+
+## 7. Remaining Limitations
+
+- Live GitHub REST API requests were not executed during verification (no GitHub comments published). Live LLM verification was performed solely via the controlled local gateway benchmark rerun (`eval-run-e49ed31f`) — API/batch guardrail paths remain mock-tested.
 - Batch execution locks (`_batch_locks`) and active runner tracking (`_active_batch_ids`) are **process-local**; this matches a single-process local thesis deployment and does not coordinate across multiple independent API server processes.
 - Automatic startup batch reconciliation runs inside `lifespan()` only when `AUDITOR_DISABLE_WORKER` is not enabled (in worker-disabled mode, invoke `POST /api/v1/batches/reconcile` explicitly).
 - In-process batch executor relies on restart reconciliation (`paused` → explicit user **Resume**) rather than an external distributed broker (no Redis/Celery).

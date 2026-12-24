@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0015_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0015",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "31a772e4e99aef1ad4d4be764a5200df32770b9382999c75a8c4339fe20c781e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"django/contrib/postgres/aggregates/general.py\",\"start_line\":54,\"end_line\":58,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"StringAgg interpolates delimiter into SQL without parameterization\",\"description\":\"The delimiter is inserted directly into the SQL template as quoted text. `Aggregate` template interpolation places this value into the generated SQL rather than binding it as a query parameter. If a caller supplies an untrusted delimiter containing a quote and SQL syntax, the delimiter can break out of the string literal and alter the query.\",\"suggestion\":\"Pass the delimiter as a bound expression/parameter rather than interpolating it into the SQL template, and ensure the SQL template contains only fixed syntax.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1449,
+  "completion_tokens": 477,
+  "cost_usd": 0.011502,
+  "duration_seconds": 11.547,
+  "completed_at": "2026-12-24T18:21:10.756730+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0023_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0023",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "26ef2b7ef597168993978312c112f50ec2b74b8444ebfc9b168732097a08dbe5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0023_command_injection.py\",\"start_line\":11,\"end_line\":12,\"category_id\":2,\"primary_cwe\":\"CWE-78\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted host input is passed to a shell command\",\"description\":\"`target_host` is interpolated directly into a command string that is executed with `shell=True`. A caller can provide shell metacharacters or command substitutions to execute additional commands with the Python process's privileges.\",\"suggestion\":\"Avoid invoking a shell: pass an argument list such as `subprocess.run([\\\"ping\\\", \\\"-c\\\", \\\"1\\\", target_host], ...)`. Validate that the host argument conforms to the intended hostname or IP-address format.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1248,
+  "completion_tokens": 173,
+  "cost_usd": 0.006339,
+  "duration_seconds": 6.141,
+  "completed_at": "2026-12-24T19:07:38.635404+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

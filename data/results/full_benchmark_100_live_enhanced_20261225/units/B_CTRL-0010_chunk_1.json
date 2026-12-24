@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0010_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0010",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8319afaaef817df1717528f67939bce24b5556bc2d1be3e4cab4797e26a41efd",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0010_path_dispatcher.py\",\"start_line\":17,\"end_line\":17,\"category_id\":1,\"primary_cwe\":\"CWE-755\",\"alternative_cwes\":[\"CWE-476\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Path resolution exceptions are not handled\",\"description\":\"`Path.resolve()` can raise exceptions such as `RuntimeError` for a symlink loop or `OSError` for filesystem errors. Because this call occurs before the `try` block, a requested path that encounters such a condition causes the function to propagate an exception instead of rejecting the path with `None`. Repeated requests can turn this into an availability failure for the dispatcher.\",\"suggestion\":\"Include resolution in the guarded block and catch the specific resolution errors that should result in rejection, returning `None` for those cases.\",\"category_1_impact\":\"denial_of_service\"}]}",
+  "prompt_tokens": 1202,
+  "completion_tokens": 572,
+  "cost_usd": 0.012186,
+  "duration_seconds": 13.229,
+  "completed_at": "2026-12-24T18:29:35.555281+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

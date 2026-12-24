@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0023_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0023",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2dd0a56dfc2a41eee9403283839181305db87deb912280ef7c777f7ddf0916f1",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-53faf70f97\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The function interpolates the caller-provided target_host directly into a command string and executes it with shell=True. A value containing shell metacharacters can therefore inject and execute additional shell commands.\",\n      \"refined_title\": \"User-controlled host is passed to a shell command\",\n      \"refined_description\": \"At line 11, target_host is inserted into the command string without validation or escaping; line 12 executes that string through a shell. A malicious caller can supply shell syntax (for example, command separators) to run commands beyond ping.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1747,
+  "completion_tokens": 167,
+  "cost_usd": 0.007746,
+  "duration_seconds": 6.126,
+  "completed_at": "2026-12-24T18:43:16.043859+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

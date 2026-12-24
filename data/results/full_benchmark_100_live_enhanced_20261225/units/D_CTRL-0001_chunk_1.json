@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0001_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0001",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "556ad0b957b0852ee90ea20ca611c68ae3a8053ecd5404fa9da6830ab170a938",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":16,\"end_line\":16,\"category_id\":1,\"primary_cwe\":\"CWE-178\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Header lookup is case-sensitive\",\"description\":\"HTTP header names are case-insensitive, but this lookup recognizes only the exact key \\\"Transfer-Encoding\\\" (and likewise the exact \\\"Content-Length\\\" at line 17). If callers provide a normal mapping with lowercase or otherwise differently cased header names, the function misses the supplied framing headers and can choose chunking incorrectly—for example, returning True despite a lowercase Content-Length header.\",\"suggestion\":\"Normalize header names before lookup, or use a case-insensitive header mapping, for both Transfer-Encoding and Content-Length.\",\"category_1_impact\":\"incorrect_computation\"},{\"file_path\":\"ctrl_0001_http_chunking.py\",\"start_line\":20,\"end_line\":20,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Substring check falsely recognizes chunked transfer coding\",\"description\":\"The condition treats any Transfer-Encoding value containing the text \\\"chunked\\\" as an explicit chunked coding. Values such as \\\"notchunked\\\" therefore enable chunking even though they do not contain a valid chunked transfer-coding token. This can cause response framing to disagree with the actual header value and produce malformed or ambiguous HTTP messages.\",\"suggestion\":\"Parse the Transfer-Encoding value as comma-separated coding tokens and match the complete normalized token \\\"chunked\\\"; reject malformed values as appropriate.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1729,
+  "completion_tokens": 710,
+  "cost_usd": 0.015837,
+  "duration_seconds": 15.703,
+  "completed_at": "2026-12-24T19:14:16.744813+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

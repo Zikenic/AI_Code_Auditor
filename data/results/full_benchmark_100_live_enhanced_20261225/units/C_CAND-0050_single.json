@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0050_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0050",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "717d12add12dea55bd70489acd440f2345011be71216aec048c3a5fca981f13b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0050_cors_credentials.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-942\",\n      \"alternative_cwes\": [\"CWE-346\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Reflects arbitrary origins while allowing credentials\",\n      \"description\": \"For any nonempty origin supplied to this function, the returned headers reflect that origin and allow credentials. A browser can therefore make credentialed cross-origin requests from an attacker-controlled origin and expose readable responses when this header builder is used on sensitive endpoints. The wildcard fallback for a missing origin does not prevent this issue: browsers reject wildcard origins with credentialed requests, but the arbitrary-origin reflection path remains exploitable.\",\n      \"suggestion\": \"Validate the request origin against an explicit allowlist before returning it in Access-Control-Allow-Origin. Return no permissive CORS headers for untrusted or absent origins, and enable credentials only for trusted origins.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1619,
+  "completion_tokens": 378,
+  "cost_usd": 0.010527,
+  "duration_seconds": 9.658,
+  "completed_at": "2026-12-24T18:50:09.035279+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

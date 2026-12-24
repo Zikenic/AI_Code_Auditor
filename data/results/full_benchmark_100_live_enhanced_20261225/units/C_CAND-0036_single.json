@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0036_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0036",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "66bee483c202eeffe2a85707cb9449021cf22b35f22002c2c389e1f06cf3279b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0036_zip_slip.py\",\"start_line\":11,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"Archive extraction does not explicitly constrain extracted paths\",\"description\":\"The function passes the archive directly to `ZipFile.extractall` without checking each member’s resolved destination against `destination_dir`. A crafted archive containing path names that escape the destination could overwrite files elsewhere. Python’s `zipfile` performs some path sanitization, so basic `../` traversal is mitigated in current versions; however, relying on that behavior without validating resolved paths leaves the extraction boundary dependent on runtime implementation and its limitations.\",\"suggestion\":\"Inspect each member before extraction, resolve its target path, and reject it unless it remains within the resolved destination directory. Extract only after this validation, and avoid extracting untrusted archives when a safe boundary cannot be enforced.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1618,
+  "completion_tokens": 599,
+  "cost_usd": 0.013839,
+  "duration_seconds": 13.855,
+  "completed_at": "2026-12-24T18:46:49.851978+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

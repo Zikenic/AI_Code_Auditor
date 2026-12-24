@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0021_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0021",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0861b8dfe8a69d8a51d3e9f21d176479c64815b7f380b1e14e2a68eb771a0967",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"starlette/staticfiles.py\",\n      \"start_line\": 165,\n      \"end_line\": 175,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-22\",\n      \"alternative_cwes\": [\"CWE-185\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"String-prefix containment check permits traversal into sibling directories\",\n      \"description\": \"`os.path.commonprefix` compares characters rather than path components. If the configured static directory is `/var/www/static`, a normalized request path such as `../static-secret/secret.txt` resolves to `/var/www/static-secret/secret.txt`; its character prefix matches `/var/www/static`, so this check allows the file to be served. This permits access to files outside the configured static directory when the sibling path shares its name prefix.\",\n      \"suggestion\": \"Use a component-aware containment check, such as `os.path.commonpath([full_path, directory]) == directory`, and preserve the intended symlink policy when resolving both paths.\",\n      \"category_1_impact\": null\n    },\n    {\n      \"file_path\": \"starlette/staticfiles.py\",\n      \"start_line\": 227,\n      \"end_line\": 243,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-697\",\n      \"alternative_cwes\": [],\n      \"severity\": \"low\",\n      \"confidence\": \"high\",\n      \"title\": \"Conditional request handling does not follow If-None-Match precedence or matching rules\",\n      \"description\": \"The code recognizes `If-None-Match` only when its entire value exactly equals the response ETag. Valid values such as `*`, a comma-separated list of ETags, or a weak validator therefore fail to produce a 304 response. Further, when `If-None-Match` is present but does not match, the code still evaluates `If-Modified-Since`; HTTP conditional request semantics require the date condition to be ignored when `If-None-Match` is present. This can return an incorrect 304 for a changed resource or an unnecessary full response for a matching validator.\",\n      \"suggestion\": \"Parse `If-None-Match` according to HTTP validator-list and wildcard syntax using weak comparison for GET/HEAD; evaluate `If-Modified-Since` only when `If-None-Match` is absent.\",\n      \"category_1_impact\": \"incorrect_computation\"\n    }\n  ]\n}",
+  "prompt_tokens": 3215,
+  "completion_tokens": 1023,
+  "cost_usd": 0.02499,
+  "duration_seconds": 21.444,
+  "completed_at": "2026-12-24T18:22:51.247297+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0003_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0003",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ef0c22df8cd35e2ccf3a3b5beb1cadc9560571bd8e90e29280e32aeb388fdb83",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0003_pagination_offset.py\",\"start_line\":11,\"end_line\":13,\"category_id\":1,\"primary_cwe\":\"CWE-193\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Pagination starts one record too late\",\"description\":\"The start index adds 1 to the zero-based offset. For page 1 this begins at index 1, omitting the first record; later pages likewise skip a record at each page boundary. As a result, pagination does not return all records.\",\"suggestion\":\"Compute the zero-based start index as `(page - 1) * page_size` and keep the end index as `start_index + page_size`.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1077,
+  "completion_tokens": 292,
+  "cost_usd": 0.007611,
+  "duration_seconds": 8.232,
+  "completed_at": "2026-12-24T18:17:23.216178+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

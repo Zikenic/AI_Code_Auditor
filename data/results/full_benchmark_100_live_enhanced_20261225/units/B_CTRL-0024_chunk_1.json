@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0024_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7f5a7c93e52abf6d67eebfa31d36bddb4990aa2940fa0220d3eafcefb3aea01e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":21,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Validated DNS address is not bound to the HTTP connection\",\"description\":\"The code checks the address returned by a single IPv4-only `gethostbyname` lookup, then passes the original hostname to `urlopen`, which performs its own resolution when connecting. A hostname can resolve to a public address during validation and to a private or loopback address for the request (DNS rebinding or a changing DNS answer), so the check does not constrain the actual destination. The IPv4-only check also does not validate IPv6 addresses that the HTTP client may use.\",\"suggestion\":\"Resolve and validate all candidate addresses, then ensure the actual connection uses only a validated address (including IPv6), or use a transport that pins the validated destination while preserving correct Host and TLS verification.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":27,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Automatic redirects can bypass URL validation\",\"description\":\"Only the initial URL is checked. `urllib.request.urlopen` follows HTTP redirects by default, so a permitted public endpoint can redirect the request to a private, loopback, or link-local address and cause the client to fetch it without applying `is_safe_webhook_url` to the redirect target.\",\"suggestion\":\"Disable automatic redirects or validate every redirect target before following it, including its resolved destination and protocol.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1246,
+  "completion_tokens": 658,
+  "cost_usd": 0.013608,
+  "duration_seconds": 14.783,
+  "completed_at": "2026-12-24T18:31:46.014556+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

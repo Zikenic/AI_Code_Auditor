@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0026_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0026",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b5749862183007d8aa8a16b626141ca3f24206d66b25084fd9a660b0356cbcc5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"paramiko/transport.py\",\"start_line\":1108,\"end_line\":1109,\"category_id\":5,\"primary_cwe\":\"CWE-295\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Host-key verification is skipped whenever GSS key exchange is requested\",\"description\":\"The host-key check is disabled based on the caller-supplied `gss_kex` flag, rather than whether GSS key exchange was actually negotiated. GSS algorithms are prepended to the preferred KEX list, but ordinary KEX algorithms remain available as fallback. If negotiation uses ordinary KEX while `gss_kex=True`, `connect` skips verification of the server's host key, allowing an untrusted server to impersonate the intended host.\",\"suggestion\":\"Skip host-key verification only when the completed exchange actually used authenticated GSS key exchange (for example, based on `self.gss_kex_used`); otherwise verify the server key or fail closed.\",\"category_1_impact\":null},{\"file_path\":\"paramiko/transport.py\",\"start_line\":839,\"end_line\":840,\"category_id\":1,\"primary_cwe\":\"CWE-772\",\"alternative_cwes\":[\"CWE-401\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Timed-out channel opens leave channel state registered\",\"description\":\"When opening a channel times out, this branch raises without removing the channel from `_channels`, `channel_events`, or `channels_seen`. Repeated timeouts therefore retain state and can leave a channel registered even though the caller received no channel. If a late open-success response arrives, the abandoned channel can remain open and consume transport/channel resources, enabling resource exhaustion in applications that retry failed opens.\",\"suggestion\":\"On timeout, clean up the channel and associated event/tracking entries under the transport lock, and arrange to reject or close any late open-success response for that channel ID.\",\"category_1_impact\":\"resource_exhaustion\"}]}",
+  "prompt_tokens": 13768,
+  "completion_tokens": 743,
+  "cost_usd": 0.052449,
+  "duration_seconds": 16.611,
+  "completed_at": "2026-12-24T18:23:50.004596+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

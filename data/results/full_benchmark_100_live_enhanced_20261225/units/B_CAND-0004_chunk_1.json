@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0004_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0004",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8e9e8f72d92ed1de22a0e009510a0d6013b50cbe56067db30a85946b77e1e9aa",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0004_token_bucket.py\",\n      \"start_line\": 16,\n      \"end_line\": 18,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-682\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Failed consumption leaves the token count negative\",\n      \"description\": \"The method subtracts the requested amount before checking whether enough tokens were available. When the request exceeds the balance, it returns False but retains the negative balance. With no refill method in this class, later valid consumption requests also fail, so one rejected request can permanently disable the limiter instance.\",\n      \"suggestion\": \"Check that the current balance is at least the requested amount before modifying it, and only subtract when the request can succeed.\",\n      \"category_1_impact\": \"state_corruption\"\n    },\n    {\n      \"file_path\": \"cand_0004_token_bucket.py\",\n      \"start_line\": 14,\n      \"end_line\": 16,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-1284\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Negative consumption amounts increase the token balance\",\n      \"description\": \"The amount is not validated as nonnegative. Passing a negative amount makes the subtraction increase self.tokens, allowing callers to create tokens beyond capacity and then consume them, bypassing the intended rate limit.\",\n      \"suggestion\": \"Reject negative amounts before changing the balance; consider also enforcing the intended type and any upper-bound policy for amount.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1098,
+  "completion_tokens": 551,
+  "cost_usd": 0.011559,
+  "duration_seconds": 12.922,
+  "completed_at": "2026-12-24T18:17:36.145096+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

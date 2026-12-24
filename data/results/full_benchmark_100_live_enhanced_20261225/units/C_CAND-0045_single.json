@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0045_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0045",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "edf872b86a3982384d9b79b75b35d00eb4725bacac9b41db4964e942dba90d4c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0045_idor_document_access.py\",\n      \"start_line\": 9,\n      \"end_line\": 11,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-639\",\n      \"alternative_cwes\": [\"CWE-862\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Document retrieval does not verify ownership or access rights\",\n      \"description\": \"The function retrieves and returns a document using only the caller-supplied doc_id. current_user_id is not used, so a caller who can choose document IDs can retrieve documents belonging to other users if those documents are present in db_store.\",\n      \"suggestion\": \"After fetching the document, verify that the current user is authorized to access it (for example, by checking its owner or an explicit access policy) before returning it.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1611,
+  "completion_tokens": 290,
+  "cost_usd": 0.009183,
+  "duration_seconds": 8.296,
+  "completed_at": "2026-12-24T18:48:55.806424+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

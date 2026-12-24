@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0006_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0006",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b9067ae4e345c58fde2f84b002cfa7529359d58265eb5d9d538b7cee08d36a6d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-9793292e19\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The KeyError is intentionally translated to MultiValueDictKeyError. Python retains the original exception as implicit context, so omitting explicit `from err` does not prevent the new exception from being raised or change the lookup result. The lint recommendation alone does not establish a concrete functional or security defect.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-013ac92986\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The TypeError is intentionally translated to a ValueError when the input cannot be processed as expected. Python retains the original exception as implicit context; the lack of explicit exception chaining is not, by itself, a concrete functional or security flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"scrapy/utils/datatypes.py\",\n      \"start_line\": 277,\n      \"end_line\": 278,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-670\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"LocalCache fails for an unset or nonpositive limit\",\n      \"description\": \"The default `limit=None` is compared directly with `len(self)` in the `while` condition. Consequently, the first assignment to a default-constructed LocalCache raises TypeError because an integer cannot be compared with None. A limit of zero or a negative limit instead causes the loop to call `popitem` on an empty cache and raise KeyError. These cases make the default instance, and instances configured with nonpositive limits, unusable for assignment.\",\n      \"suggestion\": \"Define and enforce the accepted limit contract. For example, treat `None` as unbounded, and reject nonpositive limits during initialization or handle them explicitly before evicting entries.\",\n      \"category_1_impact\": \"unhandled_exception\"\n    }\n  ]\n}",
+  "prompt_tokens": 3949,
+  "completion_tokens": 1112,
+  "cost_usd": 0.028527,
+  "duration_seconds": 22.986,
+  "completed_at": "2026-12-24T18:37:27.129392+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0037_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0037",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "3806436bfa7ea9c0eca521b589a5b43048f36092abbfda595672519ee41a6f01",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0037_symlink_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Config path can escape the sandbox\",\"description\":\"The caller-controlled `relative_name` is joined to `SANDBOX_DIR` without containment or symlink checks. A value containing `..` can resolve outside the sandbox, and an absolute path causes `os.path.join` to discard the sandbox prefix. Even a path that appears to remain beneath the sandbox can escape through a symlink. The subsequent `open` therefore may read files outside the intended directory.\",\"suggestion\":\"Resolve the candidate path and verify it remains beneath the resolved sandbox directory before opening it. Also prevent symlink-based escapes, for example by opening relative to a trusted directory descriptor with appropriate no-follow protections.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1123,
+  "completion_tokens": 340,
+  "cost_usd": 0.008469,
+  "duration_seconds": 9.187,
+  "completed_at": "2026-12-24T19:11:06.413129+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

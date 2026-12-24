@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0011_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0011",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f78f67b9c75828743cde5bbbfb7fd10e8041b2881c6c82baf0ac55809c34b437",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0011_staticfiles_safe.py\",\"start_line\":18,\"end_line\":24,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[\"CWE-59\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Lexical path check does not prevent symlink traversal\",\"description\":\"The check uses abspath and commonpath, which normalize path components but do not resolve symlinks. If an entry beneath base_dir is a symlink to a location outside that directory, a relative_path through that symlink passes the commonpath check even though opening the resulting path can access an external file.\",\"suggestion\":\"Resolve both the base and target with realpath and verify containment on the resolved paths before access. Where access follows validation, also guard against symlink changes between the check and the open (for example, by using descriptor-relative operations with appropriate no-follow protections).\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0011_staticfiles_safe.py\",\"start_line\":15,\"end_line\":16,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Rejects valid asset names containing two dots\",\"description\":\"The substring check rejects any relative_path containing \\\"..\\\", not just parent-directory traversal components. Legitimate asset names such as \\\"logo..old.svg\\\" or \\\"version..js\\\" are therefore rejected even though they do not traverse directories.\",\"suggestion\":\"Validate path components rather than rejecting the substring: reject components equal to \\\"..\\\" after normalizing separators, while preserving valid filenames that contain consecutive dots.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1241,
+  "completion_tokens": 731,
+  "cost_usd": 0.014688,
+  "duration_seconds": 16.563,
+  "completed_at": "2026-12-24T19:16:21.154188+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

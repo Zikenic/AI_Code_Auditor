@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0004_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0004",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ab7432b1d11d6a73cee1c1324caea142f94607ae10118a8aa48e88bff47c6bbc",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0004_form_csrf.py\",\"start_line\":18,\"end_line\":18,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-180\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Username validation accepts a trailing newline\",\"description\":\"Python's `$` anchor can match immediately before a final newline. Consequently, a value such as `\\\"alice\\\\n\\\"` can satisfy this regex and be accepted even though the stated validation requires only alphanumeric characters and underscores. Downstream code may receive a username containing a newline despite validation.\",\"suggestion\":\"Use `re.fullmatch(r\\\"[a-zA-Z0-9_]+\\\", username)` (or an equivalent strict end-of-string check) so a trailing newline cannot pass.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0004_form_csrf.py\",\"start_line\":23,\"end_line\":25,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-755\"],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"CSRF token inputs are not checked to be strings\",\"description\":\"The function only rejects falsy values before calling `.encode()`. A truthy non-string input (for example, an integer or a list supplied by an untrusted request) raises `AttributeError` instead of returning `False`. This can turn malformed form input into an unhandled request failure.\",\"suggestion\":\"Check that both inputs are strings before encoding and comparing them, returning `False` for invalid types.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1217,
+  "completion_tokens": 581,
+  "cost_usd": 0.012366,
+  "duration_seconds": 13.386,
+  "completed_at": "2026-12-24T18:28:42.403049+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

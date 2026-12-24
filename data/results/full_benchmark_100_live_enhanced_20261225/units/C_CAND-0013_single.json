@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0013_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0013",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "4d909970295b38f76fdc7d41522d7a87440ad67f955fb69af3af0dec68707bba",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0013_open_redirect.py\",\"start_line\":10,\"end_line\":11,\"category_id\":2,\"primary_cwe\":\"CWE-601\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Scheme-relative URLs pass the redirect validation\",\"description\":\"The check accepts any value beginning with `/`, including scheme-relative URLs such as `//attacker.example`. Returning that value as a redirect target can cause the browser to navigate to an attacker-controlled host, enabling an open redirect after login.\",\"suggestion\":\"Validate the parsed URL and require a local path: reject values beginning with `//` (and browser-relevant backslash variants), or resolve against a trusted base and verify the resulting origin matches the application.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1608,
+  "completion_tokens": 272,
+  "cost_usd": 0.008904,
+  "duration_seconds": 7.781,
+  "completed_at": "2026-12-24T18:40:09.000497+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0029_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0029",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b8a706f814ac0347d2ab915020f3f20a9a3ac6960a6278b617c4304cb2ec16d3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0029_second_order_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Stored department filter is interpolated into SQL\",\"description\":\"The department filter is inserted directly into the SQL string and then executed. If the stored preference contains SQL syntax, it can alter the query, potentially bypass the department condition or expose payroll records beyond the intended department. Parameterize the value even if it was originally stored through another code path; storage does not make it safe for SQL execution.\",\"suggestion\":\"Use a parameterized query, such as `cur.execute(\\\"SELECT employee_name, salary FROM payroll WHERE department = ?\\\", (stored_department_filter,))`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1258,
+  "completion_tokens": 183,
+  "cost_usd": 0.006519,
+  "duration_seconds": 6.234,
+  "completed_at": "2026-12-24T19:09:14.464360+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

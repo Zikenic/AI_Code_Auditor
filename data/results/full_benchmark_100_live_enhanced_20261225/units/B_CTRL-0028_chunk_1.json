@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0028_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0028",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "107d3300cb02b9ee826d8466ebc0a84db903f0f766fbb3b76a6830c0019c28a1",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0028_insecure_deserializer.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-704\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"JSON root value is not checked to be a dictionary\",\"description\":\"`json.loads` accepts any valid JSON root value, including arrays, strings, numbers, booleans, and null. The function advertises a `dict[str, Any]` return type but returns these other values unchanged for corresponding valid tokens, so callers expecting a session dictionary can fail or handle session data incorrectly.\",\"suggestion\":\"Check that the decoded JSON value is a dictionary before returning it; reject other root types with a controlled validation error.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 1087,
+  "completion_tokens": 369,
+  "cost_usd": 0.008796,
+  "duration_seconds": 9.688,
+  "completed_at": "2026-12-24T18:32:31.780795+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

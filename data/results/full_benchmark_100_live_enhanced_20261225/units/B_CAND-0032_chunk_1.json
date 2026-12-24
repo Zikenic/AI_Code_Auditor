@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0032_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0032",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "3ef066da1ce1f60a7143b8fbe4fa8d835c5d6f5cbfcfe977cb780b365e906e80",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"zerver/lib/message.py\",\"start_line\":623,\"end_line\":623,\"category_id\":6,\"primary_cwe\":\"CWE-359\",\"alternative_cwes\":[\"CWE-200\"],\"severity\":\"high\",\"confidence\":\"medium\",\"title\":\"Sender email is included even when its visibility is restricted\",\"description\":\"Sender email is copied unconditionally into the message payload. `finalize_payload` checks `sender_email_address_visibility` only to disable client-side gravatars; it does not remove or redact `sender_email`. Consequently, message responses can expose the sender's email address to recipients who are not permitted to see it under that visibility setting.\",\"suggestion\":\"Only include `sender_email` when the requesting user is authorized by the sender's email-visibility policy; otherwise omit it or return an appropriately redacted value.\",\"category_1_impact\":null},{\"file_path\":\"zerver/lib/message.py\",\"start_line\":1057,\"end_line\":1057,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Unread-limit flag is set when the result is exactly at the limit\",\"description\":\"The query fetches at most `MAX_UNREAD_MESSAGES` rows, so a returned list of exactly that size does not establish that older unread messages were omitted. The later equality check marks `old_unreads_missing` true whenever exactly 50,000 rows are returned, including when the user has exactly 50,000 unread messages. Clients can therefore be shown a warning that messages are missing when none were truncated.\",\"suggestion\":\"Fetch up to `MAX_UNREAD_MESSAGES + 1` rows and set the flag only when the extra row exists, then process at most the configured limit.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 13427,
+  "completion_tokens": 844,
+  "cost_usd": 0.052941,
+  "duration_seconds": 18.119,
+  "completed_at": "2026-12-24T18:25:23.729474+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

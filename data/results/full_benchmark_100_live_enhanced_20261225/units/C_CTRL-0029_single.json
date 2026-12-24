@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0029_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0029",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "4f7d93ff7f836eb5aded18b3966c8aedba02bd0a3dab2aa6560e8c6901a33a60",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-7e8a7ace1b\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The subprocess call uses shell=False and passes discrete arguments, so shell metacharacters do not cause shell command execution. However, the validation permits hostnames beginning with '-', and ping may interpret such a value as an option rather than a hostname. The input is therefore not fully safe as an argument.\",\n      \"refined_title\": \"Validated input can still be interpreted as a ping option\",\n      \"refined_description\": \"The hostname regex permits leading hyphens, so a caller can provide a value such as '-f'. Because it is passed directly to ping, it may be parsed as an option, changing the command's behavior despite shell=False.\"\n    },\n    {\n      \"finding_id\": \"static-ruff-14f8613198\",\n      \"triage\": \"inconclusive\",\n      \"rationale\": \"The executable name 'ping' is resolved through PATH, which can permit execution of a different binary if PATH is attacker-controlled. The excerpt does not show whether the process environment or PATH is controlled by an attacker, so exploitability cannot be determined from this code alone.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0029_command_injection.py\",\n      \"start_line\": 15,\n      \"end_line\": 17,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-88\",\n      \"alternative_cwes\": [\n        \"CWE-20\"\n      ],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Leading hyphens allow hostname input to become ping options\",\n      \"description\": \"The regular expression accepts values beginning with a hyphen, and the accepted value is passed as an argument to ping without an option terminator. A value such as '-f' can be interpreted as a ping option instead of a hostname, altering diagnostic behavior and potentially causing excessive network traffic.\",\n      \"suggestion\": \"Reject hostnames beginning with '-' and, where supported by the target ping implementation, place an option terminator before the hostname. Continue using shell=False.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1913,
+  "completion_tokens": 789,
+  "cost_usd": 0.017574,
+  "duration_seconds": 17.36,
+  "completed_at": "2026-12-24T18:57:08.478599+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

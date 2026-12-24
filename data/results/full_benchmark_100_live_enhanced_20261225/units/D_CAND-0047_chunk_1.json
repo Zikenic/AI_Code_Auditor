@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0047_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0047",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "4ff81d50bb05f1825e26ac4bf82ef86403f7b5fcd25238f057d7321fc3b49560",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0047_tenant_isolation_bola.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-863\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client-controlled tenant ID bypasses tenant authorization\",\"description\":\"The client-supplied tenant header takes precedence over the tenant bound to the user's token, and the selected tenant is used directly to form the database key. A user can therefore provide another tenant's ID and overwrite that tenant's setting without authorization, violating tenant isolation.\",\"suggestion\":\"Derive the effective tenant from the authenticated identity, or explicitly verify that the authenticated user is authorized to act for the requested tenant before using the client-supplied tenant ID.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1122,
+  "completion_tokens": 255,
+  "cost_usd": 0.007191,
+  "duration_seconds": 7.625,
+  "completed_at": "2026-12-24T19:13:11.665095+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0020_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0020",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f0f2eade5b92991556835a09171c1f6e402990bfb8f04e479ce8a34fea7879f2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0020_token_bucket.py\",\"start_line\":11,\"end_line\":13,\"category_id\":2,\"primary_cwe\":\"CWE-1284\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Negative capacity is accepted\",\"description\":\"The constructor stores capacity without validating that it is non-negative. A negative capacity initializes the bucket with a negative token balance, so every positive consume request fails and the limiter cannot be used until external state changes it.\",\"suggestion\":\"Reject capacities below zero during construction.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0020_token_bucket.py\",\"start_line\":17,\"end_line\":20,\"category_id\":2,\"primary_cwe\":\"CWE-1284\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"low\",\"confidence\":\"medium\",\"title\":\"Non-integer consumption amounts can create fractional token balances\",\"description\":\"The method does not enforce the declared integer amount contract. For example, consume(0.5) succeeds and subtracts a fraction from tokens, leaving a fractional balance and allowing token accounting outside the intended discrete-unit model. Python type annotations do not prevent this at runtime.\",\"suggestion\":\"Validate that amount is an integer (and, if appropriate, reject booleans) before applying the balance check and deduction.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1139,
+  "completion_tokens": 597,
+  "cost_usd": 0.012372,
+  "duration_seconds": 13.745,
+  "completed_at": "2026-12-24T18:31:07.232181+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

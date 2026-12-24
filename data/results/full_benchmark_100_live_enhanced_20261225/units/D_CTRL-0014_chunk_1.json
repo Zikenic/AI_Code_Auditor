@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0014_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0014",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "01f8b826ea9b7627797a9f1e4c83ab0945271553035511ae9a607b82e63a55d4",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":21,\"end_line\":24,\"category_id\":2,\"primary_cwe\":\"CWE-326\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"OCT key strength is measured on the encoded string, not decoded key bytes\",\"description\":\"JOSE `k` values are base64url-encoded key material, but this code measures the UTF-8 byte length of the string directly. Base64url encoding is longer than the decoded key, so a value representing fewer than 256 bits can pass the minimum-length check. For example, a 32-character encoding can pass despite decoding to at most 24 bytes. This permits insufficiently strong symmetric keys to reach verification.\",\"suggestion\":\"Decode `k` using strict JOSE base64url validation, then check the decoded byte length against the required minimum; reject invalid encodings and unexpected types.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":27,\"end_line\":28,\"category_id\":2,\"primary_cwe\":\"CWE-345\",\"alternative_cwes\":[\"CWE-326\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"RSA strength check trusts caller-supplied bit_length metadata\",\"description\":\"The RSA check validates only the `bit_length` field supplied in `key_data`; it does not derive the size from the RSA modulus. A key with a weak or small modulus can therefore pass by supplying a `bit_length` value of at least 2048, undermining the intended minimum-strength validation.\",\"suggestion\":\"Validate the RSA modulus itself and compute its bit length (for example, from the decoded JWK `n` value); do not trust a separately supplied size field.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":27,\"end_line\":27,\"category_id\":1,\"primary_cwe\":\"CWE-248\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Malformed RSA bit_length values raise instead of failing validation\",\"description\":\"`int()` raises `ValueError` for non-numeric strings and `TypeError` for values such as `None`. Since `key_data` is externally supplied metadata, malformed values make this validator raise rather than return `False`, potentially interrupting the verification flow when invalid keys are encountered.\",\"suggestion\":\"Catch conversion errors and return `False`, or validate that the value is an integer before comparing it.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1660,
+  "completion_tokens": 928,
+  "cost_usd": 0.0189,
+  "duration_seconds": 19.906,
+  "completed_at": "2026-12-24T19:17:06.915130+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

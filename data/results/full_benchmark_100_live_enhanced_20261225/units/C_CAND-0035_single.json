@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0035_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0035",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a26f644c84a6cc78c26339c64327db68b2de92dd37945ff6c44ffda4ce58c6ff",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0035_file_reader_traversal.py\",\n      \"start_line\": 13,\n      \"end_line\": 14,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-22\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"User-controlled filename permits reading files outside the upload directory\",\n      \"description\": \"The client-provided filename is joined directly to STORAGE_DIR and then opened without checking that the resolved path remains inside the storage directory. A filename containing parent-directory components can traverse to other readable files; an absolute filename can also cause os.path.join to discard STORAGE_DIR. The function returns the file contents, exposing those files to its caller.\",\n      \"suggestion\": \"Resolve the candidate path and verify it is contained within the resolved storage directory before opening it. Reject absolute paths and traversal components, or accept only validated basenames.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1652,
+  "completion_tokens": 319,
+  "cost_usd": 0.009741,
+  "duration_seconds": 8.721,
+  "completed_at": "2026-12-24T18:46:31.107321+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

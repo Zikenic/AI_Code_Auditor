@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0033_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0033",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "89a7e795265cc780d3664c618ec247dc84c4abae3c1c1e0f8eaf99f012ff2590",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-ba53b2abc4\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The `raise JsonableError(...)` inside the `except UserProfile.DoesNotExist` block is valid and converts the lookup failure into the intended client-facing invalid-user error. Ruff B904 recommends explicit exception chaining or suppression, but the implicit context does not establish a concrete functional or security defect in this code.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 3121,
+  "completion_tokens": 739,
+  "cost_usd": 0.020448,
+  "duration_seconds": 16.206,
+  "completed_at": "2026-12-24T18:46:04.704634+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

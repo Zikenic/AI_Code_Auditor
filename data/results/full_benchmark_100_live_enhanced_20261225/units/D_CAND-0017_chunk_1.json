@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0017_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0017",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5c0c728e9e879c5f1e3c7eb6461f11e5cbb32c0125d3eb820400dbf1c9d24500",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"tortoise/backends/mysql/executor.py\",\"start_line\":19,\"end_line\":44,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"medium\",\"title\":\"LIKE filters treat user-supplied wildcard characters as pattern operators\",\"description\":\"These helpers interpolate the supplied value directly into a SQL LIKE pattern. A value containing `%` or `_` is therefore interpreted as a wildcard rather than as a literal character. For example, a contains filter for `a%b` can match values such as `axb`, producing broader and incorrect results. The same behavior applies to the starts-with, ends-with, and case-insensitive variants. This is not SQL injection, but it breaks literal substring-filter semantics when values contain LIKE metacharacters.\",\"suggestion\":\"Escape `%`, `_`, and the escape character in the user value, use an explicit SQL LIKE ESCAPE clause, and then add the helper's intended leading or trailing wildcard.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1706,
+  "completion_tokens": 771,
+  "cost_usd": 0.016683,
+  "duration_seconds": 16.828,
+  "completed_at": "2026-12-24T19:06:12.964477+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

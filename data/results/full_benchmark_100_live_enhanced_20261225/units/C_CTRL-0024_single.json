@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0024_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0024",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f791d04a787eb7a63e9533542511d288f5d42fcd219575483507892ff107d653",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-011ce0b9f1\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The initial URL is restricted to HTTP or HTTPS by is_safe_webhook_url, so a direct file: URL is rejected. However, urlopen follows redirects by default, and the redirect target is not passed through is_safe_webhook_url again. A remote HTTP(S) endpoint can therefore redirect to a file: URL, allowing the fetch to read a local file.\",\n      \"refined_title\": \"Redirects can bypass the HTTP(S) scheme check\",\n      \"refined_description\": \"The scheme allowlist applies only to target_url before the request. urllib's redirect handling can open a redirect target without re-running this validation, so a response redirecting to file: may cause local file contents to be returned.\"\n    },\n    {\n      \"finding_id\": \"static-semgrep-e68c8c4ea8\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The direct file-scheme scenario described by the tool is blocked by the scheme check, but the use of urlopen remains vulnerable through redirects: a permitted HTTP(S) URL can redirect to a file: URL, and the redirect is not validated by the application.\",\n      \"refined_title\": \"Unvalidated redirects may enable local file reads\",\n      \"refined_description\": \"The initial URL is checked for an HTTP(S) scheme, but urlopen follows redirects without reapplying that application-level check. A redirect to file: can therefore reach urllib's file handler and expose local file contents.\"\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0024_ssrf_fetcher.py\",\n      \"start_line\": 21,\n      \"end_line\": 22,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-918\",\n      \"alternative_cwes\": [\n        \"CWE-367\"\n      ],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"DNS resolution is not bound to the address used for the request\",\n      \"description\": \"The validator resolves the hostname once and rejects the returned address if it is private, loopback, or link-local, but urlopen later resolves the hostname again. An attacker-controlled hostname can return a public address during validation and a private address during the connection, bypassing the check and enabling requests to internal services. The validation also checks only the single address returned by gethostbyname, rather than validating all addresses that could be selected for the connection.\",\n      \"suggestion\": \"Resolve and validate all candidate addresses, then ensure the actual connection uses a validated address (while preserving correct TLS hostname verification). Alternatively, use a controlled HTTP client/transport that enforces destination-address policy at connection time and revalidate every redirect target.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 2146,
+  "completion_tokens": 1041,
+  "cost_usd": 0.022053,
+  "duration_seconds": 21.978,
+  "completed_at": "2026-12-24T18:55:35.136773+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

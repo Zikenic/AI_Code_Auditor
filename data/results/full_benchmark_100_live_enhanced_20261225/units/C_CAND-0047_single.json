@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0047_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0047",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "4c0946a55c889fb8c4d1dff20e12a4758f333a226ad443b1006d028f0c214e9d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0047_tenant_isolation_bola.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-863\",\n      \"alternative_cwes\": [\"CWE-639\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Client-supplied tenant ID bypasses tenant authorization\",\n      \"description\": \"The function uses client_header_tenant whenever it is truthy, without verifying that it matches user_token_tenant or that the caller is authorized for the selected tenant. A caller can therefore supply another tenant's ID and write a setting under that tenant's key in db, violating tenant isolation.\",\n      \"suggestion\": \"Derive the effective tenant from the authenticated token, or validate the requested tenant against the caller's authorized tenant memberships before performing the write.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1643,
+  "completion_tokens": 356,
+  "cost_usd": 0.010269,
+  "duration_seconds": 10.058,
+  "completed_at": "2026-12-24T18:49:25.197146+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

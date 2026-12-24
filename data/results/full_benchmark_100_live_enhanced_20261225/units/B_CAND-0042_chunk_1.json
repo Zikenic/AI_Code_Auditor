@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0042_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0042",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2743df7ffed98c934a030db726049affdc471e099ba9729b31355ae26ade374d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0042_missing_token_expiration.py\",\"start_line\":11,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-613\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Token expiration is not validated\",\"description\":\"The validator accepts any claims dictionary containing `sub`, regardless of whether an `exp` claim exists or whether the token has expired. If callers rely on this function to validate token claims, expired tokens can continue to authenticate, and tokens without an expiration can remain valid indefinitely.\",\"suggestion\":\"Require a valid expiration claim and reject tokens whose expiration time has passed; ensure the token-validation flow also verifies the token signature and other required claims.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1047,
+  "completion_tokens": 164,
+  "cost_usd": 0.005601,
+  "duration_seconds": 5.899,
+  "completed_at": "2026-12-24T18:27:01.388361+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,3569 @@
+{
+  "configuration": "B",
+  "run_id": "eval-run-e49ed31f",
+  "mode": "live",
+  "predictions_by_case": {
+    "CAND-0001": [
+      {
+        "finding_id": "llm-088463a311",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-444",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 612,
+        "end_line": 622,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Negative Content-Length is accepted and treated as an empty body",
+        "description": "`int()` accepts negative values, but this code rejects only lengths greater than the limit. `_read_fixed_body` then does not read when the length is negative, so the connection treats the request body as complete while leaving the following bytes unread. On a persistent server connection, those bytes can be parsed as another request, creating inconsistent message framing and a request-smuggling opportunity between components that handle negative lengths differently.",
+        "suggestion": "Reject Content-Length values below zero before starting body reads, and close the connection after invalid framing.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-c0766c227f",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-444",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 638,
+        "end_line": 642,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Unsupported Transfer-Encoding is silently treated as no request body",
+        "description": "When `Transfer-Encoding` is present but is not exactly `chunked`, this code falls through to `return None` for server-side requests. The server therefore considers the message body complete without consuming it. On a reusable connection, bytes belonging to that body can be interpreted as a subsequent request, enabling request desynchronization or smuggling; malformed or unsupported transfer codings should not be silently accepted as bodyless requests.",
+        "suggestion": "Validate Transfer-Encoding according to HTTP/1.1 framing rules; reject unsupported codings and any coding sequence that does not have a supported final chunked coding, and close the connection on invalid framing.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-8b1d521c3b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-409",
+        "alternative_cwes": [
+          "CWE-770"
+        ],
+        "file_path": "tornado/http1connection.py",
+        "start_line": 723,
+        "end_line": 734,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Gzip decompression bypasses the configured body-size limit",
+        "description": "The body-size checks in `_read_body` and `_read_chunked_body` account for compressed bytes, but this delegate forwards decompressed output without tracking its total size. With decompression enabled, a small gzip body can expand to a very large amount of data and be delivered to the downstream delegate, consuming excessive memory or processing resources despite `max_body_size` being configured.",
+        "suggestion": "Track cumulative decompressed output and enforce a limit on it, in addition to the encoded-body limit; abort processing and close the connection when the decompressed limit is exceeded.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0002": [],
+    "CAND-0003": [
+      {
+        "finding_id": "llm-f57da4f47c",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-193",
+        "alternative_cwes": [],
+        "file_path": "cand_0003_pagination_offset.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Pagination starts one record too late",
+        "description": "The start index adds 1 to the zero-based offset. For page 1 this begins at index 1, omitting the first record; later pages likewise skip a record at each page boundary. As a result, pagination does not return all records.",
+        "suggestion": "Compute the zero-based start index as `(page - 1) * page_size` and keep the end index as `start_index + page_size`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CAND-0004": [
+      {
+        "finding_id": "llm-27ad18d633",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-682",
+        "alternative_cwes": [],
+        "file_path": "cand_0004_token_bucket.py",
+        "start_line": 16,
+        "end_line": 18,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Failed consumption leaves the token count negative",
+        "description": "The method subtracts the requested amount before checking whether enough tokens were available. When the request exceeds the balance, it returns False but retains the negative balance. With no refill method in this class, later valid consumption requests also fail, so one rejected request can permanently disable the limiter instance.",
+        "suggestion": "Check that the current balance is at least the requested amount before modifying it, and only subtract when the request can succeed.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "state_corruption"
+        }
+      },
+      {
+        "finding_id": "llm-6b99e9b8da",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-1284",
+        "alternative_cwes": [],
+        "file_path": "cand_0004_token_bucket.py",
+        "start_line": 14,
+        "end_line": 16,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Negative consumption amounts increase the token balance",
+        "description": "The amount is not validated as nonnegative. Passing a negative amount makes the subtraction increase self.tokens, allowing callers to create tokens beyond capacity and then consume them, bypassing the intended rate limit.",
+        "suggestion": "Reject negative amounts before changing the balance; consider also enforcing the intended type and any upper-bound policy for amount.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0005": [
+      {
+        "finding_id": "llm-7d47f97b41",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-125",
+        "alternative_cwes": [],
+        "file_path": "cand_0005_bisect_boundary.py",
+        "start_line": 11,
+        "end_line": 14,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Binary search can index past the end of the array",
+        "description": "The search initializes `high` to `len(sorted_arr)` even though the last valid index is `len(sorted_arr) - 1`, and the loop permits `low == high`. For an empty array, or when the target is greater than every element, the loop can evaluate `sorted_arr[len(sorted_arr)]` and raise `IndexError` instead of returning `None`.",
+        "suggestion": "Use an inclusive upper bound of `len(sorted_arr) - 1` with the existing loop condition, or use a consistent half-open interval and stop when `low < high` is false.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CAND-0006": [
+      {
+        "finding_id": "llm-dde3a4ddc2",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-755",
+        "alternative_cwes": [
+          "CWE-129"
+        ],
+        "file_path": "scrapy/utils/datatypes.py",
+        "start_line": 313,
+        "end_line": 319,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Default cache limit causes TypeError on insertion",
+        "description": "`limit` defaults to `None`, but every assignment evaluates `len(self) >= self.limit`. In Python, comparing an integer with `None` raises `TypeError`, so a `LocalCache()` instance cannot accept any item using normal assignment. A limit of zero or a negative value also reaches `popitem()` on an empty cache and raises `KeyError`.",
+        "suggestion": "Define and implement the intended behavior for `None` (for example, skip eviction when unbounded), and validate or explicitly handle zero and negative limits.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      },
+      {
+        "finding_id": "llm-2b5ad29359",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-840"
+        ],
+        "file_path": "scrapy/utils/datatypes.py",
+        "start_line": 317,
+        "end_line": 320,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Updating an existing cache key evicts another entry",
+        "description": "The eviction loop runs before checking whether `key` is already present. When the cache is at capacity, assigning a new value to an existing key first removes the oldest entry, then updates the existing key. This unnecessarily loses an unrelated cached item even though the assignment does not increase the number of keys.",
+        "suggestion": "Only evict when inserting a key that is not already present, while preserving the intended ordering policy for updates.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "data_loss"
+        }
+      }
+    ],
+    "CAND-0007": [
+      {
+        "finding_id": "llm-c1023358d5",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 315,
+        "end_line": 316,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Empty methods collection crashes route construction",
+        "description": "When `methods` is an empty list or set, the normalized method set is empty, but `list(methods)[0]` raises `IndexError` while generating the operation ID. The route therefore fails during registration instead of handling the configuration gracefully. This is especially surprising because the constructor accepts an optional collection and does not validate that it is nonempty.",
+        "suggestion": "Reject an empty `methods` collection with a clear `ValueError`, or choose a documented fallback before indexing it.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      },
+      {
+        "finding_id": "llm-83f4cf905a",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-400",
+        "alternative_cwes": [],
+        "file_path": "fastapi/routing.py",
+        "start_line": 246,
+        "end_line": 247,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Synchronous WebSocket endpoints are awaited directly",
+        "description": "The endpoint is invoked directly and its return value is always awaited. If a synchronous callable is supplied as the WebSocket endpoint, it returns a non-awaitable value and this raises `TypeError` rather than serving the connection. The route constructor accepts a general `Callable` and does not reject synchronous endpoints, so this is a runtime failure for that supported-looking input.",
+        "suggestion": "Detect whether the endpoint is a coroutine function and run synchronous endpoints in the thread pool, or validate and reject synchronous endpoints during route construction.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CAND-0008": [
+      {
+        "finding_id": "llm-7f5392a18b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-400",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 763,
+        "end_line": 778,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Querystring size limit is not enforced",
+        "description": "When a write exceeds max_size, data_len is truncated, but _internal_write returns len(data) rather than the supplied length. Consequently, _current_size is incremented by the full input length, and the parser may process the entire chunk despite the configured limit. Its separator and equals-sign searches also operate on the full data buffer, so even when the loop is limited to data_len, callbacks can receive slices extending beyond the limit. A caller relying on max_size to bound parsing or resource use can therefore have input beyond the configured limit processed.",
+        "suggestion": "Make _internal_write return the number of bytes actually processed and constrain all searches and callback slice endpoints to the permitted prefix. Ensure _current_size is updated only by that processed count.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      },
+      {
+        "finding_id": "llm-12d71af79a",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 923,
+        "end_line": 931,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Finalizing a trailing name-only query field omits field_end",
+        "description": "In non-strict mode, a name-only field at the end of input is emitted through field_name while the parser remains in STATE_FIELD_NAME. finalize() emits field_end only for STATE_FIELD_DATA, so input such as `foo` produces no field_end callback for that field. Consumers that use field_end to commit or finalize each field can lose or leave the final field incomplete.",
+        "suggestion": "At finalization, handle STATE_FIELD_NAME as an active field and emit field_end for it, while preserving the intended strict-parsing behavior.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      },
+      {
+        "finding_id": "llm-e3d8c5d4f4",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-73"
+        ],
+        "file_path": "multipart/multipart.py",
+        "start_line": 419,
+        "end_line": 426,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Client-supplied upload filename is joined to the upload directory without sanitization",
+        "description": "When UPLOAD_DIR and UPLOAD_KEEP_FILENAME are enabled, the client-supplied filename is split for its extension but its base path is otherwise preserved and joined directly to file_dir. A filename containing traversal components can escape the configured directory; an absolute filename can cause os.path.join to discard file_dir. Opening the resulting path with `w+b` can create or truncate files at unintended writable locations.",
+        "suggestion": "Reduce the client filename to a validated basename, reject path separators and traversal components, and verify the resolved destination remains beneath the configured upload directory. Use exclusive safe file creation rather than opening an attacker-selected path with truncation.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-d101d40c2f",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-684",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1553,
+        "end_line": 1555,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Configured field and file classes are ignored",
+        "description": "The constructor accepts `FileClass` and `FieldClass` parameters but unconditionally stores the module-level `File` and `Field` classes instead. Consequently, callers cannot use their requested custom implementations; parsing may fail or produce incorrect behavior when those implementations provide required custom storage, validation, or lifecycle behavior.",
+        "suggestion": "Assign the supplied `FileClass` and `FieldClass` arguments to `self.FileClass` and `self.FieldClass`, and use those stored classes consistently when constructing fields and files.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      },
+      {
+        "finding_id": "llm-5ce74c1451",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1651,
+        "end_line": 1653,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Multipart headers persist across parts",
+        "description": "The `headers` dictionary is initialized once for the whole multipart request and is never cleared when a new part begins. A later part that omits a header, such as `Content-Disposition`, can therefore reuse the preceding part's value in `on_headers_finished`; this can misclassify the part or assign it the wrong field name or filename.",
+        "suggestion": "Clear the headers dictionary at the start of each part, before collecting that part's headers.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      },
+      {
+        "finding_id": "llm-5709161d4b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1195,
+        "end_line": 1225,
+        "severity": "low",
+        "confidence": "high",
+        "title": "Valid header-name digits are rejected",
+        "description": "Header parsing permits hyphens and alphabetic characters but rejects every other character, including digits. Multipart header names can legally contain digits, so otherwise valid requests with names such as `X-Header-1` are rejected with `MultipartParseError`.",
+        "suggestion": "Validate header-name bytes against the permitted HTTP token characters rather than allowing only letters and hyphens.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      },
+      {
+        "finding_id": "llm-c9ff3bc89c",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1463,
+        "end_line": 1465,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Finalize accepts incomplete multipart messages",
+        "description": "`MultipartParser.finalize()` performs no completeness check. A truncated request that never supplies a closing boundary is therefore accepted as finalized instead of being reported as malformed. This can leave the final part unfinished and allow callers to treat an incomplete upload as successfully parsed.",
+        "suggestion": "Have `finalize()` verify that the parser reached `STATE_END` and raise a parse error when the multipart body is incomplete.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      },
+      {
+        "finding_id": "llm-96a1b7f3fa",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-807",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1831,
+        "end_line": 1839,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Untrusted X-File-Name is used regardless of trust setting",
+        "description": "`create_form_parser()` accepts `trust_x_headers`, but never consults it and always forwards `X-File-Name` as `file_name`. When the caller leaves the default `False`, an untrusted request header can still control the filename supplied to the octet-stream file handler, contrary to the option's documented purpose.",
+        "suggestion": "Only read and use `X-File-Name` when `trust_x_headers` is true; otherwise leave `file_name` unset or obtain it from a trusted source.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-584614624e",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-628",
+        "alternative_cwes": [],
+        "file_path": "multipart/multipart.py",
+        "start_line": 1880,
+        "end_line": 1881,
+        "severity": "low",
+        "confidence": "high",
+        "title": "parse_form ignores the requested chunk size",
+        "description": "`parse_form()` exposes a `chunk_size` parameter but always requests up to 1 MiB from the input stream. Callers that set a smaller chunk size to bound read sizes or control streaming behavior receive no such guarantee.",
+        "suggestion": "Use `chunk_size` when calculating `max_readable` instead of the hard-coded 1048576.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CAND-0009": [
+      {
+        "finding_id": "llm-67fb5ec3d1",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [
+          "CWE-116"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 292,
+        "end_line": 295,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Unsafe characters in XML attribute names permit HTML injection",
+        "description": "The filter rejects whitespace in attribute names but allows characters such as quotes, `>`, and `/`. Since keys are inserted directly into the generated markup, a key like `x\"><img/src=x/onerror=alert(1)` can terminate the intended attribute and introduce attacker-controlled markup when the result is rendered in an HTML context. Escaping the value does not protect the key.",
+        "suggestion": "Validate attribute names against a restrictive allowlist or reject at least HTML/XML syntax characters that can break out of an attribute, including quotes, `<`, `>`, `/`, and `=`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-14727a2a2b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-369",
+        "alternative_cwes": [
+          "CWE-476"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 1058,
+        "end_line": 1059,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Zero slice count causes division by zero",
+        "description": "`sync_do_slice` divides by `slices` before checking its value. Calling the filter with `slices=0` raises `ZeroDivisionError` during template rendering instead of handling the invalid count cleanly. Negative counts also produce an empty result without a clear validation failure.",
+        "suggestion": "Validate that `slices` is greater than zero before calculating the slice sizes, and raise a clear filter argument error for invalid values.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      },
+      {
+        "finding_id": "llm-27584c7e2b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-252"
+        ],
+        "file_path": "src/jinja2/filters.py",
+        "start_line": 1794,
+        "end_line": 1795,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Async select and reject do not await async tests",
+        "description": "The async selection path calls `func(item)` and immediately tests its truth value. When the selected test is asynchronous, this value is a coroutine object, which is truthy regardless of the test's eventual result. Consequently, `select` includes every item and `reject` excludes every item instead of using the test result; the coroutine is also left unawaited. The same defect affects the async `selectattr` and `rejectattr` variants when they use an asynchronous test.",
+        "suggestion": "Await the predicate result with `auto_await` before testing it, for example by evaluating `if await auto_await(func(item)):`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CAND-0010": [
+      {
+        "finding_id": "llm-534c9d0c58",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-835",
+        "alternative_cwes": [],
+        "file_path": "cand_0010_ring_buffer_loop.py",
+        "start_line": 19,
+        "end_line": 22,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Drain loop never exits when the buffer is full",
+        "description": "When `is_full` is true, the loop continues even after `head` wraps around to `tail`. The method never clears `is_full`, so the condition remains true indefinitely; it repeatedly appends buffer entries and consumes unbounded time and memory.",
+        "suggestion": "After draining a full buffer, clear `is_full` (and update the buffer state consistently), or use a drain count that guarantees termination.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "denial_of_service"
+        }
+      }
+    ],
+    "CAND-0011": [
+      {
+        "finding_id": "llm-0f2d02a5e3",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "cand_0011_retry_backoff_jitter.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Negative input values can produce a negative backoff",
+        "description": "The calculation has no lower-bound protection. If `max_delay` is negative, `min(..., max_delay)` returns a negative delay even with the default positive `base_delay`. A negative `base_delay` can also make the result negative. If callers pass the returned value to a sleep function, this can raise an exception and disrupt retry handling.",
+        "suggestion": "Validate that `base_delay` is nonnegative and `max_delay` is nonnegative, and enforce a nonnegative lower bound on the computed delay (for example, clamp the result to zero).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CAND-0012": [
+      {
+        "finding_id": "llm-43228321cf",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-918",
+        "alternative_cwes": [],
+        "file_path": "cand_0012_ssrf_fetcher.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Unvalidated URL permits server-side request forgery",
+        "description": "The function passes target_url directly to urllib.request.urlopen without validating or restricting the destination. If callers can influence this value, they can make the server request attacker-chosen endpoints, including internal services or other network resources reachable from the server. Depending on the URL scheme and runtime handlers, non-HTTP URLs may also expose local resources.",
+        "suggestion": "Validate and normalize the URL before opening it. Restrict schemes to the intended protocols, reject credentials and disallowed hosts or IP ranges (including loopback, link-local, and private addresses), and enforce destination checks across redirects.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0013": [
+      {
+        "finding_id": "llm-8bd8fa7417",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-601",
+        "alternative_cwes": [],
+        "file_path": "cand_0013_open_redirect.py",
+        "start_line": 10,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Protocol-relative URLs bypass redirect validation",
+        "description": "The check accepts any value beginning with `/`, including protocol-relative URLs such as `//attacker.example`. When used as a redirect target, browsers interpret that value as an external URL and navigate to the attacker-controlled host, enabling an open redirect.",
+        "suggestion": "Parse and validate the target as a relative URL, rejecting values that begin with `//` or otherwise resolve to an external origin. Prefer allowlisting known local paths.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0014": [
+      {
+        "finding_id": "llm-22ca5ecb55",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-682"
+        ],
+        "file_path": "django/db/models/functions/datetime.py",
+        "start_line": 381,
+        "end_line": 398,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "TruncDate and TruncTime bypass the non-DateTimeField timezone check",
+        "description": "These overrides call get_tzname() and pass the resulting timezone to the database cast operation without checking that the input expression is a DateTimeField. The base TruncBase.as_sql() performs that check and raises ValueError when tzinfo is supplied for a non-DateTimeField, but these overrides bypass it. Consequently, TruncDate on a DateField or TruncTime on a TimeField with tzinfo can apply a timezone conversion to a value type that does not represent a datetime, producing incorrect results or backend-dependent errors instead of rejecting the invalid use.",
+        "suggestion": "Before passing tzname to the cast operation, enforce the same DateTimeField-only tzinfo check as TruncBase.as_sql(), or otherwise ensure timezone conversion is only applied to DateTimeField inputs.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CAND-0015": [
+      {
+        "finding_id": "llm-58d907898a",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "django/contrib/postgres/aggregates/general.py",
+        "start_line": 54,
+        "end_line": 58,
+        "severity": "high",
+        "confidence": "high",
+        "title": "StringAgg interpolates delimiter into SQL without parameterization",
+        "description": "The delimiter is inserted directly into the SQL template as quoted text. `Aggregate` template interpolation places this value into the generated SQL rather than binding it as a query parameter. If a caller supplies an untrusted delimiter containing a quote and SQL syntax, the delimiter can break out of the string literal and alter the query.",
+        "suggestion": "Pass the delimiter as a bound expression/parameter rather than interpolating it into the SQL template, and ensure the SQL template contains only fixed syntax.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0016": [
+      {
+        "finding_id": "llm-5428d14ad6",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-1333",
+        "alternative_cwes": [],
+        "file_path": "cand_0016_redos_email.py",
+        "start_line": 9,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Email regex permits catastrophic backtracking",
+        "description": "The repeated groups contain nested, overlapping quantifiers: each group repeats one or more alphanumeric characters and an optional separator, and the group itself is repeated. On long attacker-controlled strings that nearly match but ultimately fail (for example, a long alphanumeric run followed by an invalid character), the regex engine can explore many equivalent partitions before returning. Because this pattern is applied directly to the input, crafted input can consume excessive CPU and cause denial of service.",
+        "suggestion": "Replace the pattern with a bounded, non-ambiguous expression or a well-tested email validation routine. Also impose a reasonable maximum input length before matching.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-1599f47c72",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "cand_0016_redos_email.py",
+        "start_line": 9,
+        "end_line": 13,
+        "severity": "low",
+        "confidence": "high",
+        "title": "Final newline is accepted as part of an invalid email input",
+        "description": "Python's `$` anchor can match immediately before a final newline. Since `match()` uses this pattern, an input such as `a@b.com\\n` is accepted even though the supplied string contains a trailing newline and is not an exact match for the intended email format.",
+        "suggestion": "Use `fullmatch()` with a pattern that does not rely on `$` for whole-string validation, or explicitly reject newline characters.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0017": [
+      {
+        "finding_id": "llm-f3b2eb1e3b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-116"
+        ],
+        "file_path": "tortoise/backends/mysql/executor.py",
+        "start_line": 20,
+        "end_line": 44,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "LIKE filter values are not escaped as literal text",
+        "description": "The contains and starts/ends-with helpers insert the supplied value directly into a LIKE pattern. MySQL treats '%' and '_' in that pattern as wildcards, so a value containing either character can match rows beyond those containing the literal input (for example, a contains filter for '%' can match nearly any non-NULL value). The insensitive variants have the same behavior. This can make user-controlled filters return unintended records and may undermine filtering relied on to limit results.",
+        "suggestion": "Escape LIKE metacharacters in the user-provided portion of each pattern and specify an explicit ESCAPE character; preserve only the wildcards added by these helpers. Add tests for inputs containing '%' and '_'.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0018": [
+      {
+        "finding_id": "llm-02aa4c1679",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-400",
+        "alternative_cwes": [],
+        "file_path": "cand_0018_xxe_parser.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "Unbounded XML input can exhaust resources",
+        "description": "The parser processes the entire user-supplied byte string without any visible size or resource limit. An attacker able to submit an excessively large XML document can drive substantial memory and CPU consumption during parsing, potentially causing denial of service. Python's ElementTree does not by itself make this an external-entity disclosure vulnerability, but that does not bound the overall input size.",
+        "suggestion": "Enforce an upload-size limit before parsing and, where documents may be complex, apply suitable parsing resource limits.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0019": [
+      {
+        "finding_id": "llm-c843d4a5be",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-79",
+        "alternative_cwes": [],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 695,
+        "end_line": 698,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Directory index renders filesystem names as unescaped HTML",
+        "description": "When `show_index` is enabled, directory entry names and generated URLs are interpolated directly into HTML. A file or directory name containing HTML markup, quotes, or script content can therefore inject active content into the index response. An attacker able to create or control names in the served directory can cause JavaScript to execute in visitors’ browsers.",
+        "suggestion": "HTML-escape the displayed heading and entry names, and safely encode URL path components and HTML-escape the resulting URL attribute before interpolation. Prefer a templating API with automatic escaping.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-200f3ba8d4",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-697"
+        ],
+        "file_path": "aiohttp/web_urldispatcher.py",
+        "start_line": 329,
+        "end_line": 337,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Duplicate-method check is case-sensitive before method normalization",
+        "description": "`add_route` compares the supplied `method` against already-normalized route methods before constructing the new route, while `AbstractRoute` uppercases the method afterward. Registering the same method with different casing (for example, `GET` followed by `get`) bypasses this duplicate check and registers two routes for the same method. Resolution returns the first route, leaving the later route unreachable and silently masking a registration conflict.",
+        "suggestion": "Normalize `method` to uppercase before checking existing routes, or compare using `method.upper()` so duplicate detection matches `AbstractRoute` behavior.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      }
+    ],
+    "CAND-0020": [
+      {
+        "finding_id": "llm-6433a3f0b3",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-400",
+        "alternative_cwes": [
+          "CWE-789"
+        ],
+        "file_path": "src/werkzeug/security.py",
+        "start_line": 123,
+        "end_line": 128,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Untrusted stored-hash parameters can exhaust CPU or memory",
+        "description": "The stored hash's method and work-factor parameters are parsed and passed directly to the key-derivation functions without bounds. An attacker who can influence `pwhash` can supply a very large PBKDF2 iteration count or scrypt parameters, causing `check_password_hash` to consume excessive CPU or memory. The function performs this work before it can return a comparison result, so repeated checks can cause denial of service.",
+        "suggestion": "Validate the parsed method parameters against safe upper and lower bounds before invoking the derivation functions, and return `False` for malformed or out-of-policy stored hashes.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0021": [
+      {
+        "finding_id": "llm-11dfa48fd3",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-185"
+        ],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 165,
+        "end_line": 175,
+        "severity": "high",
+        "confidence": "high",
+        "title": "String-prefix containment check permits traversal into sibling directories",
+        "description": "`os.path.commonprefix` compares characters rather than path components. If the configured static directory is `/var/www/static`, a normalized request path such as `../static-secret/secret.txt` resolves to `/var/www/static-secret/secret.txt`; its character prefix matches `/var/www/static`, so this check allows the file to be served. This permits access to files outside the configured static directory when the sibling path shares its name prefix.",
+        "suggestion": "Use a component-aware containment check, such as `os.path.commonpath([full_path, directory]) == directory`, and preserve the intended symlink policy when resolving both paths.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-4f257b7ae0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-697",
+        "alternative_cwes": [],
+        "file_path": "starlette/staticfiles.py",
+        "start_line": 227,
+        "end_line": 243,
+        "severity": "low",
+        "confidence": "high",
+        "title": "Conditional request handling does not follow If-None-Match precedence or matching rules",
+        "description": "The code recognizes `If-None-Match` only when its entire value exactly equals the response ETag. Valid values such as `*`, a comma-separated list of ETags, or a weak validator therefore fail to produce a 304 response. Further, when `If-None-Match` is present but does not match, the code still evaluates `If-Modified-Since`; HTTP conditional request semantics require the date condition to be ignored when `If-None-Match` is present. This can return an incorrect 304 for a changed resource or an unnecessary full response for a matching validator.",
+        "suggestion": "Parse `If-None-Match` according to HTTP validator-list and wildcard syntax using weak comparison for GET/HEAD; evaluate `If-Modified-Since` only when `If-None-Match` is absent.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CAND-0022": [
+      {
+        "finding_id": "llm-6e455f2b25",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-502",
+        "alternative_cwes": [],
+        "file_path": "cand_0022_insecure_deserializer.py",
+        "start_line": 14,
+        "end_line": 14,
+        "severity": "critical",
+        "confidence": "high",
+        "title": "Untrusted token data is deserialized with pickle",
+        "description": "The function passes bytes decoded directly from the caller-controlled token to pickle.loads. Pickle deserialization can execute arbitrary code while reconstructing objects, so an attacker who can supply a token can cause code execution in the application process. Base64 encoding does not provide integrity or make the content safe.",
+        "suggestion": "Do not use pickle to decode untrusted tokens. Use a data-only format such as JSON with strict schema validation, and authenticate tokens with an appropriate signature or authenticated encryption before trusting their contents.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0023": [
+      {
+        "finding_id": "llm-76a4acc434",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-78",
+        "alternative_cwes": [],
+        "file_path": "cand_0023_command_injection.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "User-controlled host is interpolated into a shell command",
+        "description": "`target_host` is inserted directly into a command string and executed with `shell=True`. A caller who supplies shell metacharacters can append or chain commands, causing arbitrary commands to run with the privileges of the Python process.",
+        "suggestion": "Avoid invoking a shell: pass an argument list such as `subprocess.run([\"ping\", \"-c\", \"1\", target_host], ...)`. Also validate that the target is an acceptable hostname or IP address.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0024": [
+      {
+        "finding_id": "llm-37209c37bb",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0024_order_by_sqli.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "User-controlled sort column is interpolated into SQL",
+        "description": "The query inserts `sort_column` directly into the SQL statement. If callers can supply attacker-controlled input, they can alter the `ORDER BY` clause or append additional SQL syntax, potentially causing unauthorized data access or modification depending on the database and connection configuration. Parameter placeholders cannot safely bind SQL identifiers; validate the value against an explicit allowlist of permitted column names and construct the query only from that allowlist.",
+        "suggestion": "Map accepted sort keys to fixed, trusted column identifiers (and optionally allowlisted directions) before building the query; reject any other value.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0025": [
+      {
+        "finding_id": "llm-4fe9a1a292",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-668"
+        ],
+        "file_path": "jwt/algorithms.py",
+        "start_line": 566,
+        "end_line": 571,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "EdDSA key preparation accepts non-EdDSA PEM and SSH keys",
+        "description": "The direct key-object path checks that the key is Ed25519 or Ed448, but the PEM/OpenSSH paths return whatever key type the loader accepts without applying the same check. Passing an RSA or EC PEM/SSH key therefore succeeds in prepare_key; later sign or verify calls attempt EdDSA operations on that incompatible key and raise an unhandled exception instead of rejecting the key during preparation.",
+        "suggestion": "After loading a PEM or SSH key, require an Ed25519PrivateKey, Ed25519PublicKey, Ed448PrivateKey, or Ed448PublicKey before returning it; otherwise raise InvalidKeyError.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      },
+      {
+        "finding_id": "llm-a14c3289a5",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "jwt/algorithms.py",
+        "start_line": 671,
+        "end_line": 678,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "EdDSA private JWK ignores the supplied public key",
+        "description": "When a JWK contains both `d` and `x`, the private-key branch constructs a key solely from `d` and never checks that its derived public key matches the decoded `x`. A malformed or inconsistent JWK is thus accepted and silently resolves to a different public key than the one declared in the input, which can cause key-identity and verification inconsistencies in callers relying on the JWK's `x` value.",
+        "suggestion": "Derive the public key from the private key created from `d` and compare its raw public bytes with `x`; reject the JWK if they differ.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0026": [
+      {
+        "finding_id": "llm-def5c89ca1",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-295",
+        "alternative_cwes": [],
+        "file_path": "paramiko/transport.py",
+        "start_line": 1108,
+        "end_line": 1109,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Host-key verification is skipped whenever GSS key exchange is requested",
+        "description": "The host-key check is disabled based on the caller-supplied `gss_kex` flag, rather than whether GSS key exchange was actually negotiated. GSS algorithms are prepended to the preferred KEX list, but ordinary KEX algorithms remain available as fallback. If negotiation uses ordinary KEX while `gss_kex=True`, `connect` skips verification of the server's host key, allowing an untrusted server to impersonate the intended host.",
+        "suggestion": "Skip host-key verification only when the completed exchange actually used authenticated GSS key exchange (for example, based on `self.gss_kex_used`); otherwise verify the server key or fail closed.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-9d1e32de5c",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-772",
+        "alternative_cwes": [
+          "CWE-401"
+        ],
+        "file_path": "paramiko/transport.py",
+        "start_line": 839,
+        "end_line": 840,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Timed-out channel opens leave channel state registered",
+        "description": "When opening a channel times out, this branch raises without removing the channel from `_channels`, `channel_events`, or `channels_seen`. Repeated timeouts therefore retain state and can leave a channel registered even though the caller received no channel. If a late open-success response arrives, the abandoned channel can remain open and consume transport/channel resources, enabling resource exhaustion in applications that retry failed opens.",
+        "suggestion": "On timeout, clean up the channel and associated event/tracking entries under the transport lock, and arrange to reject or close any late open-success response for that channel ID.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "resource_exhaustion"
+        }
+      },
+      {
+        "finding_id": "llm-4dd0a2507f",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-284"
+        ],
+        "file_path": "paramiko/transport.py",
+        "start_line": 2381,
+        "end_line": 2387,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "Unsolicited channel-open failures poison transport state",
+        "description": "The handler stores a ChannelException in the transport-wide `saved_exception` field for every received CHANNEL_OPEN_FAILURE, before checking whether `chanid` belongs to a pending channel-open request. A peer can send a failure for an unknown or unsolicited channel ID, leaving a stale exception that can be observed by a later channel-open operation instead of that operation's actual result. The channel-event membership check only controls channel deletion and notification; it does not guard the exception assignment.",
+        "suggestion": "Only record the exception when `chanid` identifies a currently pending channel-open operation, and associate the failure with that operation rather than shared transport state.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      }
+    ],
+    "CAND-0027": [],
+    "CAND-0028": [
+      {
+        "finding_id": "llm-ed285b7210",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0028_raw_query_format.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Email is interpolated directly into SQL",
+        "description": "The email value is inserted into the SQL statement using an f-string and then executed as SQL. An attacker who controls email can alter the query structure, such as by supplying SQL syntax that changes the WHERE condition or adds an unintended operation, depending on the database and connection configuration. This can expose or modify data.",
+        "suggestion": "Use a parameterized query, for example: cursor.execute(\"SELECT id, email, role FROM users WHERE email = ?\", (email,)).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0029": [
+      {
+        "finding_id": "llm-71d7e72a6c",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0029_second_order_sqli.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Stored department filter is interpolated into SQL",
+        "description": "The department filter is inserted directly into the SQL statement inside a quoted string. If this value contains SQL syntax—whether supplied directly or retrieved from stored profile data—an attacker can alter the query, potentially bypassing the department restriction or executing additional SQL supported by the database. Using stored input does not make it safe; this is a second-order SQL injection risk when the value was persisted before reaching this function.",
+        "suggestion": "Use a parameterized query, for example: cur.execute(\"SELECT employee_name, salary FROM payroll WHERE department = ?\", (stored_department_filter,)).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0030": [
+      {
+        "finding_id": "llm-c32ff67380",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0030_orm_raw_filter.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "User-controlled status is interpolated into a raw SQL clause",
+        "description": "The function inserts `status_value` directly into a quoted raw WHERE clause. If the value is attacker-controlled, a quote and SQL payload can alter the clause and potentially cause unauthorized data access or modification, depending on the query and database permissions.",
+        "suggestion": "Use a parameterized raw clause with a bound placeholder, or use the ORM's structured equality filter so `status_value` is bound as data rather than interpolated into SQL.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0031": [
+      {
+        "finding_id": "llm-08cc30be78",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-476",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 573,
+        "end_line": 603,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Deleting a server for a nonexistent user raises an unhandled exception",
+        "description": "The delete handler does not check whether `find_user(user_name)` returned `None`. It later evaluates `user.spawners[server_name]` at line 603, causing an `AttributeError` instead of returning a controlled 404 for a request targeting an unknown user. This produces an internal-server-error response and may expose exception details through error handling.",
+        "suggestion": "Check `user is None` immediately after `find_user` and raise `web.HTTPError(404)` before accessing its spawners.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      },
+      {
+        "finding_id": "llm-cf11c4f569",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "jupyterhub/apihandlers/users.py",
+        "start_line": 181,
+        "end_line": 193,
+        "severity": "low",
+        "confidence": "high",
+        "title": "User creation does not validate that usernames is a list",
+        "description": "The handler only checks that `usernames` is truthy, then iterates it as supplied. A JSON string is therefore treated as an iterable of characters, potentially creating one user per character; other iterable values such as dictionaries are also accepted and interpreted as username collections. The endpoint should reject values that are not the intended list-like input before processing them.",
+        "suggestion": "Require `usernames` to be a list (and validate each element is a string) before iterating; return HTTP 400 for other types.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0032": [
+      {
+        "finding_id": "llm-01a625562c",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-359",
+        "alternative_cwes": [
+          "CWE-200"
+        ],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 623,
+        "end_line": 623,
+        "severity": "high",
+        "confidence": "medium",
+        "title": "Sender email is included even when its visibility is restricted",
+        "description": "Sender email is copied unconditionally into the message payload. `finalize_payload` checks `sender_email_address_visibility` only to disable client-side gravatars; it does not remove or redact `sender_email`. Consequently, message responses can expose the sender's email address to recipients who are not permitted to see it under that visibility setting.",
+        "suggestion": "Only include `sender_email` when the requesting user is authorized by the sender's email-visibility policy; otherwise omit it or return an appropriately redacted value.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-656e8ea3b9",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [],
+        "file_path": "zerver/lib/message.py",
+        "start_line": 1057,
+        "end_line": 1057,
+        "severity": "low",
+        "confidence": "high",
+        "title": "Unread-limit flag is set when the result is exactly at the limit",
+        "description": "The query fetches at most `MAX_UNREAD_MESSAGES` rows, so a returned list of exactly that size does not establish that older unread messages were omitted. The later equality check marks `old_unreads_missing` true whenever exactly 50,000 rows are returned, including when the user has exactly 50,000 unread messages. Clients can therefore be shown a warning that messages are missing when none were truncated.",
+        "suggestion": "Fetch up to `MAX_UNREAD_MESSAGES + 1` rows and set the flag only when the extra row exists, then process at most the configured limit.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      }
+    ],
+    "CAND-0033": [],
+    "CAND-0034": [
+      {
+        "finding_id": "llm-4ae260e185",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 3,
+        "primary_cwe": "CWE-89",
+        "alternative_cwes": [],
+        "file_path": "cand_0034_blind_sqli_counter.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "SQL injection through interpolated tenant and action values",
+        "description": "Both tenant_id and action are inserted directly into the SQL statement using an f-string. If either value is attacker-controlled, quotes and SQL syntax can alter the query's structure, potentially bypassing the intended filters or changing the count returned. The result is observable through the function's return value, so the injection can be exploited as a blind SQL injection against the database.",
+        "suggestion": "Use placeholders and pass the values separately, for example: cur.execute(\"SELECT count(*) FROM audit_logs WHERE tenant_id = ? AND action = ?\", (tenant_id, action)).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0035": [
+      {
+        "finding_id": "llm-0b91698372",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [],
+        "file_path": "cand_0035_file_reader_traversal.py",
+        "start_line": 13,
+        "end_line": 14,
+        "severity": "high",
+        "confidence": "high",
+        "title": "User-controlled filename permits reading outside the upload directory",
+        "description": "The client-supplied `user_filename` is joined to `STORAGE_DIR` without validating or constraining the resulting path. A filename containing parent-directory components can resolve to a file outside `/var/data/uploads`; an absolute path can also cause `os.path.join` to discard `STORAGE_DIR`. The subsequent `open` therefore may disclose files accessible to the process.",
+        "suggestion": "Resolve the candidate path and verify with `os.path.commonpath` that it remains within the resolved storage directory before opening it. Reject absolute paths and traversal components, and consider symlink-safe file access if untrusted users can create entries in the upload directory.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0036": [
+      {
+        "finding_id": "llm-ae393c1cb2",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [],
+        "file_path": "cand_0036_zip_slip.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Archive extraction does not validate member paths",
+        "description": "The function extracts every archive member directly into the caller-provided destination. A malicious archive can include member names that resolve outside that directory, allowing files to be written to unintended locations. The standard library applies some path sanitization, but the extraction call does not establish or enforce a destination-containment invariant for all archive entries and platform-specific path forms.",
+        "suggestion": "Inspect each member before extraction, resolve its target path against the resolved destination, and reject entries whose resolved target is not contained within that destination. Also handle symlinks and other platform-specific path forms safely.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0037": [
+      {
+        "finding_id": "llm-0325ed2bc9",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [],
+        "file_path": "cand_0037_symlink_traversal.py",
+        "start_line": 13,
+        "end_line": 14,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Caller-controlled path can escape the sandbox",
+        "description": "`relative_name` is joined to `SANDBOX_DIR` without validating that the result remains inside the sandbox. A value containing `..` can traverse to another location, and an absolute path causes `os.path.join` to discard `SANDBOX_DIR` entirely. The subsequent `open` can therefore read files outside the intended directory.",
+        "suggestion": "Reject absolute paths and canonicalize the candidate path, then verify with a path-containment check that it remains under the canonical sandbox directory before opening it.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-8f9c6a2719",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-59",
+        "alternative_cwes": [],
+        "file_path": "cand_0037_symlink_traversal.py",
+        "start_line": 13,
+        "end_line": 14,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Symlinks can redirect reads outside the sandbox",
+        "description": "Even if `relative_name` contains no traversal components, a symlink within `SANDBOX_DIR` can point to a file outside it. `open` follows that link and reads the external target, so the sandbox boundary is not enforced.",
+        "suggestion": "Resolve and validate the target against the sandbox while accounting for symlinks, or use a safe file-opening strategy that prevents symlink traversal and verifies the opened file remains within the sandbox.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0038": [
+      {
+        "finding_id": "llm-4b5b4013cd",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-22",
+        "alternative_cwes": [
+          "CWE-434"
+        ],
+        "file_path": "cand_0038_file_upload_ext.py",
+        "start_line": 13,
+        "end_line": 15,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Client filename allows uploads outside the upload directory",
+        "description": "The `.png` suffix check does not constrain the filename to a basename. A client can supply a traversal path such as `../../somewhere/file.png` or an absolute path ending in `.png`; `os.path.join` can then resolve the destination outside `UPLOAD_DIR`, and `open` writes the uploaded bytes there. This permits arbitrary file placement wherever the process has write access.",
+        "suggestion": "Discard client-supplied path components and generate a server-side filename, or resolve the candidate path and verify it remains beneath the resolved upload directory before opening it. Also use safe file-creation semantics to avoid symlink-based escapes.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0039": [
+      {
+        "finding_id": "llm-53cfab004d",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-377",
+        "alternative_cwes": [
+          "CWE-362",
+          "CWE-59"
+        ],
+        "file_path": "cand_0039_insecure_tempfile.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Temporary filename is vulnerable to a race condition",
+        "description": "tempfile.mktemp() returns an unused pathname without creating or reserving the file. An attacker able to influence the temporary directory can create a file or symlink at that path before open() runs. The open call may then follow the symlink and truncate or overwrite a target accessible to the process.",
+        "suggestion": "Create and open the temporary file atomically, for example with tempfile.NamedTemporaryFile or tempfile.mkstemp, and write through the returned file handle rather than reopening an unreserved pathname.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0040": [
+      {
+        "finding_id": "llm-ba9c8914a0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-798",
+        "alternative_cwes": [],
+        "file_path": "cand_0040_hardcoded_jwt_secret.py",
+        "start_line": 8,
+        "end_line": 8,
+        "severity": "high",
+        "confidence": "high",
+        "title": "JWT signing secret is hard-coded",
+        "description": "The JWT secret is embedded directly in source code and returned by get_signing_secret(). Anyone who can access the code or its distributed artifacts can obtain the key and forge or modify tokens accepted by systems that use this secret. The key is also difficult to rotate safely without changing the code and redeploying it.",
+        "suggestion": "Load the secret from a protected runtime secret store or environment configuration, reject missing or weak values, and rotate any key that may already have been exposed.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0041": [
+      {
+        "finding_id": "llm-1e6d8c1860",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-208",
+        "alternative_cwes": [],
+        "file_path": "cand_0041_timing_attack_hmac.py",
+        "start_line": 13,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Signature comparison leaks timing information",
+        "description": "The standard string equality operator may return as soon as it finds the first differing character. An attacker able to submit signatures and measure response times may use this timing variation to learn the expected HMAC incrementally, potentially enabling forged payload signatures.",
+        "suggestion": "Use hmac.compare_digest(expected_sig, provided_sig) to compare the signatures in constant time.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0042": [
+      {
+        "finding_id": "llm-4bc96ac3de",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-613",
+        "alternative_cwes": [],
+        "file_path": "cand_0042_missing_token_expiration.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Token expiration is not validated",
+        "description": "The validator accepts any claims dictionary containing `sub`, regardless of whether an `exp` claim exists or whether the token has expired. If callers rely on this function to validate token claims, expired tokens can continue to authenticate, and tokens without an expiration can remain valid indefinitely.",
+        "suggestion": "Require a valid expiration claim and reject tokens whose expiration time has passed; ensure the token-validation flow also verifies the token signature and other required claims.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0043": [
+      {
+        "finding_id": "llm-c654e2fa45",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-327",
+        "alternative_cwes": [
+          "CWE-916"
+        ],
+        "file_path": "cand_0043_weak_hash_md5.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "MD5 is unsuitable for password hashing",
+        "description": "The function stores or returns a fast, unsalted MD5 digest of the password. If these digests are exposed, attackers can test guesses at high speed and reuse precomputed hashes, making password recovery substantially easier. This undermines authentication based on the resulting password hashes.",
+        "suggestion": "Use a password-hashing function designed to resist offline guessing, such as Argon2id, scrypt, or bcrypt, with a unique salt per password and an appropriate work factor.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0044": [
+      {
+        "finding_id": "llm-f88d6422ca",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 5,
+        "primary_cwe": "CWE-384",
+        "alternative_cwes": [],
+        "file_path": "cand_0044_session_fixation.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Authenticated identity is bound to the existing session without session rotation",
+        "description": "The function marks the supplied existing session as authenticated and attaches the user identity without replacing or regenerating its session identifier. If an attacker can cause a victim to authenticate using a session identifier the attacker already knows, that same session becomes authenticated and can be reused by the attacker to access the victim's account.",
+        "suggestion": "After successful authentication, invalidate the pre-authentication session and create a fresh session with a new unpredictable identifier before storing the authenticated identity.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0045": [
+      {
+        "finding_id": "llm-4352d765d9",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-639",
+        "alternative_cwes": [
+          "CWE-862"
+        ],
+        "file_path": "cand_0045_idor_document_access.py",
+        "start_line": 9,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Document retrieval does not enforce ownership",
+        "description": "The function returns the document identified by the caller-supplied `doc_id` without checking whether it belongs to `current_user_id`. A caller who can provide another document's ID can retrieve that document, causing unauthorized disclosure.",
+        "suggestion": "Look up the document and verify its owner matches `current_user_id` before returning it; deny access when ownership does not match.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0046": [
+      {
+        "finding_id": "llm-2be2bcaa8e",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-862",
+        "alternative_cwes": [
+          "CWE-639"
+        ],
+        "file_path": "cand_0046_missing_admin_authz.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Missing authorization check permits deletion of any user account",
+        "description": "The function verifies only that acting_user is truthy, then removes target_user_id from the database without checking whether the actor has permission to delete that account. Any authenticated caller able to invoke this function can delete arbitrary users' accounts.",
+        "suggestion": "Check the actor's role or explicit permission to delete accounts, and enforce any required ownership or administrative policy before modifying the database.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0047": [
+      {
+        "finding_id": "llm-e7ece93059",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-863",
+        "alternative_cwes": [
+          "CWE-639"
+        ],
+        "file_path": "cand_0047_tenant_isolation_bola.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Client-supplied tenant ID allows cross-tenant setting writes",
+        "description": "When client_header_tenant is non-empty, it overrides the tenant associated with the authenticated user token. The function then writes to that tenant's setting without verifying that the user is authorized for it. A caller can therefore provide another tenant's ID and modify that tenant's settings.",
+        "suggestion": "Derive the effective tenant exclusively from trusted, authenticated identity or verify that the authenticated user is authorized for the requested tenant before writing.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0048": [
+      {
+        "finding_id": "llm-9d825bc16d",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-915",
+        "alternative_cwes": [
+          "CWE-862"
+        ],
+        "file_path": "cand_0048_mass_assignment.py",
+        "start_line": 11,
+        "end_line": 11,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Unrestricted mass assignment permits modification of protected user fields",
+        "description": "The function copies every key-value pair from incoming_data into user_record without checking which fields the caller may modify. If incoming_data is request-controlled, a caller can overwrite protected attributes such as role, account status, or other authorization-related fields, potentially enabling privilege escalation or account tampering.",
+        "suggestion": "Use an explicit allowlist of user-editable profile fields and apply authorization checks before changing sensitive attributes.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0049": [
+      {
+        "finding_id": "llm-4667d5667f",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-862",
+        "alternative_cwes": [
+          "CWE-639"
+        ],
+        "file_path": "cand_0049_reset_token_binding.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Reset token is not bound to the target user",
+        "description": "The function authorizes a password change based only on whether the supplied token exists in token_store. It does not verify that the token was issued for target_user_id, so a caller holding a valid reset token for one account can supply another user's ID and change that user's password.",
+        "suggestion": "Store the intended user identity with each reset token and verify it matches target_user_id before changing the password; reject mismatches without modifying either store.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CAND-0050": [
+      {
+        "finding_id": "llm-0dac162ad1",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-942",
+        "alternative_cwes": [
+          "CWE-346"
+        ],
+        "file_path": "cand_0050_cors_credentials.py",
+        "start_line": 11,
+        "end_line": 12,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Reflects arbitrary origins while allowing credentials",
+        "description": "The function places the supplied origin directly into Access-Control-Allow-Origin and enables Access-Control-Allow-Credentials. If an attacker can cause a victim's browser to access an endpoint using these headers, the attacker's origin is permitted to read the credentialed response. The origin must be checked against an explicit trusted allowlist before it is returned.",
+        "suggestion": "Return the requesting origin only when it exactly matches an explicit allowlist of trusted origins; otherwise omit the CORS permission headers. Do not use a wildcard with credentialed CORS.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0001": [
+      {
+        "finding_id": "llm-350c19c142",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-444"
+        ],
+        "file_path": "ctrl_0001_http_chunking.py",
+        "start_line": 20,
+        "end_line": 24,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Transfer-Encoding is matched by substring instead of parsed as a coding token",
+        "description": "The substring check accepts any value containing `chunked`, including malformed or unrelated values such as `notchunked` or `xchunked`, and enables chunk framing for them. The Content-Length check also treats malformed values as absent, potentially selecting chunked framing rather than rejecting an invalid framing header. If another HTTP component parses these headers differently, the disagreement can cause invalid framing or response desynchronization.",
+        "suggestion": "Parse and validate Transfer-Encoding according to HTTP token/list grammar, requiring an exact `chunked` coding token in a valid position. Validate Content-Length using the HTTP ASCII-digit grammar and reject malformed or conflicting framing headers instead of silently treating them as absent.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0002": [],
+    "CTRL-0003": [],
+    "CTRL-0004": [
+      {
+        "finding_id": "llm-44403e1210",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-180"
+        ],
+        "file_path": "ctrl_0004_form_csrf.py",
+        "start_line": 18,
+        "end_line": 18,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Username validation accepts a trailing newline",
+        "description": "Python's `$` anchor can match immediately before a final newline. Consequently, a value such as `\"alice\\n\"` can satisfy this regex and be accepted even though the stated validation requires only alphanumeric characters and underscores. Downstream code may receive a username containing a newline despite validation.",
+        "suggestion": "Use `re.fullmatch(r\"[a-zA-Z0-9_]+\", username)` (or an equivalent strict end-of-string check) so a trailing newline cannot pass.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-a182e7826a",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-755"
+        ],
+        "file_path": "ctrl_0004_form_csrf.py",
+        "start_line": 23,
+        "end_line": 25,
+        "severity": "low",
+        "confidence": "high",
+        "title": "CSRF token inputs are not checked to be strings",
+        "description": "The function only rejects falsy values before calling `.encode()`. A truthy non-string input (for example, an integer or a list supplied by an untrusted request) raises `AttributeError` instead of returning `False`. This can turn malformed form input into an unhandled request failure.",
+        "suggestion": "Check that both inputs are strings before encoding and comparing them, returning `False` for invalid types.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0005": [],
+    "CTRL-0006": [
+      {
+        "finding_id": "llm-2baeab328b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-670",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0006_bounded_multipart.py",
+        "start_line": 18,
+        "end_line": 18,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Boundary marker can be matched inside unrelated parameter values",
+        "description": "The search accepts the first occurrence of `boundary=` anywhere in the header, without checking that it begins a MIME parameter. For example, a header containing `foo=\"boundary=abc\"` but no actual boundary parameter is parsed as boundary `abc`. This can make callers treat a malformed or unrelated header value as the multipart delimiter.",
+        "suggestion": "Parse the media type and semicolon-delimited parameters, matching `boundary` only as a parameter name and validating its quoting and value syntax.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "incorrect_computation"
+        }
+      }
+    ],
+    "CTRL-0007": [],
+    "CTRL-0008": [
+      {
+        "finding_id": "llm-a6ae8a73d4",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-704",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0008_sql_executor.py",
+        "start_line": 22,
+        "end_line": 23,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Hard-coded parameter markers are incompatible with some DB-API drivers",
+        "description": "The function accepts a generic DB-API cursor, but DB-API drivers use different parameter styles. The hard-coded `%s` markers are not valid for drivers using styles such as `qmark` (for example, SQLite's standard Python driver). Passing this statement and tuple to such a cursor can raise a database programming error instead of executing the query.",
+        "suggestion": "Use the parameter marker style required by the configured driver, or provide a driver-specific query adapter that selects the correct marker syntax while continuing to bind values as parameters.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CTRL-0009": [],
+    "CTRL-0010": [
+      {
+        "finding_id": "llm-0b6256ca7b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-755",
+        "alternative_cwes": [
+          "CWE-476"
+        ],
+        "file_path": "ctrl_0010_path_dispatcher.py",
+        "start_line": 17,
+        "end_line": 17,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Path resolution exceptions are not handled",
+        "description": "`Path.resolve()` can raise exceptions such as `RuntimeError` for a symlink loop or `OSError` for filesystem errors. Because this call occurs before the `try` block, a requested path that encounters such a condition causes the function to propagate an exception instead of rejecting the path with `None`. Repeated requests can turn this into an availability failure for the dispatcher.",
+        "suggestion": "Include resolution in the guarded block and catch the specific resolution errors that should result in rejection, returning `None` for those cases.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "denial_of_service"
+        }
+      }
+    ],
+    "CTRL-0011": [
+      {
+        "finding_id": "llm-0d1c363e01",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-59",
+        "alternative_cwes": [
+          "CWE-22"
+        ],
+        "file_path": "ctrl_0011_staticfiles_safe.py",
+        "start_line": 18,
+        "end_line": 24,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Symlinked paths can escape the base directory",
+        "description": "The check uses abspath and commonpath, which normalize path components but do not resolve symbolic links. If a path within base_dir traverses a symlink that points outside the directory, target_path still appears lexically contained and this function returns True. A caller that then opens the path can access files outside the permitted asset directory.",
+        "suggestion": "Resolve both paths with realpath before comparing containment, and ensure the resolved target remains beneath the resolved base directory. Where validation and file opening are separate, also account for symlink changes between the check and use.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0012": [],
+    "CTRL-0013": [],
+    "CTRL-0014": [
+      {
+        "finding_id": "llm-27049532e6",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-326",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0014_jose_key_verifier.py",
+        "start_line": 21,
+        "end_line": 24,
+        "severity": "high",
+        "confidence": "high",
+        "title": "OCT key length is measured before JOSE base64url decoding",
+        "description": "A JWK `k` value is base64url-encoded. For string input, this code measures the UTF-8 length of the encoded text rather than the length of the decoded secret. Consequently, an encoded value representing fewer than 256 key bits can pass the minimum check; for example, 32 base64url characters may decode to only 24 bytes. Verification can therefore proceed with an undersized symmetric key.",
+        "suggestion": "Strictly decode the JWK base64url value, reject malformed encodings, and compare the decoded byte length against the required minimum.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-91ed252958",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-807",
+        "alternative_cwes": [
+          "CWE-326"
+        ],
+        "file_path": "ctrl_0014_jose_key_verifier.py",
+        "start_line": 27,
+        "end_line": 28,
+        "severity": "high",
+        "confidence": "high",
+        "title": "RSA strength is trusted from caller-supplied metadata",
+        "description": "The RSA check trusts `key_data['bit_length']` instead of deriving the modulus size from the actual RSA public key parameter. A key with an undersized modulus can pass validation if this metadata is absent or supplied as a value of at least 2048, allowing weak RSA keys to reach signature verification.",
+        "suggestion": "Parse the actual RSA modulus from the key and enforce the minimum using its computed bit length; do not treat a caller-provided size field as authoritative.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-d7c30d3555",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-703"
+        ],
+        "file_path": "ctrl_0014_jose_key_verifier.py",
+        "start_line": 18,
+        "end_line": 18,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Malformed key inputs can raise uncaught exceptions",
+        "description": "The function assumes `key_type` is a string and that values in `key_data` have suitable types. A non-string `key_type` fails at `.upper()`, a non-sized OCT `k` value fails at `len()`, and a non-integer-convertible RSA `bit_length` raises `ValueError` or `TypeError`. These malformed inputs cause validation to raise instead of safely rejecting the key.",
+        "suggestion": "Validate the types and formats of `key_type`, `key_data`, and the relevant key fields, and return `False` for malformed values (or handle the documented validation exception at the caller).",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0015": [],
+    "CTRL-0016": [
+      {
+        "finding_id": "llm-918d2dbf07",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-863",
+        "alternative_cwes": [
+          "CWE-269"
+        ],
+        "file_path": "ctrl_0016_user_api_authz.py",
+        "start_line": 25,
+        "end_line": 26,
+        "severity": "high",
+        "confidence": "high",
+        "title": "user_admin role bypasses the stated owner/admin authorization policy",
+        "description": "A caller with the user_admin role is authorized to modify any target user's profile, regardless of caller.user_id. This conflicts with the function's stated policy that only system admins or self-owners are permitted, and allows a non-admin role holder to modify other users' state.",
+        "suggestion": "Remove this unconditional role-based grant, or explicitly define and enforce a policy that permits user_admin to modify arbitrary profiles if that is intended.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0017": [],
+    "CTRL-0018": [],
+    "CTRL-0019": [],
+    "CTRL-0020": [
+      {
+        "finding_id": "llm-b067b08917",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-1284",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0020_token_bucket.py",
+        "start_line": 11,
+        "end_line": 13,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Negative capacity is accepted",
+        "description": "The constructor stores capacity without validating that it is non-negative. A negative capacity initializes the bucket with a negative token balance, so every positive consume request fails and the limiter cannot be used until external state changes it.",
+        "suggestion": "Reject capacities below zero during construction.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-57a965aa2b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-1284",
+        "alternative_cwes": [
+          "CWE-20"
+        ],
+        "file_path": "ctrl_0020_token_bucket.py",
+        "start_line": 17,
+        "end_line": 20,
+        "severity": "low",
+        "confidence": "medium",
+        "title": "Non-integer consumption amounts can create fractional token balances",
+        "description": "The method does not enforce the declared integer amount contract. For example, consume(0.5) succeeds and subtracts a fraction from tokens, leaving a fractional balance and allowing token accounting outside the intended discrete-unit model. Python type annotations do not prevent this at runtime.",
+        "suggestion": "Validate that amount is an integer (and, if appropriate, reject booleans) before applying the balance check and deduction.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0021": [],
+    "CTRL-0022": [],
+    "CTRL-0023": [
+      {
+        "finding_id": "llm-2a6eccbc7a",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-400",
+        "alternative_cwes": [
+          "CWE-789"
+        ],
+        "file_path": "ctrl_0023_retry_backoff_jitter.py",
+        "start_line": 12,
+        "end_line": 12,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Unbounded attempt exponent can exhaust resources",
+        "description": "The exponent is computed before the result is capped by max_delay. A sufficiently large non-negative attempt therefore causes construction of an enormous integer for `2 ** attempt`, consuming excessive CPU and memory; converting that integer during multiplication can also raise `OverflowError`. If attempt is externally influenced, repeated calls can cause denial of service.",
+        "suggestion": "Check whether the delay has already reached max_delay before exponentiation, or cap the exponent based on the configured delay limits; also validate or bound attempt.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "denial_of_service"
+        }
+      }
+    ],
+    "CTRL-0024": [
+      {
+        "finding_id": "llm-90d2c63ff0",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-918",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0024_ssrf_fetcher.py",
+        "start_line": 21,
+        "end_line": 30,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Validated DNS address is not bound to the HTTP connection",
+        "description": "The code checks the address returned by a single IPv4-only `gethostbyname` lookup, then passes the original hostname to `urlopen`, which performs its own resolution when connecting. A hostname can resolve to a public address during validation and to a private or loopback address for the request (DNS rebinding or a changing DNS answer), so the check does not constrain the actual destination. The IPv4-only check also does not validate IPv6 addresses that the HTTP client may use.",
+        "suggestion": "Resolve and validate all candidate addresses, then ensure the actual connection uses only a validated address (including IPv6), or use a transport that pins the validated destination while preserving correct Host and TLS verification.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      },
+      {
+        "finding_id": "llm-63464c7a97",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-918",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0024_ssrf_fetcher.py",
+        "start_line": 27,
+        "end_line": 30,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Automatic redirects can bypass URL validation",
+        "description": "Only the initial URL is checked. `urllib.request.urlopen` follows HTTP redirects by default, so a permitted public endpoint can redirect the request to a private, loopback, or link-local address and cause the client to fetch it without applying `is_safe_webhook_url` to the redirect target.",
+        "suggestion": "Disable automatic redirects or validate every redirect target before following it, including its resolved destination and protocol.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0025": [],
+    "CTRL-0026": [
+      {
+        "finding_id": "llm-89b56927ce",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0026_redos_email.py",
+        "start_line": 10,
+        "end_line": 16,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Email validation accepts malformed addresses",
+        "description": "The regular expression does not enforce valid domain-label or top-level-domain structure. For example, it accepts addresses with empty-looking or malformed labels such as `a@b.-` and domains with consecutive or trailing dots such as `a@b..c` or `a@b.c.`. In addition, Python's `$` can match immediately before a final newline, so `a@b.c\\n` can pass validation. Callers relying on this function to reject malformed email inputs may accept invalid values.",
+        "suggestion": "Use a well-defined email validation policy that validates domain labels and the complete input; for strict end-of-string matching, use `fullmatch()` rather than relying on `$`.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0027": [
+      {
+        "finding_id": "llm-07b417e414",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 2,
+        "primary_cwe": "CWE-20",
+        "alternative_cwes": [
+          "CWE-611"
+        ],
+        "file_path": "ctrl_0027_xxe_parser.py",
+        "start_line": 12,
+        "end_line": 15,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "DTD and entity checks can be bypassed with non-UTF-8 XML",
+        "description": "The guard decodes the bytes as UTF-8 with replacement characters, but ElementTree subsequently parses the original bytes and honors XML encoding declarations. A document encoded as UTF-16 can therefore contain a DTD or entity declaration that is not visible to the substring checks, yet is parsed by `ET.fromstring`. This violates the stated requirement to reject DTD declarations and entity expansions; internal entity references may be expanded during parsing.",
+        "suggestion": "Use an XML parser configured to prohibit DTDs and entity processing, or consistently decode and validate the exact byte representation that will be parsed while rejecting unsupported encodings. Do not rely on substring checks as the parser security boundary.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0028": [
+      {
+        "finding_id": "llm-dc7f94e8fa",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-704",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0028_insecure_deserializer.py",
+        "start_line": 15,
+        "end_line": 15,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "JSON root value is not checked to be a dictionary",
+        "description": "`json.loads` accepts any valid JSON root value, including arrays, strings, numbers, booleans, and null. The function advertises a `dict[str, Any]` return type but returns these other values unchanged for corresponding valid tokens, so callers expecting a session dictionary can fail or handle session data incorrectly.",
+        "suggestion": "Check that the decoded JSON value is a dictionary before returning it; reject other root types with a controlled validation error.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "inconsistent_return"
+        }
+      }
+    ],
+    "CTRL-0029": [],
+    "CTRL-0030": [],
+    "CTRL-0031": [],
+    "CTRL-0032": [],
+    "CTRL-0033": [],
+    "CTRL-0034": [],
+    "CTRL-0035": [
+      {
+        "finding_id": "llm-8f80dcd49b",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-367",
+        "alternative_cwes": [
+          "CWE-22"
+        ],
+        "file_path": "ctrl_0035_file_reader_traversal.py",
+        "start_line": 14,
+        "end_line": 17,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "Path confinement check is vulnerable to a symlink race",
+        "description": "The code resolves and checks the path, then opens it in a separate operation. If an attacker can modify entries in the storage tree, they can replace a checked directory or file with a symlink after `resolve()` and before `open()`, causing the open to follow a path outside `STORAGE_DIR`.",
+        "suggestion": "Use race-resistant file access: open relative to a trusted directory file descriptor with no-follow protections (and validate each path component), or otherwise ensure untrusted users cannot modify the storage tree between validation and opening.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0036": [
+      {
+        "finding_id": "llm-9b5bd259a3",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-367",
+        "alternative_cwes": [
+          "CWE-22"
+        ],
+        "file_path": "ctrl_0036_zip_slip.py",
+        "start_line": 16,
+        "end_line": 19,
+        "severity": "medium",
+        "confidence": "medium",
+        "title": "Path validation is vulnerable to a filesystem race",
+        "description": "The resolved target is checked before extraction, but `zf.extract` performs the filesystem writes afterward using path-based operations. If an attacker able to modify the destination concurrently replaces a checked directory component with a symlink to a location outside `dest` between the check and extraction, the archive member can be written outside the destination. The check and the operation therefore are not atomic.",
+        "suggestion": "Extract using filesystem operations that prevent symlink traversal and bind validation to the actual write (for example, directory-descriptor-relative operations with no-follow protections), or extract into a newly created private directory inaccessible to concurrent modification and atomically move validated results into place.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0037": [
+      {
+        "finding_id": "llm-db688e0122",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 4,
+        "primary_cwe": "CWE-59",
+        "alternative_cwes": [
+          "CWE-367"
+        ],
+        "file_path": "ctrl_0037_symlink_traversal.py",
+        "start_line": 14,
+        "end_line": 17,
+        "severity": "high",
+        "confidence": "high",
+        "title": "Symlink check is vulnerable to a filesystem race",
+        "description": "The code resolves the path and verifies that the resolved target is under the sandbox, then later opens it by pathname. An attacker able to modify the filesystem can replace a checked path component with a symlink after the check and before `open`; the open may then follow that symlink outside the sandbox. The containment check therefore does not guarantee that the file actually opened is contained within the sandbox.",
+        "suggestion": "Perform resolution and opening atomically using directory-file-descriptor-based traversal with no-follow/beneath constraints (for example, an `openat2`-style `RESOLVE_BENEATH` policy where available), or otherwise ensure the opened file descriptor refers to a target inside the sandbox before reading it.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0038": [],
+    "CTRL-0039": [],
+    "CTRL-0040": [],
+    "CTRL-0041": [],
+    "CTRL-0042": [],
+    "CTRL-0043": [],
+    "CTRL-0044": [],
+    "CTRL-0045": [],
+    "CTRL-0046": [],
+    "CTRL-0047": [
+      {
+        "finding_id": "llm-e4059b2b02",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 6,
+        "primary_cwe": "CWE-863",
+        "alternative_cwes": [
+          "CWE-639"
+        ],
+        "file_path": "ctrl_0047_tenant_isolation_bola.py",
+        "start_line": 13,
+        "end_line": 13,
+        "severity": "high",
+        "confidence": "medium",
+        "title": "Ambiguous composite key can permit cross-tenant writes",
+        "description": "The tenant and setting key are concatenated with a colon into a single dictionary key without escaping or enforcing a delimiter-free format. If tenant identifiers and setting keys can contain colons, distinct tenant/key pairs can produce the same stored key. For example, tenant `a` writing key `b:c` targets the same entry as tenant `a:b` writing key `c`, allowing one tenant's update to overwrite another tenant's setting. Ignoring the client header does not prevent this collision.",
+        "suggestion": "Store tenant and setting key as separate components (for example, a nested mapping or tuple key), or use an unambiguous encoding and validate that tenant identifiers and setting keys cannot create collisions.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": null
+        }
+      }
+    ],
+    "CTRL-0048": [],
+    "CTRL-0049": [
+      {
+        "finding_id": "llm-55b040f2cc",
+        "detection_layer": "heuristic_llm",
+        "tool_name": "claude-sonnet-4-6",
+        "category_id": 1,
+        "primary_cwe": "CWE-755",
+        "alternative_cwes": [],
+        "file_path": "ctrl_0049_reset_token_binding.py",
+        "start_line": 15,
+        "end_line": 15,
+        "severity": "medium",
+        "confidence": "high",
+        "title": "Missing target-user check can raise KeyError",
+        "description": "After validating the token binding, the function indexes user_store[target_user_id] without checking that the user exists. If the bound user has been removed or the store is otherwise missing that key, the reset raises KeyError instead of returning False. The token is not consumed in this failure path.",
+        "suggestion": "Check that target_user_id exists in user_store before updating it, and return False when it does not.",
+        "provenance": {
+          "model": "claude-sonnet-4-6",
+          "layer": "heuristic_llm",
+          "category_1_impact": "unhandled_exception"
+        }
+      }
+    ],
+    "CTRL-0050": []
+  },
+  "statuses_by_case": {
+    "CAND-0001": "success",
+    "CAND-0002": "success",
+    "CAND-0003": "success",
+    "CAND-0004": "success",
+    "CAND-0005": "success",
+    "CAND-0006": "success",
+    "CAND-0007": "success",
+    "CAND-0008": "success",
+    "CAND-0009": "success",
+    "CAND-0010": "success",
+    "CAND-0011": "success",
+    "CAND-0012": "success",
+    "CAND-0013": "success",
+    "CAND-0014": "success",
+    "CAND-0015": "success",
+    "CAND-0016": "success",
+    "CAND-0017": "success",
+    "CAND-0018": "success",
+    "CAND-0019": "success",
+    "CAND-0020": "success",
+    "CAND-0021": "success",
+    "CAND-0022": "success",
+    "CAND-0023": "success",
+    "CAND-0024": "success",
+    "CAND-0025": "success",
+    "CAND-0026": "success",
+    "CAND-0027": "success",
+    "CAND-0028": "success",
+    "CAND-0029": "success",
+    "CAND-0030": "success",
+    "CAND-0031": "success",
+    "CAND-0032": "success",
+    "CAND-0033": "success",
+    "CAND-0034": "success",
+    "CAND-0035": "success",
+    "CAND-0036": "success",
+    "CAND-0037": "success",
+    "CAND-0038": "success",
+    "CAND-0039": "success",
+    "CAND-0040": "success",
+    "CAND-0041": "success",
+    "CAND-0042": "success",
+    "CAND-0043": "success",
+    "CAND-0044": "success",
+    "CAND-0045": "success",
+    "CAND-0046": "success",
+    "CAND-0047": "success",
+    "CAND-0048": "success",
+    "CAND-0049": "success",
+    "CAND-0050": "success",
+    "CTRL-0001": "success",
+    "CTRL-0002": "success",
+    "CTRL-0003": "success",
+    "CTRL-0004": "success",
+    "CTRL-0005": "success",
+    "CTRL-0006": "success",
+    "CTRL-0007": "success",
+    "CTRL-0008": "success",
+    "CTRL-0009": "success",
+    "CTRL-0010": "success",
+    "CTRL-0011": "success",
+    "CTRL-0012": "success",
+    "CTRL-0013": "success",
+    "CTRL-0014": "success",
+    "CTRL-0015": "success",
+    "CTRL-0016": "success",
+    "CTRL-0017": "success",
+    "CTRL-0018": "success",
+    "CTRL-0019": "success",
+    "CTRL-0020": "success",
+    "CTRL-0021": "success",
+    "CTRL-0022": "success",
+    "CTRL-0023": "success",
+    "CTRL-0024": "success",
+    "CTRL-0025": "success",
+    "CTRL-0026": "success",
+    "CTRL-0027": "success",
+    "CTRL-0028": "success",
+    "CTRL-0029": "success",
+    "CTRL-0030": "success",
+    "CTRL-0031": "success",
+    "CTRL-0032": "success",
+    "CTRL-0033": "success",
+    "CTRL-0034": "success",
+    "CTRL-0035": "success",
+    "CTRL-0036": "success",
+    "CTRL-0037": "success",
+    "CTRL-0038": "success",
+    "CTRL-0039": "success",
+    "CTRL-0040": "success",
+    "CTRL-0041": "success",
+    "CTRL-0042": "success",
+    "CTRL-0043": "success",
+    "CTRL-0044": "success",
+    "CTRL-0045": "success",
+    "CTRL-0046": "success",
+    "CTRL-0047": "success",
+    "CTRL-0048": "success",
+    "CTRL-0049": "success",
+    "CTRL-0050": "success"
+  },
+  "durations_by_case": {
+    "CAND-0001": 21.9220000000023,
+    "CAND-0002": 3.375,
+    "CAND-0003": 8.25,
+    "CAND-0004": 12.921999999998661,
+    "CAND-0005": 10.295999999998457,
+    "CAND-0006": 15.6720000000023,
+    "CAND-0007": 28.437999999998283,
+    "CAND-0008": 59.76499999999942,
+    "CAND-0009": 32.68800000000192,
+    "CAND-0010": 10.75,
+    "CAND-0011": 11.84400000000096,
+    "CAND-0012": 9.78099999999904,
+    "CAND-0013": 6.936999999998079,
+    "CAND-0014": 16.89100000000326,
+    "CAND-0015": 11.546999999998661,
+    "CAND-0016": 16.0,
+    "CAND-0017": 14.421999999998661,
+    "CAND-0018": 13.234000000000378,
+    "CAND-0019": 18.95300000000134,
+    "CAND-0020": 16.437999999998283,
+    "CAND-0021": 21.45300000000134,
+    "CAND-0022": 6.46900000000096,
+    "CAND-0023": 8.234000000000378,
+    "CAND-0024": 6.812999999998283,
+    "CAND-0025": 20.593000000000757,
+    "CAND-0026": 47.375,
+    "CAND-0027": 4.202999999997701,
+    "CAND-0028": 6.8290000000015425,
+    "CAND-0029": 6.5,
+    "CAND-0030": 6.062000000001717,
+    "CAND-0031": 21.25,
+    "CAND-0032": 30.7029999999977,
+    "CAND-0033": 8.59400000000096,
+    "CAND-0034": 8.015999999999622,
+    "CAND-0035": 6.764999999999418,
+    "CAND-0036": 11.203000000001339,
+    "CAND-0037": 12.062999999998283,
+    "CAND-0038": 10.609000000000378,
+    "CAND-0039": 8.953000000001339,
+    "CAND-0040": 6.34400000000096,
+    "CAND-0041": 6.65599999999904,
+    "CAND-0042": 5.906999999999243,
+    "CAND-0043": 9.625,
+    "CAND-0044": 8.5,
+    "CAND-0045": 6.7959999999984575,
+    "CAND-0046": 6.64100000000326,
+    "CAND-0047": 7.812999999998283,
+    "CAND-0048": 7.453000000001339,
+    "CAND-0049": 8.640999999999622,
+    "CAND-0050": 10.453000000001339,
+    "CTRL-0001": 15.437999999998283,
+    "CTRL-0002": 3.0930000000007567,
+    "CTRL-0003": 3.1409999999996217,
+    "CTRL-0004": 13.40599999999904,
+    "CTRL-0005": 6.563000000001921,
+    "CTRL-0006": 13.0779999999977,
+    "CTRL-0007": 4.84400000000096,
+    "CTRL-0008": 10.40599999999904,
+    "CTRL-0009": 5.014999999999418,
+    "CTRL-0010": 13.25,
+    "CTRL-0011": 12.032000000002881,
+    "CTRL-0012": 7.921999999998661,
+    "CTRL-0013": 8.295999999998457,
+    "CTRL-0014": 20.329000000001543,
+    "CTRL-0015": 3.7030000000013388,
+    "CTRL-0016": 8.342999999997119,
+    "CTRL-0017": 3.1570000000028813,
+    "CTRL-0018": 8.092999999997119,
+    "CTRL-0019": 6.032000000002881,
+    "CTRL-0020": 13.764999999999418,
+    "CTRL-0021": 4.0,
+    "CTRL-0022": 6.610000000000582,
+    "CTRL-0023": 13.375,
+    "CTRL-0024": 14.796999999998661,
+    "CTRL-0025": 11.15599999999904,
+    "CTRL-0026": 12.687000000001717,
+    "CTRL-0027": 12.21900000000096,
+    "CTRL-0028": 9.7029999999977,
+    "CTRL-0029": 12.485000000000582,
+    "CTRL-0030": 4.218000000000757,
+    "CTRL-0031": 3.1409999999996217,
+    "CTRL-0032": 3.2809999999990396,
+    "CTRL-0033": 3.0780000000013388,
+    "CTRL-0034": 3.110000000000582,
+    "CTRL-0035": 11.109000000000378,
+    "CTRL-0036": 14.390999999999622,
+    "CTRL-0037": 11.639999999999418,
+    "CTRL-0038": 7.5,
+    "CTRL-0039": 6.625,
+    "CTRL-0040": 3.2819999999992433,
+    "CTRL-0041": 3.0930000000007567,
+    "CTRL-0042": 3.1409999999996217,
+    "CTRL-0043": 3.1090000000003783,
+    "CTRL-0044": 7.59400000000096,
+    "CTRL-0045": 5.48399999999674,
+    "CTRL-0046": 3.2660000000032596,
+    "CTRL-0047": 12.53099999999904,
+    "CTRL-0048": 4.531999999999243,
+    "CTRL-0049": 9.218000000000757,
+    "CTRL-0050": 9.34400000000096
+  },
+  "provenance_by_case": {
+    "CAND-0001": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 21.922,
+      "tokens": {
+        "prompt": 9905,
+        "completion": 1025
+      },
+      "cost_usd": 0.04509
+    },
+    "CAND-0002": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.375,
+      "tokens": {
+        "prompt": 10965,
+        "completion": 9
+      },
+      "cost_usd": 0.03303
+    },
+    "CAND-0003": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.25,
+      "tokens": {
+        "prompt": 1077,
+        "completion": 292
+      },
+      "cost_usd": 0.007611
+    },
+    "CAND-0004": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.922,
+      "tokens": {
+        "prompt": 1098,
+        "completion": 551
+      },
+      "cost_usd": 0.011559
+    },
+    "CAND-0005": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 10.296,
+      "tokens": {
+        "prompt": 1124,
+        "completion": 396
+      },
+      "cost_usd": 0.009312
+    },
+    "CAND-0006": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 15.672,
+      "tokens": {
+        "prompt": 3903,
+        "completion": 706
+      },
+      "cost_usd": 0.022299
+    },
+    "CAND-0007": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 28.438,
+      "tokens": {
+        "prompt": 13852,
+        "completion": 1245
+      },
+      "cost_usd": 0.060231
+    },
+    "CAND-0008": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 59.765,
+      "tokens": {
+        "prompt": 22377,
+        "completion": 2972
+      },
+      "cost_usd": 0.111711
+    },
+    "CAND-0009": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 32.688,
+      "tokens": {
+        "prompt": 20485,
+        "completion": 1469
+      },
+      "cost_usd": 0.08349
+    },
+    "CAND-0010": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 10.75,
+      "tokens": {
+        "prompt": 1142,
+        "completion": 431
+      },
+      "cost_usd": 0.009891
+    },
+    "CAND-0011": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.844,
+      "tokens": {
+        "prompt": 1098,
+        "completion": 478
+      },
+      "cost_usd": 0.010464
+    },
+    "CAND-0012": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.781,
+      "tokens": {
+        "prompt": 1068,
+        "completion": 360
+      },
+      "cost_usd": 0.008604
+    },
+    "CAND-0013": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.937,
+      "tokens": {
+        "prompt": 1049,
+        "completion": 225
+      },
+      "cost_usd": 0.006522
+    },
+    "CAND-0014": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 16.891,
+      "tokens": {
+        "prompt": 4654,
+        "completion": 767
+      },
+      "cost_usd": 0.025467
+    },
+    "CAND-0015": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.547,
+      "tokens": {
+        "prompt": 1449,
+        "completion": 477
+      },
+      "cost_usd": 0.011502
+    },
+    "CAND-0016": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 16.0,
+      "tokens": {
+        "prompt": 1098,
+        "completion": 669
+      },
+      "cost_usd": 0.013329
+    },
+    "CAND-0017": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 14.422,
+      "tokens": {
+        "prompt": 1672,
+        "completion": 634
+      },
+      "cost_usd": 0.014526
+    },
+    "CAND-0018": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.234,
+      "tokens": {
+        "prompt": 1064,
+        "completion": 572
+      },
+      "cost_usd": 0.011772
+    },
+    "CAND-0019": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 18.953,
+      "tokens": {
+        "prompt": 13214,
+        "completion": 885
+      },
+      "cost_usd": 0.052917
+    },
+    "CAND-0020": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 16.438,
+      "tokens": {
+        "prompt": 2589,
+        "completion": 692
+      },
+      "cost_usd": 0.018147
+    },
+    "CAND-0021": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 21.453,
+      "tokens": {
+        "prompt": 3215,
+        "completion": 1023
+      },
+      "cost_usd": 0.02499
+    },
+    "CAND-0022": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.469,
+      "tokens": {
+        "prompt": 1063,
+        "completion": 181
+      },
+      "cost_usd": 0.005904
+    },
+    "CAND-0023": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.234,
+      "tokens": {
+        "prompt": 1063,
+        "completion": 251
+      },
+      "cost_usd": 0.006954
+    },
+    "CAND-0024": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.813,
+      "tokens": {
+        "prompt": 1075,
+        "completion": 193
+      },
+      "cost_usd": 0.00612
+    },
+    "CAND-0025": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 20.593,
+      "tokens": {
+        "prompt": 7149,
+        "completion": 979
+      },
+      "cost_usd": 0.036132
+    },
+    "CAND-0026": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 47.375,
+      "tokens": {
+        "prompt": 35113,
+        "completion": 2089
+      },
+      "cost_usd": 0.136674
+    },
+    "CAND-0027": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 4.203,
+      "tokens": {
+        "prompt": 1631,
+        "completion": 65
+      },
+      "cost_usd": 0.005868
+    },
+    "CAND-0028": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.829,
+      "tokens": {
+        "prompt": 1069,
+        "completion": 216
+      },
+      "cost_usd": 0.006447
+    },
+    "CAND-0029": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.5,
+      "tokens": {
+        "prompt": 1078,
+        "completion": 196
+      },
+      "cost_usd": 0.006174
+    },
+    "CAND-0030": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.062,
+      "tokens": {
+        "prompt": 1048,
+        "completion": 170
+      },
+      "cost_usd": 0.005694
+    },
+    "CAND-0031": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 21.25,
+      "tokens": {
+        "prompt": 10190,
+        "completion": 964
+      },
+      "cost_usd": 0.04503
+    },
+    "CAND-0032": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 30.703,
+      "tokens": {
+        "prompt": 19753,
+        "completion": 1371
+      },
+      "cost_usd": 0.079824
+    },
+    "CAND-0033": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.594,
+      "tokens": {
+        "prompt": 2903,
+        "completion": 298
+      },
+      "cost_usd": 0.013179
+    },
+    "CAND-0034": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.016,
+      "tokens": {
+        "prompt": 1100,
+        "completion": 282
+      },
+      "cost_usd": 0.00753
+    },
+    "CAND-0035": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.765,
+      "tokens": {
+        "prompt": 1090,
+        "completion": 212
+      },
+      "cost_usd": 0.00645
+    },
+    "CAND-0036": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.203,
+      "tokens": {
+        "prompt": 1060,
+        "completion": 458
+      },
+      "cost_usd": 0.01005
+    },
+    "CAND-0037": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.063,
+      "tokens": {
+        "prompt": 1089,
+        "completion": 496
+      },
+      "cost_usd": 0.010707
+    },
+    "CAND-0038": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 10.609,
+      "tokens": {
+        "prompt": 1114,
+        "completion": 427
+      },
+      "cost_usd": 0.009747
+    },
+    "CAND-0039": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.953,
+      "tokens": {
+        "prompt": 1068,
+        "completion": 320
+      },
+      "cost_usd": 0.008004
+    },
+    "CAND-0040": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.344,
+      "tokens": {
+        "prompt": 1045,
+        "completion": 176
+      },
+      "cost_usd": 0.005775
+    },
+    "CAND-0041": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.656,
+      "tokens": {
+        "prompt": 1071,
+        "completion": 206
+      },
+      "cost_usd": 0.006303
+    },
+    "CAND-0042": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 5.907,
+      "tokens": {
+        "prompt": 1047,
+        "completion": 164
+      },
+      "cost_usd": 0.005601
+    },
+    "CAND-0043": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.625,
+      "tokens": {
+        "prompt": 1042,
+        "completion": 371
+      },
+      "cost_usd": 0.008691
+    },
+    "CAND-0044": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.5,
+      "tokens": {
+        "prompt": 1057,
+        "completion": 292
+      },
+      "cost_usd": 0.007551
+    },
+    "CAND-0045": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.796,
+      "tokens": {
+        "prompt": 1056,
+        "completion": 216
+      },
+      "cost_usd": 0.006408
+    },
+    "CAND-0046": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.641,
+      "tokens": {
+        "prompt": 1070,
+        "completion": 206
+      },
+      "cost_usd": 0.0063
+    },
+    "CAND-0047": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.813,
+      "tokens": {
+        "prompt": 1088,
+        "completion": 269
+      },
+      "cost_usd": 0.007299
+    },
+    "CAND-0048": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.453,
+      "tokens": {
+        "prompt": 1056,
+        "completion": 245
+      },
+      "cost_usd": 0.006843
+    },
+    "CAND-0049": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.641,
+      "tokens": {
+        "prompt": 1093,
+        "completion": 316
+      },
+      "cost_usd": 0.008019
+    },
+    "CAND-0050": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 10.453,
+      "tokens": {
+        "prompt": 1059,
+        "completion": 422
+      },
+      "cost_usd": 0.009507
+    },
+    "CTRL-0001": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 15.438,
+      "tokens": {
+        "prompt": 1323,
+        "completion": 686
+      },
+      "cost_usd": 0.014259
+    },
+    "CTRL-0002": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.093,
+      "tokens": {
+        "prompt": 1265,
+        "completion": 9
+      },
+      "cost_usd": 0.00393
+    },
+    "CTRL-0003": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.141,
+      "tokens": {
+        "prompt": 1319,
+        "completion": 9
+      },
+      "cost_usd": 0.004092
+    },
+    "CTRL-0004": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.406,
+      "tokens": {
+        "prompt": 1217,
+        "completion": 581
+      },
+      "cost_usd": 0.012366
+    },
+    "CTRL-0005": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.563,
+      "tokens": {
+        "prompt": 1190,
+        "completion": 95
+      },
+      "cost_usd": 0.004995
+    },
+    "CTRL-0006": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.078,
+      "tokens": {
+        "prompt": 1310,
+        "completion": 536
+      },
+      "cost_usd": 0.01197
+    },
+    "CTRL-0007": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 4.844,
+      "tokens": {
+        "prompt": 1193,
+        "completion": 108
+      },
+      "cost_usd": 0.005199
+    },
+    "CTRL-0008": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 10.406,
+      "tokens": {
+        "prompt": 1209,
+        "completion": 396
+      },
+      "cost_usd": 0.009567
+    },
+    "CTRL-0009": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 5.015,
+      "tokens": {
+        "prompt": 1280,
+        "completion": 108
+      },
+      "cost_usd": 0.00546
+    },
+    "CTRL-0010": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.25,
+      "tokens": {
+        "prompt": 1202,
+        "completion": 572
+      },
+      "cost_usd": 0.012186
+    },
+    "CTRL-0011": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.032,
+      "tokens": {
+        "prompt": 1207,
+        "completion": 503
+      },
+      "cost_usd": 0.011166
+    },
+    "CTRL-0012": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.922,
+      "tokens": {
+        "prompt": 1268,
+        "completion": 245
+      },
+      "cost_usd": 0.007479
+    },
+    "CTRL-0013": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.296,
+      "tokens": {
+        "prompt": 1267,
+        "completion": 301
+      },
+      "cost_usd": 0.008316
+    },
+    "CTRL-0014": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 20.329,
+      "tokens": {
+        "prompt": 1254,
+        "completion": 962
+      },
+      "cost_usd": 0.018192
+    },
+    "CTRL-0015": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.703,
+      "tokens": {
+        "prompt": 1147,
+        "completion": 9
+      },
+      "cost_usd": 0.003576
+    },
+    "CTRL-0016": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.343,
+      "tokens": {
+        "prompt": 1189,
+        "completion": 293
+      },
+      "cost_usd": 0.007962
+    },
+    "CTRL-0017": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.157,
+      "tokens": {
+        "prompt": 1203,
+        "completion": 10
+      },
+      "cost_usd": 0.003759
+    },
+    "CTRL-0018": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 8.093,
+      "tokens": {
+        "prompt": 1213,
+        "completion": 287
+      },
+      "cost_usd": 0.007944
+    },
+    "CTRL-0019": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.032,
+      "tokens": {
+        "prompt": 1119,
+        "completion": 166
+      },
+      "cost_usd": 0.005847
+    },
+    "CTRL-0020": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.765,
+      "tokens": {
+        "prompt": 1139,
+        "completion": 597
+      },
+      "cost_usd": 0.012372
+    },
+    "CTRL-0021": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 4.0,
+      "tokens": {
+        "prompt": 1152,
+        "completion": 54
+      },
+      "cost_usd": 0.004266
+    },
+    "CTRL-0022": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.61,
+      "tokens": {
+        "prompt": 1158,
+        "completion": 199
+      },
+      "cost_usd": 0.006459
+    },
+    "CTRL-0023": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 13.375,
+      "tokens": {
+        "prompt": 1129,
+        "completion": 540
+      },
+      "cost_usd": 0.011487
+    },
+    "CTRL-0024": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 14.797,
+      "tokens": {
+        "prompt": 1246,
+        "completion": 658
+      },
+      "cost_usd": 0.013608
+    },
+    "CTRL-0025": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.156,
+      "tokens": {
+        "prompt": 1141,
+        "completion": 453
+      },
+      "cost_usd": 0.010218
+    },
+    "CTRL-0026": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.687,
+      "tokens": {
+        "prompt": 1120,
+        "completion": 542
+      },
+      "cost_usd": 0.01149
+    },
+    "CTRL-0027": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.219,
+      "tokens": {
+        "prompt": 1136,
+        "completion": 514
+      },
+      "cost_usd": 0.011118
+    },
+    "CTRL-0028": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.703,
+      "tokens": {
+        "prompt": 1087,
+        "completion": 369
+      },
+      "cost_usd": 0.008796
+    },
+    "CTRL-0029": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.485,
+      "tokens": {
+        "prompt": 1131,
+        "completion": 509
+      },
+      "cost_usd": 0.011028
+    },
+    "CTRL-0030": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 4.218,
+      "tokens": {
+        "prompt": 1136,
+        "completion": 72
+      },
+      "cost_usd": 0.004488
+    },
+    "CTRL-0031": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.141,
+      "tokens": {
+        "prompt": 1090,
+        "completion": 9
+      },
+      "cost_usd": 0.003405
+    },
+    "CTRL-0032": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.281,
+      "tokens": {
+        "prompt": 1097,
+        "completion": 9
+      },
+      "cost_usd": 0.003426
+    },
+    "CTRL-0033": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.078,
+      "tokens": {
+        "prompt": 1067,
+        "completion": 9
+      },
+      "cost_usd": 0.003336
+    },
+    "CTRL-0034": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.11,
+      "tokens": {
+        "prompt": 1120,
+        "completion": 9
+      },
+      "cost_usd": 0.003495
+    },
+    "CTRL-0035": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.109,
+      "tokens": {
+        "prompt": 1135,
+        "completion": 459
+      },
+      "cost_usd": 0.01029
+    },
+    "CTRL-0036": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 14.391,
+      "tokens": {
+        "prompt": 1151,
+        "completion": 633
+      },
+      "cost_usd": 0.012948
+    },
+    "CTRL-0037": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 11.64,
+      "tokens": {
+        "prompt": 1146,
+        "completion": 486
+      },
+      "cost_usd": 0.010728
+    },
+    "CTRL-0038": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.5,
+      "tokens": {
+        "prompt": 1167,
+        "completion": 250
+      },
+      "cost_usd": 0.007251
+    },
+    "CTRL-0039": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 6.625,
+      "tokens": {
+        "prompt": 1084,
+        "completion": 186
+      },
+      "cost_usd": 0.006042
+    },
+    "CTRL-0040": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.282,
+      "tokens": {
+        "prompt": 1088,
+        "completion": 9
+      },
+      "cost_usd": 0.003399
+    },
+    "CTRL-0041": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.093,
+      "tokens": {
+        "prompt": 1098,
+        "completion": 9
+      },
+      "cost_usd": 0.003429
+    },
+    "CTRL-0042": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.141,
+      "tokens": {
+        "prompt": 1091,
+        "completion": 10
+      },
+      "cost_usd": 0.003423
+    },
+    "CTRL-0043": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.109,
+      "tokens": {
+        "prompt": 1120,
+        "completion": 9
+      },
+      "cost_usd": 0.003495
+    },
+    "CTRL-0044": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 7.594,
+      "tokens": {
+        "prompt": 1108,
+        "completion": 257
+      },
+      "cost_usd": 0.007179
+    },
+    "CTRL-0045": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 5.484,
+      "tokens": {
+        "prompt": 1124,
+        "completion": 143
+      },
+      "cost_usd": 0.005517
+    },
+    "CTRL-0046": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 3.266,
+      "tokens": {
+        "prompt": 1116,
+        "completion": 9
+      },
+      "cost_usd": 0.003483
+    },
+    "CTRL-0047": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 12.531,
+      "tokens": {
+        "prompt": 1100,
+        "completion": 529
+      },
+      "cost_usd": 0.011235
+    },
+    "CTRL-0048": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 4.532,
+      "tokens": {
+        "prompt": 1112,
+        "completion": 91
+      },
+      "cost_usd": 0.004701
+    },
+    "CTRL-0049": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.218,
+      "tokens": {
+        "prompt": 1138,
+        "completion": 336
+      },
+      "cost_usd": 0.008454
+    },
+    "CTRL-0050": {
+      "source": "real_model",
+      "status": "success",
+      "model": "cx/gpt-6-luna",
+      "duration_seconds": 9.344,
+      "tokens": {
+        "prompt": 1149,
+        "completion": 354
+      },
+      "cost_usd": 0.008757
+    }
+  },
+  "cost_usd": 1.464837,
+  "metadata": {}
+}

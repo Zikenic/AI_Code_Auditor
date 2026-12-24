@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0022_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0022",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "fbf73a82ed48cc81ee5f9073b1507a2eca8493492788a623fd67482f471415fe",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0022_insecure_deserializer.py\",\"start_line\":14,\"end_line\":14,\"category_id\":2,\"primary_cwe\":\"CWE-502\",\"alternative_cwes\":[],\"severity\":\"critical\",\"confidence\":\"high\",\"title\":\"Unsafe deserialization of session token data\",\"description\":\"The function passes bytes derived directly from the caller-controlled token to `pickle.loads`. Pickle deserialization can execute attacker-controlled code while reconstructing objects, so a malicious token can cause arbitrary code execution in the process. Base64 decoding does not authenticate or make the payload safe.\",\"suggestion\":\"Do not use pickle for untrusted tokens. Use a non-executable serialization format such as JSON, validate the decoded structure and fields, and authenticate tokens with an appropriate signature or MAC before trusting their contents.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1256,
+  "completion_tokens": 242,
+  "cost_usd": 0.007398,
+  "duration_seconds": 7.484,
+  "completed_at": "2026-12-24T19:07:26.880082+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

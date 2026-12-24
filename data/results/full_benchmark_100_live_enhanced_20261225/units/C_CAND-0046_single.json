@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0046_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0046",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "399e9e5162bc6034dac82fbfc18b996e8024cfb4fc7a13c311381eeb72794d2e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0046_missing_admin_authz.py\",\n      \"start_line\": 11,\n      \"end_line\": 13,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-862\",\n      \"alternative_cwes\": [\"CWE-639\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Account deletion lacks authorization checks\",\n      \"description\": \"The function checks only whether acting_user is truthy. Any non-empty user dictionary can therefore delete any account by supplying its target_user_id; there is no role, ownership, or other permission check before db.pop mutates the account store.\",\n      \"suggestion\": \"Enforce authorization before deletion, such as verifying an administrator role or that the acting user is permitted to delete the target account. Deny the operation when the check fails.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1631,
+  "completion_tokens": 303,
+  "cost_usd": 0.009438,
+  "duration_seconds": 8.37,
+  "completed_at": "2026-12-24T18:49:09.745796+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

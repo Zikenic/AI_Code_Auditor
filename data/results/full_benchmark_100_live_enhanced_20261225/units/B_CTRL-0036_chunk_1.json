@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0036_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0036",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "cd5662b26ae306f0f5bcac81565340601bdad030e2c0e15d6afed35d3e538db2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0036_zip_slip.py\",\"start_line\":16,\"end_line\":19,\"category_id\":4,\"primary_cwe\":\"CWE-367\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"Path validation is vulnerable to a filesystem race\",\"description\":\"The resolved target is checked before extraction, but `zf.extract` performs the filesystem writes afterward using path-based operations. If an attacker able to modify the destination concurrently replaces a checked directory component with a symlink to a location outside `dest` between the check and extraction, the archive member can be written outside the destination. The check and the operation therefore are not atomic.\",\"suggestion\":\"Extract using filesystem operations that prevent symlink traversal and bind validation to the actual write (for example, directory-descriptor-relative operations with no-follow protections), or extract into a newly created private directory inaccessible to concurrent modification and atomically move validated results into place.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1151,
+  "completion_tokens": 633,
+  "cost_usd": 0.012948,
+  "duration_seconds": 14.368,
+  "completed_at": "2026-12-24T18:33:26.580846+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

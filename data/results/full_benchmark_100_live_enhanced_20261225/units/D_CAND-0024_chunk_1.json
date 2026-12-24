@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0024_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "057eef0cf06796ace128da8c5d9491c7d2296428541a79fbdac35b054a8966e8",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0024_order_by_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled sort column is interpolated into SQL\",\"description\":\"`sort_column` is inserted directly into the SQL statement and then executed. Because SQL identifiers generally cannot be safely bound as query parameters, an untrusted value can alter the `ORDER BY` clause or inject additional SQL, potentially exposing, modifying, or deleting database data depending on the SQLite configuration and supplied input.\",\"suggestion\":\"Map the requested sort key to a fixed allowlist of known column names, reject values outside that allowlist, and interpolate only the validated identifier. Bind parameters for any user-controlled values that are SQL values rather than identifiers.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1255,
+  "completion_tokens": 191,
+  "cost_usd": 0.00663,
+  "duration_seconds": 6.453,
+  "completed_at": "2026-12-24T19:07:50.824970+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

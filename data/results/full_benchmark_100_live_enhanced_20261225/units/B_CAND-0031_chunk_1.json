@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0031_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0031",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "df914ab89ac5175cdb4e5b8deb50e282ff25e4b979d4846e82a0daaf3e80d24d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"jupyterhub/apihandlers/users.py\",\"start_line\":573,\"end_line\":603,\"category_id\":1,\"primary_cwe\":\"CWE-476\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Deleting a server for a nonexistent user raises an unhandled exception\",\"description\":\"The delete handler does not check whether `find_user(user_name)` returned `None`. It later evaluates `user.spawners[server_name]` at line 603, causing an `AttributeError` instead of returning a controlled 404 for a request targeting an unknown user. This produces an internal-server-error response and may expose exception details through error handling.\",\"suggestion\":\"Check `user is None` immediately after `find_user` and raise `web.HTTPError(404)` before accessing its spawners.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"jupyterhub/apihandlers/users.py\",\"start_line\":181,\"end_line\":193,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"User creation does not validate that usernames is a list\",\"description\":\"The handler only checks that `usernames` is truthy, then iterates it as supplied. A JSON string is therefore treated as an iterable of characters, potentially creating one user per character; other iterable values such as dictionaries are also accepted and interpreted as username collections. The endpoint should reject values that are not the intended list-like input before processing them.\",\"suggestion\":\"Require `usernames` to be a list (and validate each element is a string) before iterating; return HTTP 400 for other types.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 10190,
+  "completion_tokens": 964,
+  "cost_usd": 0.04503,
+  "duration_seconds": 21.24,
+  "completed_at": "2026-12-24T18:25:05.583927+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

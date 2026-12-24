@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0022_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0022",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ddf00473c37b23fc4b068f7cdae480c20a1e3a7a21fb340ff4ac5b45eaadd60b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-59a7a07ee5\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The function base64-decodes its token argument and passes the resulting bytes directly to pickle.loads. Pickle deserialization can execute attacker-controlled code, and this function performs no validation or trust check before deserializing the data.\",\n      \"refined_title\": \"Unsafe deserialization of session token\",\n      \"refined_description\": \"An attacker who can supply token_str can provide a base64-encoded pickle payload that executes code when pickle.loads runs at line 14. Decode the token using a non-executable serialization format and validate the decoded data.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1761,
+  "completion_tokens": 232,
+  "cost_usd": 0.008763,
+  "duration_seconds": 7.422,
+  "completed_at": "2026-12-24T18:43:05.335360+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

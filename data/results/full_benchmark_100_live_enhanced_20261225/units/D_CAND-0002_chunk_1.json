@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0002_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0002",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "d4802eab59a4fd14759720475fa25d1db875eba56c3098b2587938fe8f38b47b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"fastapi/routing.py\",\"start_line\":501,\"end_line\":501,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"WebSocket routes drop the router's dependency override provider\",\"description\":\"The router stores its dependency_overrides_provider, and API routes pass that provider into dependency resolution. WebSocket route registration constructs APIWebSocketRoute without passing any provider, so WebSocket dependencies resolve without the router's configured overrides. Applications relying on overrides for substituted dependencies therefore get inconsistent behavior on WebSocket routes, and dependency overrides that supply or alter authentication dependencies will not take effect there.\",\"suggestion\":\"Pass self.dependency_overrides_provider through add_api_websocket_route to APIWebSocketRoute, and preserve the provider when including WebSocket routes.\",\"category_1_impact\":\"inconsistent_return\"},{\"file_path\":\"fastapi/routing.py\",\"start_line\":209,\"end_line\":209,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Synchronous WebSocket endpoints are awaited directly\",\"description\":\"Unlike HTTP endpoints, which are dispatched through run_in_threadpool when they are synchronous, WebSocket endpoints are always awaited directly. For a synchronous endpoint, dependant.call(**values) returns a non-awaitable value, so this raises TypeError instead of invoking the endpoint successfully. Any registered synchronous WebSocket endpoint consequently fails when called.\",\"suggestion\":\"Detect whether the WebSocket endpoint is a coroutine function and run synchronous endpoints in the thread pool, as run_endpoint_function does for HTTP routes.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 14700,
+  "completion_tokens": 751,
+  "cost_usd": 0.055365,
+  "duration_seconds": 16.593,
+  "completed_at": "2026-12-24T19:01:43.823034+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0030_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0030",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "07f12eb1c2d4bd1991d4425f0df8ed6a6a41328f9daab5f5e540773cb2d2c136",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"cand_0030_orm_raw_filter.py\",\"start_line\":11,\"end_line\":11,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted status value is interpolated into a raw SQL clause\",\"description\":\"The function inserts `status_value` directly into a raw WHERE clause inside SQL quotes. If the value is attacker-controlled, SQL metacharacters can alter the clause and potentially bypass the status filter or inject additional SQL, depending on the ORM and database behavior. No parameter binding or validation is present in this code.\",\"suggestion\":\"Use the query builder's parameterized raw-clause API (for example, a placeholder with `status_value` supplied separately) or a structured equality filter.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1603,
+  "completion_tokens": 251,
+  "cost_usd": 0.008574,
+  "duration_seconds": 7.669,
+  "completed_at": "2026-12-24T18:44:50.547174+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

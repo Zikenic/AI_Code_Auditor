@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0020_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0020",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5f9ba84ee73a870233ca48821a398b98b0c9aedeb49e3349b3086a3f8107b408",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"<unknown>\",\n      \"start_line\": 18,\n      \"end_line\": 35,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-400\",\n      \"alternative_cwes\": [\"CWE-1284\"],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Unbounded hash parameters allow excessive password-hash computation\",\n      \"description\": \"The method string is parsed into scrypt work factors without bounds, and the configured values are passed to hashlib.scrypt. The PBKDF2 path likewise accepts an arbitrary iteration count. check_password_hash passes the method embedded in the supplied stored hash to this function, so a crafted hash can request excessive CPU or memory work (or trigger an exception for invalid parameters) whenever that hash is checked. This can make password verification a denial-of-service vector if stored hashes are attacker-controlled or can be influenced by an untrusted user.\",\n      \"suggestion\": \"Validate parsed parameters against documented, reasonable limits before invoking either KDF, and handle invalid stored-hash parameters by returning False rather than allowing exceptions to propagate.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 2757,
+  "completion_tokens": 983,
+  "cost_usd": 0.023016,
+  "duration_seconds": 20.564,
+  "completed_at": "2026-12-24T18:42:29.318058+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

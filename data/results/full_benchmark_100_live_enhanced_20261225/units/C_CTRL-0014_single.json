@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0014_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0014",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "de6ea78076873ca5d0468820c9011af815dcd8e64f925dc8fa0fc1cbaab21fb3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0014_jose_key_verifier.py\",\n      \"start_line\": 21,\n      \"end_line\": 24,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-20\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"OCT key length is checked before decoding\",\n      \"description\": \"JOSE octet keys are represented by the base64url-encoded `k` member. This code measures the UTF-8 byte length of a string as though it were the decoded secret. Consequently, an encoded value representing fewer than 256 key bits can pass the minimum-length check; for example, a 32-character base64url value represents at most 24 decoded bytes, yet this code counts it as 32 bytes. A downstream verifier can therefore receive a symmetric key below the stated minimum.\",\n      \"suggestion\": \"Decode the JOSE base64url `k` value using strict validation, then measure the decoded key bytes. Reject malformed encodings and values of insufficient decoded length.\",\n      \"category_1_impact\": null\n    },\n    {\n      \"file_path\": \"ctrl_0014_jose_key_verifier.py\",\n      \"start_line\": 27,\n      \"end_line\": 28,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-20\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"RSA strength is accepted from caller-supplied metadata\",\n      \"description\": \"The function accepts any `bit_length` value at or above the threshold without deriving the size from the RSA public modulus. A caller can provide a weak or otherwise unrelated RSA key alongside a claimed `bit_length` of 2048 or greater, causing this validation to pass despite the actual key being too small. JOSE RSA key material is represented by parameters such as `n` and `e`, not a trusted `bit_length` claim.\",\n      \"suggestion\": \"Parse and validate the RSA modulus from the key material, derive its actual bit length, and enforce the minimum against that derived value. Reject malformed or missing required RSA parameters.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1846,
+  "completion_tokens": 869,
+  "cost_usd": 0.018573,
+  "duration_seconds": 18.515,
+  "completed_at": "2026-12-24T18:53:25.760785+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

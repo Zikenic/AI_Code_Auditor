@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0006_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0006",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6023a535865ef6e3577c4a33e4a3689958b031e10dc8a7a9c88827c5b52cd63e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":18,\"end_line\":22,\"category_id\":1,\"primary_cwe\":\"CWE- неправ\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Case-folded search index can misalign with original header\",\"description\":\"The code searches a lowercased copy of the header but uses the resulting index to slice the original string. Python lowercasing can change string length for some Unicode characters (for example, U+0130 lowercases to two code points). If such a character occurs before `boundary=`, the index in the lowercased string may not identify the marker in the original string, causing an incorrect extraction or a missing boundary.\",\"suggestion\":\"Restrict the header to the expected ASCII syntax before searching, or perform a case-insensitive search that preserves original-string indices.\",\"category_1_impact\":\"incorrect_computation\"},{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":18,\"end_line\":18,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Boundary marker is accepted without parameter-boundary checks\",\"description\":\"The substring search accepts `boundary=` wherever it occurs, including inside another parameter name or value (for example, `notboundary=abc`). The function then returns `abc` as the multipart boundary even though the header does not contain a distinct boundary parameter. Callers relying on this parser may process a malformed or unrelated content type as multipart.\",\"suggestion\":\"Parse semicolon-delimited parameters and require an exact, case-insensitive parameter name match before extracting its value.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":35,\"end_line\":36,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Unquoted boundary values are not terminated at whitespace or validated\",\"description\":\"The comment says an unquoted boundary ends at semicolon or whitespace, but the implementation splits only on semicolons. Thus a value such as `boundary=abc extra` is returned with an embedded space rather than rejected or parsed as `abc`. The function also accepts other characters outside the permitted multipart boundary syntax. This can make downstream delimiter matching inconsistent with the supplied header.\",\"suggestion\":\"Parse the value according to multipart boundary syntax: terminate at whitespace as appropriate and reject values containing disallowed characters, while retaining the existing length bound.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1915,
+  "completion_tokens": 844,
+  "cost_usd": 0.018405,
+  "duration_seconds": 18.263,
+  "completed_at": "2026-12-24T18:51:33.969695+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

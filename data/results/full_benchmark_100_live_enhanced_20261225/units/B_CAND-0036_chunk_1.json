@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0036_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0036",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6e8b41bd846e0dc9d9f5abf134b5fda697ae0f34db9f2f8522b2810911fdadc9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0036_zip_slip.py\",\"start_line\":11,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Archive extraction does not validate member paths\",\"description\":\"The function extracts every archive member directly into the caller-provided destination. A malicious archive can include member names that resolve outside that directory, allowing files to be written to unintended locations. The standard library applies some path sanitization, but the extraction call does not establish or enforce a destination-containment invariant for all archive entries and platform-specific path forms.\",\"suggestion\":\"Inspect each member before extraction, resolve its target path against the resolved destination, and reject entries whose resolved target is not contained within that destination. Also handle symlinks and other platform-specific path forms safely.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1060,
+  "completion_tokens": 458,
+  "cost_usd": 0.01005,
+  "duration_seconds": 11.187,
+  "completed_at": "2026-12-24T18:26:10.853620+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

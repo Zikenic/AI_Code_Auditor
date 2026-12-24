@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0037_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0037",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c9fef28a06d48c9aa6a6225d238821a2c8420aaf79c78f1090a71bbe3ed1f000",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0037_symlink_traversal.py\",\n      \"start_line\": 14,\n      \"end_line\": 17,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-367\",\n      \"alternative_cwes\": [\n        \"CWE-59\"\n      ],\n      \"severity\": \"medium\",\n      \"confidence\": \"medium\",\n      \"title\": \"Filesystem target can change between containment check and open\",\n      \"description\": \"The code resolves the path and verifies that the resolved target is inside the sandbox, then opens that pathname in a separate operation. If an attacker can modify the relevant filesystem entries, they can replace the checked target with a symlink (or alter a path component) after the check and before open follows the path, potentially causing the read to access a file outside the sandbox. The containment check therefore does not provide race-free protection.\",\n      \"suggestion\": \"Use race-resistant file access: open relative to a trusted sandbox directory descriptor with appropriate no-follow and beneath constraints, then verify the opened file descriptor's resolved location. Ensure untrusted users cannot modify sandbox directories or entries.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1714,
+  "completion_tokens": 490,
+  "cost_usd": 0.012492,
+  "duration_seconds": 11.862,
+  "completed_at": "2026-12-24T18:58:42.136300+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

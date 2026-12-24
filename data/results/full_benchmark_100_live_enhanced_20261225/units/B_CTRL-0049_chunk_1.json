@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0049_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0049",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e72129f0089acb24ad1c2f8b0708e5fdb0cb7921fda8b5e8cb49fd2e1fb2c102",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0049_reset_token_binding.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-755\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Missing target-user check can raise KeyError\",\"description\":\"After validating the token binding, the function indexes user_store[target_user_id] without checking that the user exists. If the bound user has been removed or the store is otherwise missing that key, the reset raises KeyError instead of returning False. The token is not consumed in this failure path.\",\"suggestion\":\"Check that target_user_id exists in user_store before updating it, and return False when it does not.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1138,
+  "completion_tokens": 336,
+  "cost_usd": 0.008454,
+  "duration_seconds": 9.177,
+  "completed_at": "2026-12-24T18:34:47.579579+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

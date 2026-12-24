@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0009_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0009",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "07a3977afd1c35a20ac94677fc01f952f532837c371c06501c2782f810efaa0b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-9cc283b341\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The Markup construction is in do_xmlattr. Before the result is marked safe, each key and value is passed through markupsafe.escape, and whitespace in keys is rejected. The construction therefore preserves the escaping performed for the generated attribute string.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-fde4aea089\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"random.choice is used by the template's random-item filter, not to generate secrets, tokens, or other cryptographic material. The code catches IndexError for an empty sequence and returns an Undefined value.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-0dda43aa49\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The flagged Markup-related use is part of the JSON-to-HTML-safe serialization path: do_tojson delegates to htmlsafe_json_dumps, rather than directly marking arbitrary input as safe. Its safety depends on that helper's escaping contract, which is the intended API used here.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-226c4a8ea8\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The direct Markup construction is do_mark_safe, whose documented purpose is explicitly to mark a value safe and disable automatic escaping. This is an intentional template feature rather than an accidental unsafe conversion; templates that invoke it are choosing to trust the value.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-47a0740500\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The assertions in do_truncate check that length can accommodate the end marker and that leeway is nonnegative. Removing assertions under optimized Python can remove these argument checks, but this finding alone does not establish a security flaw or a concrete reachable defect for valid filter arguments.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-0c95565524\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The flagged Markup use is the explicit safe-marking filter, do_mark_safe. It intentionally opts out of automatic escaping and is named and documented as such; it does not indicate an implicit trust of arbitrary input elsewhere in the code.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-9f9b9adc35\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The flagged Markup construction is part of do_tojson's JSON serialization path, which returns the result of htmlsafe_json_dumps. The filter is specifically intended to make serialized JSON safe for HTML and script contexts; this is not a direct Markup conversion of an unescaped input value.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 15713,
+  "completion_tokens": 1084,
+  "cost_usd": 0.063399,
+  "duration_seconds": 23.229,
+  "completed_at": "2026-12-24T18:39:05.787566+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

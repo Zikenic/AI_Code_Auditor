@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0048_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0048",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5e9a09d1f271e1b66dd9eed48fd66a19cb244bb068b611d3e641d6126610f531",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0048_mass_assignment.py\",\n      \"start_line\": 11,\n      \"end_line\": 11,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-915\",\n      \"alternative_cwes\": [\"CWE-862\"],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Unrestricted updates allow modification of protected user attributes\",\n      \"description\": \"The function copies every key from incoming_data into user_record without restricting which attributes may be changed. If the record contains security-sensitive fields, such as a role, permissions, or account status, a caller able to control incoming_data can overwrite them and potentially gain privileges or alter account access.\",\n      \"suggestion\": \"Allowlist profile fields that callers may update, and handle security-sensitive attributes through separate authorization-checked operations.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1615,
+  "completion_tokens": 363,
+  "cost_usd": 0.01029,
+  "duration_seconds": 9.605,
+  "completed_at": "2026-12-24T18:49:39.565741+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

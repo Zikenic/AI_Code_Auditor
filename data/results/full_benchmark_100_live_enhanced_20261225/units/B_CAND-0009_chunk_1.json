@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0009_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0009",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f9d8fa6204a0362c99deb36b9d8eb13fc79aaaf0b19af93f0eba437475f6338c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":292,\"end_line\":295,\"category_id\":2,\"primary_cwe\":\"CWE-79\",\"alternative_cwes\":[\"CWE-116\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unsafe characters in XML attribute names permit HTML injection\",\"description\":\"The filter rejects whitespace in attribute names but allows characters such as quotes, `>`, and `/`. Since keys are inserted directly into the generated markup, a key like `x\\\"><img/src=x/onerror=alert(1)` can terminate the intended attribute and introduce attacker-controlled markup when the result is rendered in an HTML context. Escaping the value does not protect the key.\",\"suggestion\":\"Validate attribute names against a restrictive allowlist or reject at least HTML/XML syntax characters that can break out of an attribute, including quotes, `<`, `>`, `/`, and `=`.\",\"category_1_impact\":null},{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":1058,\"end_line\":1059,\"category_id\":1,\"primary_cwe\":\"CWE-369\",\"alternative_cwes\":[\"CWE-476\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Zero slice count causes division by zero\",\"description\":\"`sync_do_slice` divides by `slices` before checking its value. Calling the filter with `slices=0` raises `ZeroDivisionError` during template rendering instead of handling the invalid count cleanly. Negative counts also produce an empty result without a clear validation failure.\",\"suggestion\":\"Validate that `slices` is greater than zero before calculating the slice sizes, and raise a clear filter argument error for invalid values.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 15155,
+  "completion_tokens": 884,
+  "cost_usd": 0.058725,
+  "duration_seconds": 19.275,
+  "completed_at": "2026-12-24T18:19:49.626054+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

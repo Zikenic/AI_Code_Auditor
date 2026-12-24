@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0039_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0039",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "cb47f91d389ab7beb39c72f75f1400d3067d63550b66f672264e7e96f8d5907c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0039_insecure_tempfile.py\",\"start_line\":11,\"end_line\":12,\"category_id\":4,\"primary_cwe\":\"CWE-377\",\"alternative_cwes\":[\"CWE-362\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Temporary filename is created with a race window\",\"description\":\"`tempfile.mktemp()` only returns a candidate path; it does not create or reserve the file. Between that call and `open()`, another local process can create the path or replace it with a symlink. The subsequent write-mode open may then overwrite or truncate an attacker-selected file accessible to the process, or write to an attacker-controlled file.\",\"suggestion\":\"Create and open the temporary file atomically with `tempfile.NamedTemporaryFile` or `tempfile.mkstemp`, then write through the returned handle. Avoid reopening an unreserved generated pathname.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1249,
+  "completion_tokens": 304,
+  "cost_usd": 0.008307,
+  "duration_seconds": 8.625,
+  "completed_at": "2026-12-24T19:11:34.002409+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

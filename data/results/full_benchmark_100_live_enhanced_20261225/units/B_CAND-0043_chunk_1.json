@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0043_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0043",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "41b07d338b32a488464d764acbfc424ccf9315a93d09179312d7692b44a5dd86",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0043_weak_hash_md5.py\",\n      \"start_line\": 11,\n      \"end_line\": 11,\n      \"category_id\": 5,\n      \"primary_cwe\": \"CWE-327\",\n      \"alternative_cwes\": [\"CWE-916\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"MD5 is unsuitable for password hashing\",\n      \"description\": \"The function stores or returns a fast, unsalted MD5 digest of the password. If these digests are exposed, attackers can test guesses at high speed and reuse precomputed hashes, making password recovery substantially easier. This undermines authentication based on the resulting password hashes.\",\n      \"suggestion\": \"Use a password-hashing function designed to resist offline guessing, such as Argon2id, scrypt, or bcrypt, with a unique salt per password and an appropriate work factor.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1042,
+  "completion_tokens": 371,
+  "cost_usd": 0.008691,
+  "duration_seconds": 9.61,
+  "completed_at": "2026-12-24T18:27:11.009598+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

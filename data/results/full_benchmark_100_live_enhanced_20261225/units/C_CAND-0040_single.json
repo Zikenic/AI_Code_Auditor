@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0040_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0040",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "73844ff1e4f7daa7882943379afb0c2db3b85c14800790dbe27ee46f3ed404bc",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-d72e2b78a0\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"Line 8 assigns a production-looking secret directly to a module-level constant, and get_signing_secret() returns that value. If this key is used to sign or verify JWTs, anyone who obtains the source can forge tokens accepted by the application.\",\n      \"refined_title\": \"Hardcoded JWT signing secret\",\n      \"refined_description\": \"A JWT secret is embedded in source code and returned directly for signing or verification. Source-code exposure can reveal the key and enable token forgery.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1727,
+  "completion_tokens": 218,
+  "cost_usd": 0.008451,
+  "duration_seconds": 6.964,
+  "completed_at": "2026-12-24T18:47:47.576369+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

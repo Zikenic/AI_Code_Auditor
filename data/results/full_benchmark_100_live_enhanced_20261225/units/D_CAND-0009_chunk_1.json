@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0009_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0009",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "08847601a5587c3245f58fefd45a3245dc01933b3d03cb3b8461ff35b28d4479",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":1058,\"end_line\":1058,\"category_id\":1,\"primary_cwe\":\"CWE-369\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"slice raises ZeroDivisionError when the slice count is zero\",\"description\":\"When `slices` is zero, the integer division used to calculate `items_per_slice` raises `ZeroDivisionError` before the filter can return an iterator. A template passing zero to `slice` therefore fails during rendering instead of handling the invalid count cleanly.\",\"suggestion\":\"Validate that `slices` is positive and raise a documented filter-argument error for zero or negative values.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"src/jinja2/filters.py\",\"start_line\":969,\"end_line\":978,\"category_id\":1,\"primary_cwe\":\"CWE-754\",\"alternative_cwes\":[\"CWE-703\"],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"do_int does not handle numeric overflow during conversion\",\"description\":\"`int(value)` can raise `OverflowError` for values such as positive or negative infinity. That exception is not caught by the first handler, so the fallback conversion is skipped; even if reached, `int(float(value))` can also raise `OverflowError`. Consequently, inputs that cannot be represented as an integer raise instead of returning the configured default as the filter's documented conversion-failure behavior suggests.\",\"suggestion\":\"Catch `OverflowError` in both conversion attempts, or handle it in the outer conversion failure path, and return `default`.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 18002,
+  "completion_tokens": 870,
+  "cost_usd": 0.067056,
+  "duration_seconds": 18.797,
+  "completed_at": "2026-12-24T19:04:09.645739+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

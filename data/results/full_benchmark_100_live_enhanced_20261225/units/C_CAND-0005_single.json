@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0005_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0005",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7ef1fb55ef6f97cd4507d16865f250bf57cc1b29f20a67ac784b7043691dbb66",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0005_bisect_boundary.py\",\n      \"start_line\": 11,\n      \"end_line\": 14,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-125\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Binary search can index past the end of the list\",\n      \"description\": \"The search initializes high to len(sorted_arr) but treats it as an inclusive bound with the condition low <= high. If the target is greater than every element, low advances to len(sorted_arr), the loop still runs, and sorted_arr[mid] raises IndexError. An empty list also enters the loop and attempts to read sorted_arr[0].\",\n      \"suggestion\": \"Use an inclusive upper bound of len(sorted_arr) - 1, or use an exclusive upper bound with a loop condition of low < high and adjust the search logic accordingly.\",\n      \"category_1_impact\": \"unhandled_exception\"\n    }\n  ]\n}",
+  "prompt_tokens": 1697,
+  "completion_tokens": 366,
+  "cost_usd": 0.010581,
+  "duration_seconds": 9.506,
+  "completed_at": "2026-12-24T18:37:04.091522+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

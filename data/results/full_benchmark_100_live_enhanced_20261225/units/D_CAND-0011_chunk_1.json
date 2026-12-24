@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0011_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0011",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "48a8b930a2db0822eb2e6a5aa07e9d0431437c42e672db59a12fb02536599a75",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0011_retry_backoff_jitter.py\",\"start_line\":12,\"end_line\":13,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Negative delay can be returned for invalid delay parameters\",\"description\":\"There is no validation that base_delay and max_delay are nonnegative. For example, a negative base_delay makes exp_delay negative; random.uniform(-exp_delay, 0) then returns a nonnegative value, but adding it to exp_delay can leave delay negative. A negative max_delay also makes min(...) return a negative result. Callers using the result as a sleep interval can fail or behave unexpectedly.\",\"suggestion\":\"Reject negative base_delay or max_delay, and ensure the returned delay is clamped to a nonnegative value.\",\"category_1_impact\":\"incorrect_computation\"},{\"file_path\":\"cand_0011_retry_backoff_jitter.py\",\"start_line\":11,\"end_line\":11,\"category_id\":1,\"primary_cwe\":\"CWE-755\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Large attempt values can raise OverflowError\",\"description\":\"For sufficiently large nonnegative attempt values, 2 ** attempt produces an integer too large to convert during multiplication by the float base_delay, raising OverflowError instead of returning a backoff interval. An unexpectedly high retry count can therefore make this function fail rather than cap the delay at max_delay.\",\"suggestion\":\"Short-circuit to max_delay once the exponent would exceed the cap, and validate attempt and delay parameters before calculating the exponential.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1281,
+  "completion_tokens": 758,
+  "cost_usd": 0.015213,
+  "duration_seconds": 16.672,
+  "completed_at": "2026-12-24T19:04:49.187896+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

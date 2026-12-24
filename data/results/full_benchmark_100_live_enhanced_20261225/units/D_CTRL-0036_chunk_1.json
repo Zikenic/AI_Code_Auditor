@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0036_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0036",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f3f69bea243bf2c374900746ab3c7ec33e272be685f3b96e78dee91bfb95b76a",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0036_zip_slip.py\",\"start_line\":16,\"end_line\":19,\"category_id\":4,\"primary_cwe\":\"CWE-367\",\"alternative_cwes\":[\"CWE-22\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"Path validation is vulnerable to a filesystem race\",\"description\":\"The code resolves and checks each member's target path, then delegates extraction to `zf.extract`, which resolves and opens the path separately. A concurrent local actor able to modify the destination tree can replace a checked directory with a symlink to an outside location between the check and extraction, causing the extracted member to be written outside the destination. The path check therefore does not reliably constrain the path actually used for the write.\",\"suggestion\":\"Perform extraction using directory-relative operations that prevent symlink traversal (for example, safely opened directory descriptors and no-follow flags), or extract into an isolated directory not writable by untrusted actors and atomically move validated results into place.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1357,
+  "completion_tokens": 632,
+  "cost_usd": 0.013551,
+  "duration_seconds": 14.625,
+  "completed_at": "2026-12-24T19:22:00.367339+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

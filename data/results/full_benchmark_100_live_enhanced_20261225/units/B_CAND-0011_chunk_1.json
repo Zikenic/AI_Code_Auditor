@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0011_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0011",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "315a1985acaf9fcb851f0b418e71bc7159ef4f040e5a2910ed0e31a0ebc8e382",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0011_retry_backoff_jitter.py\",\"start_line\":11,\"end_line\":13,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Negative input values can produce a negative backoff\",\"description\":\"The calculation has no lower-bound protection. If `max_delay` is negative, `min(..., max_delay)` returns a negative delay even with the default positive `base_delay`. A negative `base_delay` can also make the result negative. If callers pass the returned value to a sleep function, this can raise an exception and disrupt retry handling.\",\"suggestion\":\"Validate that `base_delay` is nonnegative and `max_delay` is nonnegative, and enforce a nonnegative lower bound on the computed delay (for example, clamp the result to zero).\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1098,
+  "completion_tokens": 478,
+  "cost_usd": 0.010464,
+  "duration_seconds": 11.836,
+  "completed_at": "2026-12-24T18:20:25.597900+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

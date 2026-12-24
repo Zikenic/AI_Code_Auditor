@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0024_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "cf79b9b3f12f00faa81764d18d43c289497363782fa05f490e641373c5099e1d",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0024_order_by_sqli.py\",\"start_line\":11,\"end_line\":13,\"category_id\":3,\"primary_cwe\":\"CWE-89\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled sort column is interpolated into SQL\",\"description\":\"The query inserts `sort_column` directly into the SQL statement. If callers can supply attacker-controlled input, they can alter the `ORDER BY` clause or append additional SQL syntax, potentially causing unauthorized data access or modification depending on the database and connection configuration. Parameter placeholders cannot safely bind SQL identifiers; validate the value against an explicit allowlist of permitted column names and construct the query only from that allowlist.\",\"suggestion\":\"Map accepted sort keys to fixed, trusted column identifiers (and optionally allowlisted directions) before building the query; reject any other value.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1075,
+  "completion_tokens": 193,
+  "cost_usd": 0.00612,
+  "duration_seconds": 6.8,
+  "completed_at": "2026-12-24T18:23:12.767675+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

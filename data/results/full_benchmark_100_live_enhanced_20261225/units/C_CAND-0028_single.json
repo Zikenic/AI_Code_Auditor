@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0028_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0028",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ade1e82b4826d05974fd1753cc155ce8cdb235bcb80511a65a7ed734eab3ce15",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-4bb5dc92f1\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The email value is interpolated directly into the SQL statement at line 11, and the resulting query is executed at line 13. An attacker-controlled email containing SQL syntax can alter the query's meaning.\",\n      \"refined_title\": \"User-controlled email is interpolated into SQL\",\n      \"refined_description\": \"The function constructs the WHERE clause by embedding email directly into a SQL string. If email is attacker-controlled, SQL metacharacters can change the query and expose or affect database data. Use a parameterized query.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1756,
+  "completion_tokens": 223,
+  "cost_usd": 0.008613,
+  "duration_seconds": 6.996,
+  "completed_at": "2026-12-24T18:44:25.459780+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

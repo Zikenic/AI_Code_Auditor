@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0027_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0027",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "3101c49b5d12dc05f751845e7e7596cf49f1199ac323da65024ee994fec4f4f7",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-2fb62b507a\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The code passes untrusted bytes to ElementTree after a textual DTD/entity check. That check decodes as UTF-8 with replacement characters, while the parser receives the original bytes and can recognize other XML encodings, so DTD declarations can evade the check. ElementTree can process internal entity declarations, making the intended rejection ineffective.\",\n      \"refined_title\": \"DTD/entity rejection can be bypassed before ElementTree parsing\",\n      \"refined_description\": \"The UTF-8-only scan does not reliably inspect the same XML representation that ElementTree parses. XML encoded as UTF-16, for example, can contain DTD/entity declarations that are not matched by the scan but are recognized by ElementTree.\"\n    },\n    {\n      \"finding_id\": \"static-semgrep-95fafa0af4\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The parser uses the standard ElementTree implementation on untrusted input, and the preceding check is bypassable for XML encodings other than UTF-8. This leaves DTD and internal entity processing reachable despite the stated rejection policy.\",\n      \"refined_title\": \"Untrusted XML reaches a parser despite a bypassable DTD/entity check\",\n      \"refined_description\": \"The check scans a UTF-8-decoded replacement string but ElementTree parses the original bytes. A document using another XML encoding can evade the check and still be parsed with its DTD/entity declarations.\"\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0027_xxe_parser.py\",\n      \"start_line\": 12,\n      \"end_line\": 15,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-611\",\n      \"alternative_cwes\": [\n        \"CWE-173\"\n      ],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Non-UTF-8 XML can bypass the DTD/entity check\",\n      \"description\": \"The guard decodes the input as UTF-8 with errors replaced and searches that decoded string, but then passes the original bytes to ElementTree. XML may declare or use encodings such as UTF-16; in such input the declaration characters are not represented as the searched ASCII substring in the UTF-8-decoded replacement string, while ElementTree can parse the original bytes and recognize the DTD/entity declarations. This defeats the function's stated rejection behavior and can expose the parser to entity-processing risks.\",\n      \"suggestion\": \"Use a hardened XML parser such as defusedxml and configure it to forbid DTDs and entities. Do not rely on a UTF-8 text substring scan to enforce XML parser policy; if a precheck is retained, ensure it operates on a correctly decoded representation consistent with the parser.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 2004,
+  "completion_tokens": 988,
+  "cost_usd": 0.020832,
+  "duration_seconds": 20.86,
+  "completed_at": "2026-12-24T18:56:30.913774+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

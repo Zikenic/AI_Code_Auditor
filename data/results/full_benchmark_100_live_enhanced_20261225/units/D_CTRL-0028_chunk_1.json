@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0028_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0028",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8a881f9f63eb0b89cef6b9a89966b3146466756d22b196b49b22d170c9ac6a80",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0028_insecure_deserializer.py\",\"start_line\":15,\"end_line\":15,\"category_id\":1,\"primary_cwe\":\"CWE-704\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Deserialized JSON is not verified to be a dictionary\",\"description\":\"`json.loads` accepts any valid JSON value, including arrays, strings, numbers, booleans, and `null`, but the function declares that it returns `dict[str, Any]`. A token containing one of those valid JSON values therefore causes the function to return a value that violates its contract, potentially triggering type-related failures in callers that use it as a session dictionary.\",\"suggestion\":\"Check that the parsed value is a dictionary before returning it, and reject other JSON types with a clear exception.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 1121,
+  "completion_tokens": 351,
+  "cost_usd": 0.008628,
+  "duration_seconds": 9.265,
+  "completed_at": "2026-12-24T19:20:23.046205+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

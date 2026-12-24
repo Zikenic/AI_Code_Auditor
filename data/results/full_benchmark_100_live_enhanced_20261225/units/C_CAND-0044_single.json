@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0044_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0044",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b6769da696062c361cb6817c03b743bb99e2f66f71064f21e10cc4e0df4a11df",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0044_session_fixation.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 5,\n      \"primary_cwe\": \"CWE-384\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"medium\",\n      \"title\": \"Authenticated identity is bound to the existing session\",\n      \"description\": \"The function marks the supplied session as authenticated and associates it with a user without replacing or regenerating the session. If the session identifier was known or fixed by an attacker before authentication, the attacker can reuse that identifier to access the authenticated session.\",\n      \"suggestion\": \"Regenerate or rotate the session identifier after successful authentication, then bind the authenticated identity to the new session.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1617,
+  "completion_tokens": 342,
+  "cost_usd": 0.009981,
+  "duration_seconds": 9.205,
+  "completed_at": "2026-12-24T18:48:42.317036+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

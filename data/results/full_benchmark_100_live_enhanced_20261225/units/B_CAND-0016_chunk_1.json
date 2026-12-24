@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0016_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0016",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "06549c60bad1b1f99801d16835913a26eea3da3b2effbcf851b28634e86ad1ea",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0016_redos_email.py\",\n      \"start_line\": 9,\n      \"end_line\": 13,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-1333\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Email regex permits catastrophic backtracking\",\n      \"description\": \"The repeated groups contain nested, overlapping quantifiers: each group repeats one or more alphanumeric characters and an optional separator, and the group itself is repeated. On long attacker-controlled strings that nearly match but ultimately fail (for example, a long alphanumeric run followed by an invalid character), the regex engine can explore many equivalent partitions before returning. Because this pattern is applied directly to the input, crafted input can consume excessive CPU and cause denial of service.\",\n      \"suggestion\": \"Replace the pattern with a bounded, non-ambiguous expression or a well-tested email validation routine. Also impose a reasonable maximum input length before matching.\",\n      \"category_1_impact\": null\n    },\n    {\n      \"file_path\": \"cand_0016_redos_email.py\",\n      \"start_line\": 9,\n      \"end_line\": 13,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-20\",\n      \"alternative_cwes\": [],\n      \"severity\": \"low\",\n      \"confidence\": \"high\",\n      \"title\": \"Final newline is accepted as part of an invalid email input\",\n      \"description\": \"Python's `$` anchor can match immediately before a final newline. Since `match()` uses this pattern, an input such as `a@b.com\\\\n` is accepted even though the supplied string contains a trailing newline and is not an exact match for the intended email format.\",\n      \"suggestion\": \"Use `fullmatch()` with a pattern that does not rely on `$` for whole-string validation, or explicitly reject newline characters.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1098,
+  "completion_tokens": 669,
+  "cost_usd": 0.013329,
+  "duration_seconds": 15.989,
+  "completed_at": "2026-12-24T18:21:26.754678+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

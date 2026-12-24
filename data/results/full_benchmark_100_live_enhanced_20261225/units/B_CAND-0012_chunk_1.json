@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0012_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0012",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0d7d4e8684649ca3fdbe4c88a58887fab116fcb04d3d6931b205f78cbf189a28",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0012_ssrf_fetcher.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-918\",\n      \"alternative_cwes\": [],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Unvalidated URL permits server-side request forgery\",\n      \"description\": \"The function passes target_url directly to urllib.request.urlopen without validating or restricting the destination. If callers can influence this value, they can make the server request attacker-chosen endpoints, including internal services or other network resources reachable from the server. Depending on the URL scheme and runtime handlers, non-HTTP URLs may also expose local resources.\",\n      \"suggestion\": \"Validate and normalize the URL before opening it. Restrict schemes to the intended protocols, reject credentials and disallowed hosts or IP ranges (including loopback, link-local, and private addresses), and enforce destination checks across redirects.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1068,
+  "completion_tokens": 360,
+  "cost_usd": 0.008604,
+  "duration_seconds": 9.775,
+  "completed_at": "2026-12-24T18:20:35.380491+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

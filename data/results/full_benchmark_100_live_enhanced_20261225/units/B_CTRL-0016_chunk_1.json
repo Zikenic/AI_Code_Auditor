@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0016_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0016",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2d51fea96b4591583e0d95282c85da457569f448e1d3e9868f9791b5f1f2e02f",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0016_user_api_authz.py\",\"start_line\":25,\"end_line\":26,\"category_id\":6,\"primary_cwe\":\"CWE-863\",\"alternative_cwes\":[\"CWE-269\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"user_admin role bypasses the stated owner/admin authorization policy\",\"description\":\"A caller with the user_admin role is authorized to modify any target user's profile, regardless of caller.user_id. This conflicts with the function's stated policy that only system admins or self-owners are permitted, and allows a non-admin role holder to modify other users' state.\",\"suggestion\":\"Remove this unconditional role-based grant, or explicitly define and enforce a policy that permits user_admin to modify arbitrary profiles if that is intended.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1189,
+  "completion_tokens": 293,
+  "cost_usd": 0.007962,
+  "duration_seconds": 8.327,
+  "completed_at": "2026-12-24T18:30:36.188322+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

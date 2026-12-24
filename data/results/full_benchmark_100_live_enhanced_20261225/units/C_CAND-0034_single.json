@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0034_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0034",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8ee35ebc03b0d80596f64bdaac2410e6144ec78fc883ac7718cd4ed4780c6d89",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-f167a40954\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"Both tenant_id and action are interpolated directly into SQL string literals and the resulting string is executed. An input containing a quote and SQL syntax can alter the query's predicates, enabling SQL injection.\",\n      \"refined_title\": \"Unparameterized tenant and action values enable SQL injection\",\n      \"refined_description\": \"The query at line 11 incorporates tenant_id and action using f-string interpolation, then executes the resulting SQL at line 13. Neither value is escaped or bound as a parameter, so attacker-controlled values can change the query structure.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1786,
+  "completion_tokens": 199,
+  "cost_usd": 0.008343,
+  "duration_seconds": 6.533,
+  "completed_at": "2026-12-24T18:46:16.794016+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

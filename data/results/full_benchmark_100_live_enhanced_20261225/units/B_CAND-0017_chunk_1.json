@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0017_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0017",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a6df20a43b39754b99b65cad81c1910aca03acd31edcab703e9868e31b5aa188",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"tortoise/backends/mysql/executor.py\",\"start_line\":20,\"end_line\":44,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-116\"],\"severity\":\"medium\",\"confidence\":\"medium\",\"title\":\"LIKE filter values are not escaped as literal text\",\"description\":\"The contains and starts/ends-with helpers insert the supplied value directly into a LIKE pattern. MySQL treats '%' and '_' in that pattern as wildcards, so a value containing either character can match rows beyond those containing the literal input (for example, a contains filter for '%' can match nearly any non-NULL value). The insensitive variants have the same behavior. This can make user-controlled filters return unintended records and may undermine filtering relied on to limit results.\",\"suggestion\":\"Escape LIKE metacharacters in the user-provided portion of each pattern and specify an explicit ESCAPE character; preserve only the wildcards added by these helpers. Add tests for inputs containing '%' and '_'.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1672,
+  "completion_tokens": 634,
+  "cost_usd": 0.014526,
+  "duration_seconds": 14.417,
+  "completed_at": "2026-12-24T18:21:41.179726+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

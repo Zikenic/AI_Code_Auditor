@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0027_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0027",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "bd141be1b4f5d414015c72acfb85506e36b9c15b5f5969f77d324a6581794536",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0027_xxe_parser.py\",\"start_line\":12,\"end_line\":15,\"category_id\":2,\"primary_cwe\":\"CWE-611\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"DTD rejection can be bypassed with UTF-16 XML\",\"description\":\"The guard searches a UTF-8-decoded string, but ElementTree parses the original bytes and honors the XML document's encoding. A document encoded as UTF-16 can contain a DTD or entity declaration without producing the contiguous ASCII text searched for on line 13, so it passes the check and is parsed despite the stated rejection policy. This can permit entity expansion and associated resource-exhaustion attacks.\",\"suggestion\":\"Use a parser configured to reject DTDs and entities (for example, an appropriate defusedxml parser), or reliably validate the parsed document with encoding-aware parsing before accepting it. Do not rely on a substring scan of a separately decoded representation.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1431,
+  "completion_tokens": 435,
+  "cost_usd": 0.010818,
+  "duration_seconds": 10.969,
+  "completed_at": "2026-12-24T19:20:08.405837+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

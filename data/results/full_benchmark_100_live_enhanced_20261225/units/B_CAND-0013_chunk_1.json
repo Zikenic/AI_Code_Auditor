@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0013_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0013",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ec9948e5cfad0eaaaea62f16907367cb27cf240084ea383e1b7582e0ba5c34c4",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0013_open_redirect.py\",\"start_line\":10,\"end_line\":11,\"category_id\":2,\"primary_cwe\":\"CWE-601\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Protocol-relative URLs bypass redirect validation\",\"description\":\"The check accepts any value beginning with `/`, including protocol-relative URLs such as `//attacker.example`. When used as a redirect target, browsers interpret that value as an external URL and navigate to the attacker-controlled host, enabling an open redirect.\",\"suggestion\":\"Parse and validate the target as a relative URL, rejecting values that begin with `//` or otherwise resolve to an external origin. Prefer allowlisting known local paths.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1049,
+  "completion_tokens": 225,
+  "cost_usd": 0.006522,
+  "duration_seconds": 6.936,
+  "completed_at": "2026-12-24T18:20:42.324202+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

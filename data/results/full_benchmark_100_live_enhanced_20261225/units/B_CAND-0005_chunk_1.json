@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0005_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0005",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7e77f7ebc5c7bc0b3cf76e77177e98994997d919f5742d0b92d021d904cc3bba",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0005_bisect_boundary.py\",\n      \"start_line\": 11,\n      \"end_line\": 14,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-125\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Binary search can index past the end of the array\",\n      \"description\": \"The search initializes `high` to `len(sorted_arr)` even though the last valid index is `len(sorted_arr) - 1`, and the loop permits `low == high`. For an empty array, or when the target is greater than every element, the loop can evaluate `sorted_arr[len(sorted_arr)]` and raise `IndexError` instead of returning `None`.\",\n      \"suggestion\": \"Use an inclusive upper bound of `len(sorted_arr) - 1` with the existing loop condition, or use a consistent half-open interval and stop when `low < high` is false.\",\n      \"category_1_impact\": \"unhandled_exception\"\n    }\n  ]\n}",
+  "prompt_tokens": 1124,
+  "completion_tokens": 396,
+  "cost_usd": 0.009312,
+  "duration_seconds": 10.268,
+  "completed_at": "2026-12-24T18:17:46.420980+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0018_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0018",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "dacaec4b774b7b5ca8789a95c5436654fd997315ac763898c5a05e9b77499772",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-efaf1e7d7f\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The flagged call uses the standard-library ElementTree parser. It does not resolve external entities, so this code does not expose the stated XXE behavior. The finding is still a reasonable prompt to consider XML parser hardening, but the specific XXE claim is not established by this call.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-semgrep-aa320ca3f5\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"Importing ElementTree and passing its input to fromstring does not, by itself, enable external entity resolution. The cited external-entity disclosure risk is therefore not demonstrated. The parser is nevertheless given unbounded user-controlled input, which can consume excessive resources.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0018_xxe_parser.py\",\n      \"start_line\": 11,\n      \"end_line\": 11,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-400\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"medium\",\n      \"title\": \"Unbounded user XML can exhaust parser resources\",\n      \"description\": \"The function passes the complete user-uploaded byte string directly to the XML parser without enforcing a size or resource limit. An attacker able to submit a sufficiently large or computationally expensive document can consume excessive CPU or memory during parsing, potentially degrading service or causing denial of service. This is a resource-exhaustion concern distinct from external-entity resolution.\",\n      \"suggestion\": \"Enforce an input-size limit before parsing and apply appropriate request-level resource limits. Consider a hardened XML parser configured with protections against entity expansion and other XML resource-exhaustion patterns.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1925,
+  "completion_tokens": 800,
+  "cost_usd": 0.017775,
+  "duration_seconds": 17.383,
+  "completed_at": "2026-12-24T18:41:27.919575+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

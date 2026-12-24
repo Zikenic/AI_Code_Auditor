@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0012_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0012",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "8f01843d67222337540053bcc693ac979298cc0ead9a7b428112790dc4ac0840",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-1b338c8ff2\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The caller-controlled target_url is passed directly to urllib.request.Request and then opened without validating its scheme or destination. urllib.request can handle schemes beyond HTTP(S), including file URLs, so an untrusted value can cause unexpected local-file access or requests to unintended endpoints.\",\n      \"refined_title\": \"Unvalidated URL scheme and destination passed to urllib\",\n      \"refined_description\": \"target_url is used without scheme or destination validation. If it is attacker-controlled, it can select unexpected schemes such as file: or direct requests to unintended network endpoints.\"\n    },\n    {\n      \"finding_id\": \"static-semgrep-350e8b3bb7\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The function accepts a dynamic URL and passes it directly to urllib.request.urlopen. There is no visible validation restricting schemes or destinations, so a caller able to control target_url can attempt file-scheme access or server-side requests to attacker-selected endpoints.\",\n      \"refined_title\": \"Caller-controlled URL enables unintended file or network access\",\n      \"refined_description\": \"urllib.request.urlopen receives a Request built from the unvalidated target_url. Depending on the supplied URL, this can access local files through file: URLs or make requests to unintended network destinations; the timeout does not prevent either class of access.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1932,
+  "completion_tokens": 420,
+  "cost_usd": 0.012096,
+  "duration_seconds": 10.575,
+  "completed_at": "2026-12-24T18:39:56.441736+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

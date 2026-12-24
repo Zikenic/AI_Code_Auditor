@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0038_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0038",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "1ac3f5dd68a27c5b96929ee8211ede554b82d2098296eeb12fc15c4b9b1e0c97",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0038_file_upload_ext.py\",\n      \"start_line\": 13,\n      \"end_line\": 15,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-22\",\n      \"alternative_cwes\": [\"CWE-73\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Client filename can write uploads outside the upload directory\",\n      \"description\": \"The code checks only that the client-supplied filename ends with `.png`, then passes it directly to `os.path.join` and opens the resulting path for writing. A filename containing `../` can escape `UPLOAD_DIR`; an absolute filename causes `os.path.join` to discard `UPLOAD_DIR` entirely. An attacker can therefore overwrite files writable by the process, subject to filesystem permissions.\",\n      \"suggestion\": \"Use a server-generated filename or reduce the input to a validated basename, then resolve the destination and verify it remains within the intended upload directory before opening it. Avoid following attacker-controlled paths or symlinks.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1684,
+  "completion_tokens": 387,
+  "cost_usd": 0.010857,
+  "duration_seconds": 10.142,
+  "completed_at": "2026-12-24T18:47:20.657521+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

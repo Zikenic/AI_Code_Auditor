@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0001_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0001",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "82573bba45f50ad5d2caa3105ad7f93ce62ce9edb43d884dfcea8339fc6e11e6",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"tornado/http1connection.py\",\"start_line\":612,\"end_line\":622,\"category_id\":2,\"primary_cwe\":\"CWE-444\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Negative Content-Length is accepted and treated as an empty body\",\"description\":\"`int()` accepts negative values, but this code rejects only lengths greater than the limit. `_read_fixed_body` then does not read when the length is negative, so the connection treats the request body as complete while leaving the following bytes unread. On a persistent server connection, those bytes can be parsed as another request, creating inconsistent message framing and a request-smuggling opportunity between components that handle negative lengths differently.\",\"suggestion\":\"Reject Content-Length values below zero before starting body reads, and close the connection after invalid framing.\",\"category_1_impact\":null},{\"file_path\":\"tornado/http1connection.py\",\"start_line\":638,\"end_line\":642,\"category_id\":2,\"primary_cwe\":\"CWE-444\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Unsupported Transfer-Encoding is silently treated as no request body\",\"description\":\"When `Transfer-Encoding` is present but is not exactly `chunked`, this code falls through to `return None` for server-side requests. The server therefore considers the message body complete without consuming it. On a reusable connection, bytes belonging to that body can be interpreted as a subsequent request, enabling request desynchronization or smuggling; malformed or unsupported transfer codings should not be silently accepted as bodyless requests.\",\"suggestion\":\"Validate Transfer-Encoding according to HTTP/1.1 framing rules; reject unsupported codings and any coding sequence that does not have a supported final chunked coding, and close the connection on invalid framing.\",\"category_1_impact\":null},{\"file_path\":\"tornado/http1connection.py\",\"start_line\":723,\"end_line\":734,\"category_id\":2,\"primary_cwe\":\"CWE-409\",\"alternative_cwes\":[\"CWE-770\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Gzip decompression bypasses the configured body-size limit\",\"description\":\"The body-size checks in `_read_body` and `_read_chunked_body` account for compressed bytes, but this delegate forwards decompressed output without tracking its total size. With decompression enabled, a small gzip body can expand to a very large amount of data and be delivered to the downstream delegate, consuming excessive memory or processing resources despite `max_body_size` being configured.\",\"suggestion\":\"Track cumulative decompressed output and enforce a limit on it, in addition to the encoded-body limit; abort processing and close the connection when the decompressed limit is exceeded.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 9905,
+  "completion_tokens": 1025,
+  "cost_usd": 0.04509,
+  "duration_seconds": 21.909,
+  "completed_at": "2026-12-24T18:17:11.597656+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

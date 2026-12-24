@@ -174,7 +174,7 @@ TASKS = [
         "status": "Hoàn thành",
         "eval": (
             "Đảm bảo tính truy xuất và trung thực khoa học: không ghi đè dữ liệu chuẩn hay kết quả benchmark cũ, "
-            "không khẳng định tương đương số liệu F1 khi chưa chạy lại đối chứng có kiểm soát."
+            "công bố rõ chênh lệch khi chạy lại đối chứng."
         ),
         "evidence": (
             "docs/weekly_sprint_bulk_pr_and_guardrails.md\n"
@@ -182,6 +182,28 @@ TASKS = [
             "Project Documents/DA1_Final_Report/BaoCao_DoAn1_Bui_Van_Khai_Fixed_v2_Tuan13-14.docx"
         ),
         "link_target": f"{PUBLIC_REPO_URL}/docs/stabilization_and_verification_report.md",
+    },
+    {
+        "stt": 9,
+        "content": (
+            "Chạy lại đối chứng benchmark 100 ca (live) trên phiên bản Enhanced Implementation (eval-run-e49ed31f)\n"
+            "- Chạy cô lập đủ 4 cấu hình A/B/C/D x 100 ca (cx/gpt-6-luna qua http://localhost:20128/v1) vào thư mục mới data/results/full_benchmark_100_live_enhanced_20261225/ (giữ nguyên artifact lịch sử): 100/100 thành công, 0 lỗi/0 truncation trên 312 request, 1.054.938 token (929.997 in + 124.941 out).\n"
+            "- Config A trùng khớp 100% (TP=14, FN=41, Clean=10.00%, Recall=25.45%). Prompt token trùng khớp (B=277.689, D=350.594, C=+25 token).\n"
+            "- So với Luna Baseline 01/12/2026: completion token tăng gần gấp đôi (+95%), Recall B tăng 56.36% -> 65.45% (C: 63.64% -> 61.82%, D: 61.82% -> 60.00%), tỷ lệ cảnh báo clean-control tăng (B: 18%->38%, C: 20%->38%, D: 20%->30%), triaging loại FP tĩnh của C giữ nguyên 127/131."
+        ),
+        "status": "Hoàn thành",
+        "eval": (
+            "Chứng minh tính xác định của Config A và prompt đầu vào, đồng thời lượng hóa rõ độ biến thiên "
+            "của mô hình nền theo thời gian. Lưu ý: EvaluationRunner gọi engine trực tiếp nên không kích hoạt "
+            "lớp lọc diff/redaction của DispatcherAuditProcessor (lớp đó được kiểm thử qua 22 tests tích hợp)."
+        ),
+        "evidence": (
+            "docs/enhanced_benchmark_comparison_20261225.md\n"
+            "data/results/full_benchmark_100_live_enhanced_20261225/evaluation_comparison_report.md\n"
+            "data/results/full_benchmark_100_live_enhanced_20261225/run_metadata.json\n"
+            "data/results/full_benchmark_100_live_enhanced_20261225/cost_summary.json"
+        ),
+        "link_target": f"{PUBLIC_REPO_URL}/docs/enhanced_benchmark_comparison_20261225.md",
     },
 ]
 
@@ -287,10 +309,10 @@ def _build_workbook() -> openpyxl.Workbook:
         row=note_row,
         column=1,
         value=(
-            "Ghi chú học thuật: Kết quả benchmark 100 ca cũ thuộc Experimental Baseline; phiên bản hiện tại là "
-            "Enhanced Implementation (bổ sung bulk PR review, AI guardrails và ổn định hóa khôi phục). "
-            "Cần chạy lại đánh giá đối chứng có kiểm soát trước khi khẳng định tương đương chỉ số Precision/Recall/F1. "
-            "Không có lời gọi LLM trả phí hay bình luận GitHub thật nào được thực hiện trong giai đoạn này."
+            "Ghi chú học thuật: Đã hoàn tất chạy lại đối chứng 100 ca (eval-run-e49ed31f, 25/12/2026) trên phiên bản "
+            "Enhanced Implementation ở thư mục cô lập, giữ nguyên toàn bộ kết quả Experimental Baseline cũ. "
+            "Config A và prompt token đầu vào trùng khớp tuyệt đối; biến thiên ở B/C/D đến từ độ dài sinh của mô hình "
+            "cx/gpt-6-luna (+95% completion token). Không có bình luận GitHub thật nào được đăng trong giai đoạn này."
         ),
     )
     note_cell.font = Font(name="Calibri", size=9.5, italic=True, color="00555555")

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0050_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0050",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "7d7d90aae21f5f0d01d914caf61d58b2530ed1caba277f4577f59f0a015fdeb4",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0050_cors_credentials.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-942\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Reflects arbitrary origins while allowing credentials\",\"description\":\"For any non-empty origin supplied to this function, the response allows that origin and enables credentialed cross-origin requests. A malicious site can therefore read responses from an application endpoint using the victim's credentials, if the endpoint relies on these headers and exposes sensitive data. The fallback to `*` when `origin` is absent does not mitigate the arbitrary-origin reflection case; browsers reject wildcard origins with credentials, but accept a specific reflected origin.\",\"suggestion\":\"Allow credentialed CORS only for an explicit, validated allowlist of trusted origins. Return no CORS headers for untrusted origins; do not reflect arbitrary input.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1093,
+  "completion_tokens": 306,
+  "cost_usd": 0.007869,
+  "duration_seconds": 8.5,
+  "completed_at": "2026-12-24T19:13:56.207466+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0047_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0047",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "1125d221ecb20db5cc963dcaded0b6575054f571a265a1e68649da87c92daa0a",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0047_tenant_isolation_bola.py\",\"start_line\":13,\"end_line\":13,\"category_id\":6,\"primary_cwe\":\"CWE-863\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"medium\",\"title\":\"Ambiguous composite key can permit cross-tenant writes\",\"description\":\"The tenant and setting key are concatenated with a colon into a single dictionary key without escaping or enforcing a delimiter-free format. If tenant identifiers and setting keys can contain colons, distinct tenant/key pairs can produce the same stored key. For example, tenant `a` writing key `b:c` targets the same entry as tenant `a:b` writing key `c`, allowing one tenant's update to overwrite another tenant's setting. Ignoring the client header does not prevent this collision.\",\"suggestion\":\"Store tenant and setting key as separate components (for example, a nested mapping or tuple key), or use an unambiguous encoding and validate that tenant identifiers and setting keys cannot create collisions.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1100,
+  "completion_tokens": 529,
+  "cost_usd": 0.011235,
+  "duration_seconds": 12.51,
+  "completed_at": "2026-12-24T18:34:33.856918+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

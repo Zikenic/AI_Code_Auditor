@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0040_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0040",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a9dccb7abf4f76d5e1ba58c9a0f2ac20162799e90a40a00378273f0add590bf5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0040_hardcoded_jwt_secret.py\",\"start_line\":8,\"end_line\":12,\"category_id\":5,\"primary_cwe\":\"CWE-798\",\"alternative_cwes\":[\"CWE-321\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"JWT signing secret is hard-coded\",\"description\":\"The function always returns a fixed secret embedded in the source. Anyone who can inspect the code or its distribution can obtain the key and forge JWTs accepted by systems that use this secret for signing or verification, potentially bypassing authentication.\",\"suggestion\":\"Load the JWT secret from a protected runtime secret store or environment-provided configuration, and rotate the exposed key. Ensure production does not fall back to this hard-coded value.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1227,
+  "completion_tokens": 169,
+  "cost_usd": 0.006216,
+  "duration_seconds": 6.297,
+  "completed_at": "2026-12-24T19:11:44.974436+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

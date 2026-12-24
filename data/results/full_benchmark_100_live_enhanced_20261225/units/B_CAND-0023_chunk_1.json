@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0023_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0023",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "a7c0e0211a42d85362e6c499fe9f8f1ce3335b2f3eb534ae77cbeba4814ab4bf",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0023_command_injection.py\",\"start_line\":11,\"end_line\":12,\"category_id\":2,\"primary_cwe\":\"CWE-78\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled host is interpolated into a shell command\",\"description\":\"`target_host` is inserted directly into a command string and executed with `shell=True`. A caller who supplies shell metacharacters can append or chain commands, causing arbitrary commands to run with the privileges of the Python process.\",\"suggestion\":\"Avoid invoking a shell: pass an argument list such as `subprocess.run([\\\"ping\\\", \\\"-c\\\", \\\"1\\\", target_host], ...)`. Also validate that the target is an acceptable hostname or IP address.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1063,
+  "completion_tokens": 251,
+  "cost_usd": 0.006954,
+  "duration_seconds": 8.232,
+  "completed_at": "2026-12-24T18:23:05.960147+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0041_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0041",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b84cb623bbb5175e2cd0e264163b574401b6c16b7199fec570624247099fd853",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0041_timing_attack_hmac.py\",\n      \"start_line\": 13,\n      \"end_line\": 13,\n      \"category_id\": 5,\n      \"primary_cwe\": \"CWE-208\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Signature comparison is vulnerable to timing analysis\",\n      \"description\": \"The function compares the secret-derived expected HMAC with the caller-provided signature using ordinary string equality. Equality may return as soon as it encounters a differing character, so response timing can vary with the length of the matching prefix. An attacker able to make repeated verification requests and observe timing may use that signal to infer the signature incrementally.\",\n      \"suggestion\": \"Use hmac.compare_digest(expected_sig, provided_sig) for the comparison, and ensure the endpoint's response and surrounding behavior do not introduce other signature-dependent timing differences.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1629,
+  "completion_tokens": 328,
+  "cost_usd": 0.009807,
+  "duration_seconds": 8.816,
+  "completed_at": "2026-12-24T18:48:02.044357+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

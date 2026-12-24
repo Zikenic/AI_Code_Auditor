@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0004_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0004",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "881be70a82bba7108d56d4ca3ad37321499b28d9920baa1597a4c1beec8bb08e",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"cand_0004_token_bucket.py\",\n      \"start_line\": 16,\n      \"end_line\": 18,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-682\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Failed consumption permanently corrupts bucket state\",\n      \"description\": \"The method subtracts the requested amount before checking whether enough tokens were available. When a request exceeds the balance, it returns False but leaves self.tokens negative. Subsequent positive consumption attempts continue from that negative value and fail, so a rejected request can make the limiter unusable until the state is otherwise reset.\",\n      \"suggestion\": \"Check that the balance is sufficient before subtracting, or restore the prior balance when the request is rejected.\",\n      \"category_1_impact\": \"state_corruption\"\n    },\n    {\n      \"file_path\": \"cand_0004_token_bucket.py\",\n      \"start_line\": 14,\n      \"end_line\": 16,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-20\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Negative consumption amounts can mint tokens\",\n      \"description\": \"The amount is not validated as nonnegative. Passing a negative amount causes subtraction to increase self.tokens, allowing callers to create tokens without limit and bypass the intended rate-limiting capacity.\",\n      \"suggestion\": \"Reject amounts below zero before changing the balance; also validate that the configured capacity is within the intended range.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1671,
+  "completion_tokens": 580,
+  "cost_usd": 0.013713,
+  "duration_seconds": 13.465,
+  "completed_at": "2026-12-24T18:36:48.971043+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

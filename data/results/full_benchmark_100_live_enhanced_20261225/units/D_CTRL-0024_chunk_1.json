@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0024_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0024",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b5331c5464c2b347d36b7a9069e14d94a0358c30456bb6f89e4561e0b1d70ef1",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":27,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Redirects can bypass the private-address check\",\"description\":\"The URL is validated before the request, but urllib.request.urlopen follows HTTP redirects by default. A URL resolving to a public address can redirect to a loopback, private, or link-local address, and the redirected request is not checked by is_safe_webhook_url. This lets an attacker cause the fetcher to reach destinations the validation is intended to block.\",\"suggestion\":\"Disable automatic redirects or use a redirect handler that validates every redirect target, including its resolved addresses, before issuing the next request.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0024_ssrf_fetcher.py\",\"start_line\":21,\"end_line\":30,\"category_id\":2,\"primary_cwe\":\"CWE-918\",\"alternative_cwes\":[\"CWE-367\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"DNS resolution is repeated after the safety check\",\"description\":\"is_safe_webhook_url resolves the hostname and checks that returned address, but urlopen later resolves the hostname again when connecting. If DNS answers change between those operations, the checked address can be public while the connection goes to a private, loopback, or link-local address, bypassing the SSRF protection.\",\"suggestion\":\"Resolve and validate all candidate addresses, then ensure the actual connection uses only a validated address while preserving correct Host and TLS hostname verification. Revalidate redirects as well.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1545,
+  "completion_tokens": 554,
+  "cost_usd": 0.012945,
+  "duration_seconds": 12.984,
+  "completed_at": "2026-12-24T19:19:14.914447+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

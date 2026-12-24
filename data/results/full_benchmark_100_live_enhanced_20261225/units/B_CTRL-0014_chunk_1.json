@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0014_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0014",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "39abb773d663a14d58685060592300b0e6c77b96656bb846b569a9d94d7adbd0",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":21,\"end_line\":24,\"category_id\":2,\"primary_cwe\":\"CWE-326\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"OCT key length is measured before JOSE base64url decoding\",\"description\":\"A JWK `k` value is base64url-encoded. For string input, this code measures the UTF-8 length of the encoded text rather than the length of the decoded secret. Consequently, an encoded value representing fewer than 256 key bits can pass the minimum check; for example, 32 base64url characters may decode to only 24 bytes. Verification can therefore proceed with an undersized symmetric key.\",\"suggestion\":\"Strictly decode the JWK base64url value, reject malformed encodings, and compare the decoded byte length against the required minimum.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":27,\"end_line\":28,\"category_id\":2,\"primary_cwe\":\"CWE-807\",\"alternative_cwes\":[\"CWE-326\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"RSA strength is trusted from caller-supplied metadata\",\"description\":\"The RSA check trusts `key_data['bit_length']` instead of deriving the modulus size from the actual RSA public key parameter. A key with an undersized modulus can pass validation if this metadata is absent or supplied as a value of at least 2048, allowing weak RSA keys to reach signature verification.\",\"suggestion\":\"Parse the actual RSA modulus from the key and enforce the minimum using its computed bit length; do not treat a caller-provided size field as authoritative.\",\"category_1_impact\":null},{\"file_path\":\"ctrl_0014_jose_key_verifier.py\",\"start_line\":18,\"end_line\":18,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[\"CWE-703\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Malformed key inputs can raise uncaught exceptions\",\"description\":\"The function assumes `key_type` is a string and that values in `key_data` have suitable types. A non-string `key_type` fails at `.upper()`, a non-sized OCT `k` value fails at `len()`, and a non-integer-convertible RSA `bit_length` raises `ValueError` or `TypeError`. These malformed inputs cause validation to raise instead of safely rejecting the key.\",\"suggestion\":\"Validate the types and formats of `key_type`, `key_data`, and the relevant key fields, and return `False` for malformed values (or handle the documented validation exception at the caller).\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1254,
+  "completion_tokens": 962,
+  "cost_usd": 0.018192,
+  "duration_seconds": 20.325,
+  "completed_at": "2026-12-24T18:30:24.143840+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

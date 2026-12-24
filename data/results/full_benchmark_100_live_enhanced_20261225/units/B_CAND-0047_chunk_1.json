@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0047_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0047",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "261f03e95cd28f3e6f5ec893931849d8ee35fba65c11b355b98c19835c715dc8",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0047_tenant_isolation_bola.py\",\"start_line\":11,\"end_line\":12,\"category_id\":6,\"primary_cwe\":\"CWE-863\",\"alternative_cwes\":[\"CWE-639\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Client-supplied tenant ID allows cross-tenant setting writes\",\"description\":\"When client_header_tenant is non-empty, it overrides the tenant associated with the authenticated user token. The function then writes to that tenant's setting without verifying that the user is authorized for it. A caller can therefore provide another tenant's ID and modify that tenant's settings.\",\"suggestion\":\"Derive the effective tenant exclusively from trusted, authenticated identity or verify that the authenticated user is authorized for the requested tenant before writing.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1088,
+  "completion_tokens": 269,
+  "cost_usd": 0.007299,
+  "duration_seconds": 7.803,
+  "completed_at": "2026-12-24T18:27:40.768339+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

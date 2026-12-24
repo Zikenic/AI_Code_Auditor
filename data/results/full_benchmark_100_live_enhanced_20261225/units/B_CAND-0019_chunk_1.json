@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0019_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0019",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "52d64cbacab13957ca118657e7cb82534bc52d4d138cf450fc6c74d606cc9cd9",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":695,\"end_line\":698,\"category_id\":2,\"primary_cwe\":\"CWE-79\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Directory index renders filesystem names as unescaped HTML\",\"description\":\"When `show_index` is enabled, directory entry names and generated URLs are interpolated directly into HTML. A file or directory name containing HTML markup, quotes, or script content can therefore inject active content into the index response. An attacker able to create or control names in the served directory can cause JavaScript to execute in visitors’ browsers.\",\"suggestion\":\"HTML-escape the displayed heading and entry names, and safely encode URL path components and HTML-escape the resulting URL attribute before interpolation. Prefer a templating API with automatic escaping.\",\"category_1_impact\":null},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":329,\"end_line\":337,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[\"CWE-697\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Duplicate-method check is case-sensitive before method normalization\",\"description\":\"`add_route` compares the supplied `method` against already-normalized route methods before constructing the new route, while `AbstractRoute` uppercases the method afterward. Registering the same method with different casing (for example, `GET` followed by `get`) bypasses this duplicate check and registers two routes for the same method. Resolution returns the first route, leaving the later route unreachable and silently masking a registration conflict.\",\"suggestion\":\"Normalize `method` to uppercase before checking existing routes, or compare using `method.upper()` so duplicate detection matches `AbstractRoute` behavior.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 13214,
+  "completion_tokens": 885,
+  "cost_usd": 0.052917,
+  "duration_seconds": 18.94,
+  "completed_at": "2026-12-24T18:22:13.365472+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

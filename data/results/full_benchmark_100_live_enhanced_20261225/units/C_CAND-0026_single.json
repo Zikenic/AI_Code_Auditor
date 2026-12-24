@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0026_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0026",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "b79ec569e434e6a762654ffc5235446030b85476d3f25b2d5bcca30595eaa0e2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-c7bc725265\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The loop variable `proto` is unused, but it does not affect address selection or connection behavior. This is a lint-level issue, not a concrete functional or security defect.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-993b676f44\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The lambda is passed directly to `retry_on_signal` within the current loop iteration, and it references the current local `sock`. The code does not retain the lambda for later execution after the loop variable changes, so the reported late-binding failure is not established here.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-731a47cfa9\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The default expression belongs to a nested function defined inside `set_keepalive`, so `weakref.proxy(self)` is evaluated when `set_keepalive` is called, for that transport instance. The default intentionally keeps a weak reference rather than a strong reference; no concrete defect is shown.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-ad6b927e35\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The code intentionally re-raises the original `BadAuthenticationType` after an attempted keyboard-interactive fallback fails. Omitting explicit exception chaining affects traceback presentation, but does not establish a functional or security flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-53a1cd013d\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"`show_input` is unused in the default interactive prompt handler, but each prompt is still displayed and an answer is collected. The unused value does not alter the authentication flow.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-12cf45548b\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"`_set` receives the attribute name as a parameter and uses it to update the selected transport preference. The `setattr` call is not using a literal constant attribute name at this call site, and the finding identifies no concrete unsafe behavior.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-2e481e6192\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The exception handler converts banner-reading failures into an `SSHException`. The absence of explicit exception chaining may affect traceback clarity, but the conversion is intentional and does not establish a functional or security flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 24845,
+  "completion_tokens": 1068,
+  "cost_usd": 0.090555,
+  "duration_seconds": 22.436,
+  "completed_at": "2026-12-24T18:44:08.937928+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -223,13 +223,48 @@ def build_v2_docx() -> None:
         ],
     )
 
+    _add_heading(doc, "6. Kết quả chạy lại đối chứng benchmark 100 ca (eval-run-e49ed31f)", level=2)
+    _add_para(
+        doc,
+        "Ngày 25/12/2026, hệ thống đã được chạy lại đầy đủ 100 ca (50 ca lỗi + 50 clean control) trên cả 4 cấu hình "
+        "A/B/C/D bằng mô hình cx/gpt-6-luna qua gateway cục bộ http://localhost:20128/v1 và lưu cô lập tại "
+        "data/results/full_benchmark_100_live_enhanced_20261225/ (không ghi đè bất kỳ kết quả hay sổ chi phí lịch sử nào). "
+        "Đợt chạy hoàn tất 100/100 ca với 0 lỗi HTTP, 0 truncation trên tổng cộng 312 request (929.997 prompt token + "
+        "124.941 completion token = 1.054.938 token; pricing: unknown/unpriced).",
+    )
+    _add_table(
+        doc,
+        ["Cấu hình", "Lần chạy", "TP", "FN", "Clean Flagged", "Recall", "Naive F1*", "Prompt tok", "Completion tok"],
+        [
+            ["Config A", "Baseline 01/12", "14", "41", "5/50 (10.00%)", "25.45%", "13.59%", "0", "0"],
+            ["Config A", "Enhanced 25/12", "14", "41", "5/50 (10.00%)", "25.45%", "13.59%", "0", "0"],
+            ["Config B", "Baseline 01/12", "31", "24", "9/50 (18.00%)", "56.36%", "50.00%", "277,689", "18,776"],
+            ["Config B", "Enhanced 25/12", "36", "19", "19/50 (38.00%)", "65.45%", "48.00%", "277,689", "42,118"],
+            ["Config C", "Baseline 01/12", "35", "20", "10/50 (20.00%)", "63.64%", "29.17%", "301,689", "28,625"],
+            ["Config C", "Enhanced 25/12", "34", "21", "19/50 (38.00%)", "61.82%", "26.25%", "301,714", "47,047"],
+            ["Config D", "Baseline 01/12", "34", "21", "10/50 (20.00%)", "61.82%", "58.62%", "350,594", "16,684"],
+            ["Config D", "Enhanced 25/12", "33", "22", "15/50 (30.00%)", "60.00%", "47.14%", "350,594", "35,776"],
+        ],
+    )
+    _add_para(
+        doc,
+        "Config A và prompt token đầu vào trùng khớp tuyệt đối với baseline (B=277.689, D=350.594, C=+25 token); "
+        "tỷ lệ bác bỏ FP tĩnh ở Config C giữ nguyên 127/131. Tuy nhiên, completion token tăng gần gấp đôi (+95%: "
+        "64.085 → 124.941), kéo theo Recall Config B tăng (+5 TP, 0 mất) nhưng tỷ lệ cảnh báo trên clean control tăng ở cả B/C/D. "
+        "Điều này khẳng định các chỉ số lịch sử không thể mặc định xem là tương đương khi mô hình nền có thể thay đổi độ dài/ngưỡng phát hiện theo thời gian. "
+        "Ngoài ra, EvaluationRunner gọi trực tiếp engine benchmark (không đi qua wrapper lọc diff/redaction của DispatcherAuditProcessor); "
+        "lớp guardrail sản xuất được xác minh riêng qua bộ 22 test hồi quy và tích hợp.",
+        bold_prefix="Nhận xét khoa học (*Naive F1 là chỉ số proxy do ground truth pilot chỉ gắn nhãn cục bộ): ",
+        italic=True,
+    )
+
     doc.add_paragraph()
     _add_para(
         doc,
         "Khóa đồng bộ batch (_batch_locks) và trạng thái _active_batch_ids mang phạm vi cục bộ trong một tiến trình "
         "(phù hợp triển khai đồ án đơn tiến trình); đối soát tự động khi khởi động chạy khi AUDITOR_DISABLE_WORKER không bật "
-        "(nếu tắt worker thì gọi POST /api/v1/batches/reconcile thủ công). Mọi kiểm thử GitHub và LLM trong giai đoạn này đều dùng mock "
-        "để không phát sinh chi phí API hay bình luận thật.",
+        "(nếu tắt worker thì gọi POST /api/v1/batches/reconcile thủ công). Đợt kiểm thử tự động API/batch dùng mock; đợt chạy lại "
+        "benchmark 100 ca (eval-run-e49ed31f) gọi gateway cục bộ http://localhost:20128/v1 và không đăng bất kỳ bình luận GitHub thật nào.",
         bold_prefix="Giới hạn vận hành: ",
     )
 

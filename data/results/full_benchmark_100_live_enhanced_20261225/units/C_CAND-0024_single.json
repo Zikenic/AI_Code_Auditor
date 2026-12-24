@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0024_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0024",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "276f3e891bf76a21f7769b67354e92cf52f39e29713b45bff896a694ae3685a7",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-108728c7f1\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The caller-supplied sort_column is interpolated directly into the SQL query and passed to cursor.execute without validation. An attacker can alter the ORDER BY clause, potentially changing query behavior or causing errors. Parameterized query placeholders do not bind SQL identifiers, so the column should be selected from a strict allowlist.\",\n      \"refined_title\": \"Unvalidated sort column is interpolated into SQL\",\n      \"refined_description\": \"sort_column is inserted verbatim into the ORDER BY clause. If it is attacker-controlled, crafted SQL syntax can change the query's ordering expression or cause query execution to fail.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1761,
+  "completion_tokens": 265,
+  "cost_usd": 0.009258,
+  "duration_seconds": 7.701,
+  "completed_at": "2026-12-24T18:43:28.785505+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

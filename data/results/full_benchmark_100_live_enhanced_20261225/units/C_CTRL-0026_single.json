@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0026_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0026",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "513d135d4838d32c1ad51e89c3580d84944883473771a9977845fae65bbf3715",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"ctrl_0026_redos_email.py\",\"start_line\":10,\"end_line\":16,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Email validator accepts a trailing newline\",\"description\":\"Python's `$` anchor can match immediately before a final newline. Consequently, an otherwise matching address followed by `\\\\n` can satisfy this pattern, and `validate_user_email` returns `True` for an input that includes that newline. This weakens the validation guarantee for callers that rely on the function to reject malformed email strings.\",\"suggestion\":\"Use `\\\\Z` for an absolute end-of-string anchor (or explicitly reject newline characters) and add a test for a valid-looking address followed by a newline.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1686,
+  "completion_tokens": 483,
+  "cost_usd": 0.012303,
+  "duration_seconds": 12.006,
+  "completed_at": "2026-12-24T18:56:05.231793+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

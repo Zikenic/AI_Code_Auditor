@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0017_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0017",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "6d21b7937d66a9772d371854a5e16d99d3c169cf1a05a57e1085c408fe446007",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"<target_file_path>\",\n      \"start_line\": 18,\n      \"end_line\": 18,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-74\",\n      \"alternative_cwes\": [],\n      \"severity\": \"low\",\n      \"confidence\": \"high\",\n      \"title\": \"LIKE wildcard characters in filter values are not escaped\",\n      \"description\": \"The value is inserted into a LIKE pattern without escaping SQL LIKE metacharacters. A value containing `%` or `_` therefore acts as a wildcard rather than being matched literally, so a contains filter can return rows that do not contain the supplied text. The same pattern construction occurs in the starts-with, ends-with, and insensitive filter functions on lines 22, 26, 30, and 33.\",\n      \"suggestion\": \"Escape `%` and `_` in the supplied value using the database's LIKE escape convention, and include an explicit ESCAPE clause where needed. Preserve the intended surrounding wildcards added by each filter.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 2037,
+  "completion_tokens": 718,
+  "cost_usd": 0.016881,
+  "duration_seconds": 15.814,
+  "completed_at": "2026-12-24T18:41:05.853515+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0035_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0035",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "e7716f4dcebdaebdcaf60a680c0f0c95041be6cffdc84f944665d2672d18e9ea",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0035_file_reader_traversal.py\",\"start_line\":13,\"end_line\":14,\"category_id\":4,\"primary_cwe\":\"CWE-22\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"User-controlled filename permits reading outside the upload directory\",\"description\":\"The client-supplied `user_filename` is joined to `STORAGE_DIR` without validating or constraining the resulting path. A filename containing parent-directory components can resolve to a file outside `/var/data/uploads`; an absolute path can also cause `os.path.join` to discard `STORAGE_DIR`. The subsequent `open` therefore may disclose files accessible to the process.\",\"suggestion\":\"Resolve the candidate path and verify with `os.path.commonpath` that it remains within the resolved storage directory before opening it. Reject absolute paths and traversal components, and consider symlink-safe file access if untrusted users can create entries in the upload directory.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1090,
+  "completion_tokens": 212,
+  "cost_usd": 0.00645,
+  "duration_seconds": 6.753,
+  "completed_at": "2026-12-24T18:25:59.653496+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

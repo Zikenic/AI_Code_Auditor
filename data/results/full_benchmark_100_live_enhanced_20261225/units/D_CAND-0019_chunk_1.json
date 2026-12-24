@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0019_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0019",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "c05e86ab9dc19fb98ac8de13873a7d1e02ab8875ad719fe6a27a344d701cff6b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":329,\"end_line\":337,\"category_id\":1,\"primary_cwe\":\"CWE-697\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Duplicate HTTP methods can bypass the route registration check\",\"description\":\"The duplicate-method check compares the existing route method to the caller-provided method before `AbstractRoute` uppercases it. For example, after registering `GET`, calling `add_route(\\\"get\\\", ...)` does not match the check, then `ResourceRoute` normalizes the new method to `GET` and registers a duplicate. Resolution silently selects the first route, leaving the newly registered handler unreachable and making route configuration behave differently from the apparent registration result.\",\"suggestion\":\"Normalize the method to uppercase before checking existing routes, or perform the check against the normalized method used to construct the route.\",\"category_1_impact\":\"inconsistent_return\"},{\"file_path\":\"aiohttp/web_urldispatcher.py\",\"start_line\":679,\"end_line\":699,\"category_id\":2,\"primary_cwe\":\"CWE-79\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Static directory listing inserts filesystem names into HTML without escaping\",\"description\":\"When `show_index` is enabled, directory names and file names are interpolated directly into HTML text and an `href` attribute. Filesystem entries can contain characters such as `<`, `>`, `&`, and quotes, so a crafted filename can inject markup or script into the listing served to users. The directory path is also interpolated into the heading and title at lines 679–704. This creates stored cross-site scripting wherever an attacker can cause such entries to exist in the served directory.\",\"suggestion\":\"HTML-escape text values and attribute values with an HTML escaping routine, and URL-encode each path component when constructing links.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 17603,
+  "completion_tokens": 924,
+  "cost_usd": 0.066669,
+  "duration_seconds": 19.765,
+  "completed_at": "2026-12-24T19:06:48.239215+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

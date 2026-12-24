@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CTRL-0023_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CTRL-0023",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "2454afd9dea83624fb299228fb470dc211b9e911db66f1649d617ba49968f6c5",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0023_retry_backoff_jitter.py\",\"start_line\":12,\"end_line\":12,\"category_id\":1,\"primary_cwe\":\"CWE-248\",\"alternative_cwes\":[\"CWE-400\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Large attempt values raise an uncaught OverflowError\",\"description\":\"For sufficiently large non-negative `attempt` values (for example, 1024), `2 ** attempt` produces an integer too large to convert to a float. Multiplying it by the float `base_delay` raises `OverflowError` before `min(..., max_delay)` can cap the result. A caller supplying such an attempt value therefore cannot obtain a backoff delay, and repeated calls can disrupt retry processing.\",\"suggestion\":\"Cap the attempt or the exponent before computing the power, or compare against the maximum delay and return the cap without constructing an excessively large intermediate value.\",\"category_1_impact\":\"unhandled_exception\"}]}",
+  "prompt_tokens": 1312,
+  "completion_tokens": 722,
+  "cost_usd": 0.014766,
+  "duration_seconds": 16.187,
+  "completed_at": "2026-12-24T19:18:56.591768+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0020_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0020",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "bfe5b3f41fa62f7e3b87300c3419814b513dd57d79091ab1eb71f79a12e6edcb",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"src/werkzeug/security.py\",\"start_line\":37,\"end_line\":44,\"category_id\":2,\"primary_cwe\":\"CWE-400\",\"alternative_cwes\":[\"CWE-789\"],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Untrusted hash parameters can exhaust CPU or memory during password verification\",\"description\":\"check_password_hash passes the method embedded in the stored hash directly to _hash_internal. That method controls scrypt's n, r, and p values, which are parsed here and used without upper bounds to derive maxmem and invoke hashlib.scrypt. A crafted or corrupted stored hash can therefore request excessive work or memory and cause resource exhaustion during verification. The PBKDF2 iteration count parsed at lines 59-65 is likewise unbounded and can force excessive CPU use.\",\"suggestion\":\"Validate and cap scrypt parameters and PBKDF2 iterations before invoking the KDF, and reject malformed or out-of-policy stored hashes without performing expensive work.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 3287,
+  "completion_tokens": 572,
+  "cost_usd": 0.018441,
+  "duration_seconds": 13.266,
+  "completed_at": "2026-12-24T19:07:01.523808+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

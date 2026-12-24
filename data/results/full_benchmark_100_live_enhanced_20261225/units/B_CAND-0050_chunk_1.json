@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0050_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0050",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "0784a18d8ec7875e24700ee610fa83a65e050e9e427afbd6d945b0e11cf4d29c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"cand_0050_cors_credentials.py\",\n      \"start_line\": 11,\n      \"end_line\": 12,\n      \"category_id\": 6,\n      \"primary_cwe\": \"CWE-942\",\n      \"alternative_cwes\": [\"CWE-346\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Reflects arbitrary origins while allowing credentials\",\n      \"description\": \"The function places the supplied origin directly into Access-Control-Allow-Origin and enables Access-Control-Allow-Credentials. If an attacker can cause a victim's browser to access an endpoint using these headers, the attacker's origin is permitted to read the credentialed response. The origin must be checked against an explicit trusted allowlist before it is returned.\",\n      \"suggestion\": \"Return the requesting origin only when it exactly matches an explicit allowlist of trusted origins; otherwise omit the CORS permission headers. Do not use a wildcard with credentialed CORS.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1059,
+  "completion_tokens": 422,
+  "cost_usd": 0.009507,
+  "duration_seconds": 10.447,
+  "completed_at": "2026-12-24T18:28:07.327702+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

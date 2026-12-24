@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0021_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0021",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "760c1145fa867f9bc65718fc6d8294c67da267b1ec5f9b85fc5ebd7655da71cd",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-79b4cd429d\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The assertion checks that a configured package spec and its origin exist. This is configuration validation, not a request-path security boundary; removing the assertion can change the resulting configuration error but does not by itself establish a reachable vulnerability.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-d4a7d6c258\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"This assertion checks the package spec origin during static-directory configuration. The generic warning about assert does not demonstrate a concrete defect in this code path.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-653322a852\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"This assertion verifies that a configured package static directory exists. It is a configuration check, and the finding identifies no concrete security or functional failure caused by using assert here.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-4f8afc9190\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The bare raise in the OSError handler re-raises the currently handled exception, preserving its original traceback. Explicit exception chaining is not needed for this operation.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-ruff-df62af2c1c\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The RuntimeError is raised while handling FileNotFoundError, so Python already preserves the original exception as its implicit cause. The lack of an explicit `from` clause is not a concrete flaw.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"starlette/staticfiles.py\",\n      \"start_line\": 161,\n      \"end_line\": 161,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-22\",\n      \"alternative_cwes\": [\n        \"CWE-180\"\n      ],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"commonprefix check permits traversal into sibling directories\",\n      \"description\": \"`os.path.commonprefix` compares characters rather than path components. If the configured directory is `/srv/static`, a normalized request path such as `../static-secret/file` can resolve to `/srv/static-secret/file`; its string prefix is still `/srv/static`, so this check accepts it and `os.stat` can serve the file. This bypasses the intended restriction to the configured static directory.\",\n      \"suggestion\": \"Use a path-component-aware containment check, such as `os.path.commonpath([full_path, directory]) == directory`, while accounting for platform-specific path semantics. Keep the resolved target and directory consistently normalized before comparison.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 3708,
+  "completion_tokens": 1152,
+  "cost_usd": 0.028404,
+  "duration_seconds": 23.79,
+  "completed_at": "2026-12-24T18:42:53.152595+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

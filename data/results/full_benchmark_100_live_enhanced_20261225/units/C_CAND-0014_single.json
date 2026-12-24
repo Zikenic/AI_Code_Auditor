@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0014_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0014",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "5ba6518bdf7216b8180f480d0809dd34bb364ef8ea93785b506e03e94d14ecbc",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-bee2d1e47e\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"The assert is an invariant guard in Extract.as_sql(): resolve_expression() rejects unsupported output-field types before SQL compilation. The assert itself is not a concrete security or functional defect for valid expressions; disabling assertions could affect only an invalid expression that bypasses the normal validation path.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    },\n    {\n      \"finding_id\": \"static-semgrep-4f93739313\",\n      \"triage\": \"likely_false_positive\",\n      \"rationale\": \"Now subclasses Func, but its SQL template is the fixed literal CURRENT_TIMESTAMP and its PostgreSQL override supplies the fixed literal STATEMENT_TIMESTAMP(). No user-controlled data is interpolated into either template, so the shown implementation does not create a SQL injection path.\",\n      \"refined_title\": null,\n      \"refined_description\": null\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 4537,
+  "completion_tokens": 490,
+  "cost_usd": 0.020961,
+  "duration_seconds": 11.91,
+  "completed_at": "2026-12-24T18:40:20.959463+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0026_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0026",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "d6a16b037ffb8c67b79094baa5761e30c2611ff8ee941b947f916d9b38cde16b",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"paramiko/transport.py\",\"start_line\":839,\"end_line\":840,\"category_id\":1,\"primary_cwe\":\"CWE-772\",\"alternative_cwes\":[\"CWE-400\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Timed-out channel opens leave pending channel state behind\",\"description\":\"When opening a channel times out, this branch raises without removing the channel entry, its event, or its entry in channels_seen. Repeated timeouts can accumulate stale per-channel state and consume memory for the lifetime of the transport; a late open response may also interact with the abandoned channel.\",\"suggestion\":\"On timeout, remove the channel and associated event/state under the transport lock, and ensure a late response for that channel is safely ignored or cleaned up.\",\"category_1_impact\":\"resource_exhaustion\"},{\"file_path\":\"paramiko/transport.py\",\"start_line\":1003,\"end_line\":1021,\"category_id\":1,\"primary_cwe\":\"CWE-362\",\"alternative_cwes\":[\"CWE-667\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Concurrent global requests overwrite shared response state\",\"description\":\"Each waiting call replaces the single shared completion_event, and all callers later read the single shared global_response. If two threads issue waiting global requests concurrently, a reply can signal only the most recently installed event, leaving another caller blocked indefinitely or causing callers to observe a response belonging to a different request. This makes concurrent global requests unreliable and can hang application threads.\",\"suggestion\":\"Serialize waiting global requests with a dedicated lock, or track pending requests and their responses individually so each reply completes the correct caller.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 17234,
+  "completion_tokens": 789,
+  "cost_usd": 0.063537,
+  "duration_seconds": 17.406,
+  "completed_at": "2026-12-24T19:08:24.312600+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

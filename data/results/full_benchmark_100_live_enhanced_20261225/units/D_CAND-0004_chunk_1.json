@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0004_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0004",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "95c0474d2877b4951b237fc06ef839fd99cb29432b494551621f35079de5f124",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"cand_0004_token_bucket.py\",\"start_line\":16,\"end_line\":18,\"category_id\":1,\"primary_cwe\":\"CWE-682\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Failed consumption permanently reduces the token balance\",\"description\":\"The method subtracts the requested amount before checking whether the balance is negative. When a request exceeds the available tokens, it returns False but leaves the bucket in a negative state. With no refill or rollback, subsequent valid consumption attempts also fail, causing persistent state corruption and denial of service for this limiter instance.\",\"suggestion\":\"Check that the requested amount is no greater than the current balance before subtracting, or restore the prior balance when rejecting the request.\",\"category_1_impact\":\"state_corruption\"},{\"file_path\":\"cand_0004_token_bucket.py\",\"start_line\":16,\"end_line\":16,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"high\",\"confidence\":\"high\",\"title\":\"Negative consumption amounts increase the token balance\",\"description\":\"There is no validation that amount is non-negative. Passing a negative value makes the subtraction increase self.tokens, allowing callers to inflate the balance beyond capacity and then consume more tokens than the configured limit permits.\",\"suggestion\":\"Reject negative amounts before changing the balance; consider also enforcing that amount is an integer of the expected type.\",\"category_1_impact\":null},{\"file_path\":\"cand_0004_token_bucket.py\",\"start_line\":10,\"end_line\":12,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Negative capacity creates a permanently unusable limiter\",\"description\":\"The constructor accepts a negative capacity and initializes tokens to that value. Any non-negative consumption then leaves the balance negative, so consume always returns False. This silently creates a limiter that cannot accept requests.\",\"suggestion\":\"Validate that capacity is non-negative (or strictly positive if zero-capacity limiters are not intended) before initializing the bucket.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1132,
+  "completion_tokens": 711,
+  "cost_usd": 0.014061,
+  "duration_seconds": 15.703,
+  "completed_at": "2026-12-24T19:02:18.803087+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

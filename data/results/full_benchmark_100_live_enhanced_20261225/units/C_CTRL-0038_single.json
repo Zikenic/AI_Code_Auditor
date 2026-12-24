@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0038_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0038",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "86d5bc6853f8b5f9fa5f5b3fa1d58df031cf8612d6e857d1e61b47adcb315280",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"triage_decisions\":[],\"additional_findings\":[{\"file_path\":\"ctrl_0038_file_upload_ext.py\",\"start_line\":15,\"end_line\":21,\"category_id\":2,\"primary_cwe\":\"CWE-20\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"Upload accepts arbitrary bytes with a .png extension\",\"description\":\"The code validates only the client-supplied filename suffix. It writes file_bytes unchanged without checking that they are a valid PNG, so non-PNG data can be stored under a .png filename despite the stated PNG-only restriction. This can cause downstream consumers to handle unexpected content as an image; the excerpt does not establish whether that content is later served or executed.\",\"suggestion\":\"Validate the uploaded bytes with a trusted PNG decoder or equivalent format check before writing, and reject invalid or malformed images.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 1745,
+  "completion_tokens": 531,
+  "cost_usd": 0.0132,
+  "duration_seconds": 12.536,
+  "completed_at": "2026-12-24T18:59:00.069741+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

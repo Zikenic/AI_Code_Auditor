@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CTRL-0015_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CTRL-0015",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "9d3addd42d147aa835c495503d16a8107a310f6f66483f3db7108f23ba6ea5f8",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [],\n  \"additional_findings\": [\n    {\n      \"file_path\": \"ctrl_0015_transport_auth.py\",\n      \"start_line\": 18,\n      \"end_line\": 20,\n      \"category_id\": 2,\n      \"primary_cwe\": \"CWE-176\",\n      \"alternative_cwes\": [],\n      \"severity\": \"low\",\n      \"confidence\": \"high\",\n      \"title\": \"A lone Unicode surrogate can make token verification raise\",\n      \"description\": \"The type checks accept any Python str, including strings containing unpaired surrogate code points. Encoding such a string with the default strict UTF-8 error handling raises UnicodeEncodeError, so verification can fail with an exception instead of returning False. This is reachable with malformed string input and could interrupt a request-handling path.\",\n      \"suggestion\": \"Reject strings that cannot be encoded as UTF-8, or catch UnicodeEncodeError and return False before comparing the encoded tokens.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 1724,
+  "completion_tokens": 456,
+  "cost_usd": 0.012012,
+  "duration_seconds": 11.097,
+  "completed_at": "2026-12-24T18:53:41.799431+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

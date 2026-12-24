@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0006_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0006",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "971d7e3c748a967480f5133f4a852983f5e124d45fef40dd8599f9f45c9dc5d2",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":317,\"end_line\":320,\"category_id\":1,\"primary_cwe\":\"CWE-755\",\"alternative_cwes\":[\"CWE-670\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"LocalCache assignment fails for the default limit and evicts entries on updates\",\"description\":\"With the default `limit=None`, the first assignment evaluates `len(self) >= self.limit` and raises `TypeError`, so the cache cannot be used unless a numeric limit is supplied. With a numeric limit, assigning to an existing key while the cache is full also removes the oldest entry before updating that key, unnecessarily evicting an unrelated cached item. A nonpositive limit can attempt to pop from an empty cache and raise `KeyError`.\",\"suggestion\":\"Define and validate the behavior of an unset or nonpositive limit, and only evict when inserting a new key that would exceed the configured capacity; updating an existing key should not evict another entry.\",\"category_1_impact\":\"unhandled_exception\"},{\"file_path\":\"scrapy/utils/datatypes.py\",\"start_line\":287,\"end_line\":291,\"category_id\":1,\"primary_cwe\":\"CWE-694\",\"alternative_cwes\":[],\"severity\":\"low\",\"confidence\":\"high\",\"title\":\"MergeDict.items() includes shadowed duplicate keys\",\"description\":\"`MergeDict` documents that the first occurrence of a key wins, and `__getitem__` follows that rule. However, `items()` concatenates every backing mapping's items without filtering keys already provided by an earlier mapping. When mappings share a key, `items()` therefore returns duplicate entries, including a value that lookup would never expose, making enumeration inconsistent with the merged dictionary view.\",\"suggestion\":\"Build the item list using the same first-mapping-wins precedence as `__getitem__`, skipping keys already included from earlier mappings.\",\"category_1_impact\":\"inconsistent_return\"}]}",
+  "prompt_tokens": 7356,
+  "completion_tokens": 754,
+  "cost_usd": 0.033378,
+  "duration_seconds": 16.593,
+  "completed_at": "2026-12-24T19:02:48.326117+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

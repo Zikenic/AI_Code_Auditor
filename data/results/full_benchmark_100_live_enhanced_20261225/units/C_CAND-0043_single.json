@@ -1,0 +1,21 @@
+{
+  "unit_id": "C_CAND-0043_single",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "C",
+  "case_id": "CAND-0043",
+  "chunk_index": null,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "38c196f748d9ef53d9d9ac95727982bf703794f630e9650f098b0827167e26b3",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"triage_decisions\": [\n    {\n      \"finding_id\": \"static-ruff-65e8a60d40\",\n      \"triage\": \"confirmed\",\n      \"rationale\": \"The function directly computes an MD5 digest of the supplied password and returns it. MD5 is unsuitable for password storage because it is fast to compute and the code applies no salt or password-specific work factor, making offline guessing of a leaked digest substantially easier.\",\n      \"refined_title\": \"Password stored with unsalted MD5\",\n      \"refined_description\": \"Line 11 hashes the password using MD5 and returns the digest. If these digests are used for password storage, an attacker who obtains them can efficiently test password guesses. Use a password-hashing scheme such as Argon2id, scrypt, or bcrypt with a unique salt and appropriate work parameters.\"\n    }\n  ],\n  \"additional_findings\": []\n}",
+  "prompt_tokens": 1727,
+  "completion_tokens": 250,
+  "cost_usd": 0.008931,
+  "duration_seconds": 7.639,
+  "completed_at": "2026-12-24T18:48:28.701321+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

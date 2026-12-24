@@ -1,0 +1,21 @@
+{
+  "unit_id": "D_CAND-0026_chunk_2",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "D",
+  "case_id": "CAND-0026",
+  "chunk_index": 2,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "ca94fdb31c03fdf4c3097dfafab184e84c64280a51eeb6120deb9bbc2d7306fe",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"paramiko/transport.py\",\"start_line\":1758,\"end_line\":1761,\"category_id\":2,\"primary_cwe\":\"CWE-1284\",\"alternative_cwes\":[],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Packet-size sanitization uses the window-size maximum\",\"description\":\"When a caller supplies `max_packet_size`, this method clamps it against `MAX_WINDOW_SIZE` instead of the packet-size limit. Since the window-size maximum can exceed the intended maximum packet size, an oversized packet limit is accepted and returned. This can cause channels to advertise or use packet sizes beyond the implementation's packet-size bound, undermining the intended resource and protocol limit.\",\"suggestion\":\"Clamp `max_packet_size` to `MAX_PACKET_SIZE` rather than `MAX_WINDOW_SIZE`.\",\"category_1_impact\":null}]}",
+  "prompt_tokens": 17127,
+  "completion_tokens": 404,
+  "cost_usd": 0.057441,
+  "duration_seconds": 27.734,
+  "completed_at": "2026-12-24T19:08:34.642770+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

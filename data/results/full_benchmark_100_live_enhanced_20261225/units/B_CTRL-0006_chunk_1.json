@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CTRL-0006_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CTRL-0006",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "f2bfffa2b5c2db3f220800cdddfa45bb3cc33fc8a078d43324152c39717acfd0",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\"findings\":[{\"file_path\":\"ctrl_0006_bounded_multipart.py\",\"start_line\":18,\"end_line\":18,\"category_id\":1,\"primary_cwe\":\"CWE-670\",\"alternative_cwes\":[\"CWE-20\"],\"severity\":\"medium\",\"confidence\":\"high\",\"title\":\"Boundary marker can be matched inside unrelated parameter values\",\"description\":\"The search accepts the first occurrence of `boundary=` anywhere in the header, without checking that it begins a MIME parameter. For example, a header containing `foo=\\\"boundary=abc\\\"` but no actual boundary parameter is parsed as boundary `abc`. This can make callers treat a malformed or unrelated header value as the multipart delimiter.\",\"suggestion\":\"Parse the media type and semicolon-delimited parameters, matching `boundary` only as a parameter name and validating its quoting and value syntax.\",\"category_1_impact\":\"incorrect_computation\"}]}",
+  "prompt_tokens": 1310,
+  "completion_tokens": 536,
+  "cost_usd": 0.01197,
+  "duration_seconds": 13.06,
+  "completed_at": "2026-12-24T18:29:02.037747+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}

@@ -1,0 +1,21 @@
+{
+  "unit_id": "B_CAND-0008_chunk_1",
+  "run_id": "eval-run-e49ed31f",
+  "configuration": "B",
+  "case_id": "CAND-0008",
+  "chunk_index": 1,
+  "model_id": "cx/gpt-6-luna",
+  "manifest_sha256": "3025b933ff0fe33575d6ab70cfe96f2b21fa0d94fab2934702d21bccbb0b21cf",
+  "prompt_hash": "747efae553a1745dcbdeb7eebeba2d6c73528e9ca331713795411c7c4a34d07c",
+  "status": "success",
+  "is_complete": true,
+  "raw_response": "{\n  \"findings\": [\n    {\n      \"file_path\": \"multipart/multipart.py\",\n      \"start_line\": 763,\n      \"end_line\": 778,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-400\",\n      \"alternative_cwes\": [\"CWE-20\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Querystring size limit is not enforced\",\n      \"description\": \"When a write exceeds max_size, data_len is truncated, but _internal_write returns len(data) rather than the supplied length. Consequently, _current_size is incremented by the full input length, and the parser may process the entire chunk despite the configured limit. Its separator and equals-sign searches also operate on the full data buffer, so even when the loop is limited to data_len, callbacks can receive slices extending beyond the limit. A caller relying on max_size to bound parsing or resource use can therefore have input beyond the configured limit processed.\",\n      \"suggestion\": \"Make _internal_write return the number of bytes actually processed and constrain all searches and callback slice endpoints to the permitted prefix. Ensure _current_size is updated only by that processed count.\",\n      \"category_1_impact\": \"incorrect_computation\"\n    },\n    {\n      \"file_path\": \"multipart/multipart.py\",\n      \"start_line\": 923,\n      \"end_line\": 931,\n      \"category_id\": 1,\n      \"primary_cwe\": \"CWE-670\",\n      \"alternative_cwes\": [],\n      \"severity\": \"medium\",\n      \"confidence\": \"high\",\n      \"title\": \"Finalizing a trailing name-only query field omits field_end\",\n      \"description\": \"In non-strict mode, a name-only field at the end of input is emitted through field_name while the parser remains in STATE_FIELD_NAME. finalize() emits field_end only for STATE_FIELD_DATA, so input such as `foo` produces no field_end callback for that field. Consumers that use field_end to commit or finalize each field can lose or leave the final field incomplete.\",\n      \"suggestion\": \"At finalization, handle STATE_FIELD_NAME as an active field and emit field_end for it, while preserving the intended strict-parsing behavior.\",\n      \"category_1_impact\": \"inconsistent_return\"\n    },\n    {\n      \"file_path\": \"multipart/multipart.py\",\n      \"start_line\": 419,\n      \"end_line\": 426,\n      \"category_id\": 4,\n      \"primary_cwe\": \"CWE-22\",\n      \"alternative_cwes\": [\"CWE-73\"],\n      \"severity\": \"high\",\n      \"confidence\": \"high\",\n      \"title\": \"Client-supplied upload filename is joined to the upload directory without sanitization\",\n      \"description\": \"When UPLOAD_DIR and UPLOAD_KEEP_FILENAME are enabled, the client-supplied filename is split for its extension but its base path is otherwise preserved and joined directly to file_dir. A filename containing traversal components can escape the configured directory; an absolute filename can cause os.path.join to discard file_dir. Opening the resulting path with `w+b` can create or truncate files at unintended writable locations.\",\n      \"suggestion\": \"Reduce the client filename to a validated basename, reject path separators and traversal components, and verify the resolved destination remains beneath the configured upload directory. Use exclusive safe file creation rather than opening an attacker-selected path with truncation.\",\n      \"category_1_impact\": null\n    }\n  ]\n}",
+  "prompt_tokens": 10324,
+  "completion_tokens": 1189,
+  "cost_usd": 0.048807,
+  "duration_seconds": 24.566,
+  "completed_at": "2026-12-24T18:18:55.128777+00:00",
+  "failure_reason": null,
+  "stop_reason": null,
+  "telemetry": {}
+}
