@@ -354,9 +354,20 @@ class GitWorkspaceProvider:
             except GitCommandError as e:
                 raise CommitNotFoundError(f"Base commit {base_sha} could not be resolved in repository.") from e
 
-            diff_range = f"{base_sha}..{head_sha}"
-            names_raw = self._run_git(["diff", "--name-only", diff_range], cwd=workspace)
-            patch_raw = self._run_git(["diff", diff_range], cwd=workspace)
+            # Prefer three-dot merge-base diff so unrelated base branch commits are excluded.
+            # Fall back to two-dot diff only if merge-base cannot be computed (e.g., shallow clone).
+            diff_range = f"{base_sha}...{head_sha}"
+            try:
+                names_raw = self._run_git(["-c", "core.quotepath=false", "diff", "--name-only", diff_range], cwd=workspace)
+                patch_raw = self._run_git(["diff", diff_range], cwd=workspace)
+            except GitCommandError:
+                logger.warning(
+                    "Merge-base diff %s failed (possibly shallow clone); falling back to two-dot diff.",
+                    diff_range,
+                )
+                diff_range = f"{base_sha}..{head_sha}"
+                names_raw = self._run_git(["-c", "core.quotepath=false", "diff", "--name-only", diff_range], cwd=workspace)
+                patch_raw = self._run_git(["diff", diff_range], cwd=workspace)
         else:
             # No base_sha provided; check if head has a parent commit
             has_parent = False
@@ -368,12 +379,12 @@ class GitWorkspaceProvider:
 
             if has_parent:
                 diff_range = f"{head_sha}~1..{head_sha}"
-                names_raw = self._run_git(["diff", "--name-only", diff_range], cwd=workspace)
+                names_raw = self._run_git(["-c", "core.quotepath=false", "diff", "--name-only", diff_range], cwd=workspace)
                 patch_raw = self._run_git(["diff", diff_range], cwd=workspace)
             else:
                 # Root commit: diff-tree against empty tree
                 names_raw = self._run_git(
-                    ["diff-tree", "--no-commit-id", "--name-only", "-r", head_sha],
+                    ["-c", "core.quotepath=false", "diff-tree", "--no-commit-id", "--name-only", "-r", head_sha],
                     cwd=workspace,
                 )
                 patch_raw = self._run_git(["show", head_sha], cwd=workspace)

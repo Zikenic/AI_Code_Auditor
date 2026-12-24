@@ -9,7 +9,7 @@ from typing import Any
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, joinedload
 
-from auditor.db.models import AuditRecord, FindingRecord, RepositoryRecord
+from auditor.db.models import AuditBatchRecord, AuditRecord, FindingRecord, RepositoryRecord
 from auditor.models.finding import PredictedFinding
 
 logger = logging.getLogger(__name__)
@@ -60,10 +60,12 @@ class AuditRepository:
         configuration: str = "D",
         delivery_id: str | None = None,
         provenance: dict[str, Any] | None = None,
+        batch_id: str | None = None,
     ) -> AuditRecord:
         """Create and persist a new pending audit record."""
         audit = AuditRecord(
             repository_id=repository_id,
+            batch_id=batch_id,
             request_id=request_id,
             head_commit=head_commit,
             base_commit=base_commit,
@@ -175,9 +177,10 @@ class AuditRepository:
                 exp.completed_at = now
                 self.session.flush()
 
-        # 2. Select next eligible candidate (pending, or expired running with retries remaining)
+        # 2. Select next eligible candidate (non-batch jobs; batch coordinator claims batch items directly)
         candidate_stmt = (
             select(AuditRecord)
+            .where(AuditRecord.batch_id.is_(None))
             .where(
                 (AuditRecord.status == "pending")
                 | (
@@ -207,6 +210,90 @@ class AuditRepository:
         job.retry_count += 1
         self.session.flush()
         return job
+
+    def claim_specific_job(
+        self,
+        audit_id: str,
+        worker_id: str,
+        lease_seconds: int = 120,
+    ) -> AuditRecord | None:
+        """Atomically claim a specific audit job using SQLite BEGIN IMMEDIATE + claim fencing."""
+        bind = self.session.get_bind()
+        if bind and bind.dialect.name == "sqlite":
+            try:
+                self.session.connection().execute(text("BEGIN IMMEDIATE"))
+            except Exception:
+                pass
+
+        now = datetime.now(UTC)
+        cutoff = now - timedelta(seconds=lease_seconds)
+
+        job = self.get_audit(audit_id)
+        if job is None:
+            return None
+
+        is_expired_running = False
+        if job.status == "running":
+            ref_ts = job.last_heartbeat_at or job.locked_at
+            if ref_ts is not None:
+                if ref_ts.tzinfo is None:
+                    ref_ts = ref_ts.replace(tzinfo=UTC)
+                is_expired_running = ref_ts < cutoff and job.retry_count < job.max_retries
+
+        if job.status != "pending" and not is_expired_running:
+            return None
+
+        job.status = "running"
+        job.locked_by = worker_id
+        job.claim_token = uuid.uuid4().hex
+        job.locked_at = now
+        job.last_heartbeat_at = now
+        job.retry_count += 1
+        self.session.flush()
+        return job
+
+    def recover_stale_batch_jobs(self, batch_id: str, lease_seconds: int = 120) -> int:
+        """Mark expired running batch audits as failed so they can be retried cleanly."""
+        now = datetime.now(UTC)
+        cutoff = now - timedelta(seconds=lease_seconds)
+        stmt = (
+            select(AuditRecord)
+            .where(AuditRecord.batch_id == batch_id)
+            .where(AuditRecord.status == "running")
+        )
+        recovered = 0
+        for job in self.session.scalars(stmt).all():
+            ref_ts = job.last_heartbeat_at or job.locked_at
+            if ref_ts is None:
+                continue
+            if ref_ts.tzinfo is None:
+                ref_ts = ref_ts.replace(tzinfo=UTC)
+            if ref_ts < cutoff:
+                # Convert any unresolved outstanding reservation conservatively into unknown consumption
+                prov = dict(job.provenance or {})
+                usage = dict(prov.get("usage") or {}) if isinstance(prov.get("usage"), dict) else {}
+                outstanding_res = float(usage.get("reserved_cost_usd") or 0.0)
+                if outstanding_res > 0.0:
+                    prev_unk = float(usage.get("cumulative_unknown_cost_usd", usage.get("unknown_cost_usd")) or 0.0)
+                    usage["cumulative_unknown_cost_usd"] = round(prev_unk + outstanding_res, 6)
+                    usage["unknown_cost_usd"] = round(float(usage.get("unknown_cost_usd") or 0.0) + outstanding_res, 6)
+                    usage["reserved_cost_usd"] = 0.0
+                    usage["reservation_converted_to_unknown"] = True
+                    prov["usage"] = usage
+                    job.provenance = prov
+
+                job.status = "failed"
+                job.error_message = (
+                    f"Batch execution interrupted (lease expired after {lease_seconds}s); eligible for retry."
+                )
+                job.locked_by = None
+                job.locked_at = None
+                job.claim_token = None
+                job.completed_at = now
+                recovered += 1
+        if recovered:
+            self.session.flush()
+        return recovered
 
     def heartbeat_audit(
         self,
@@ -547,10 +634,14 @@ class AuditRepository:
         repository_full_name: str | None = None,
         pr_number: int | None = None,
         status: str | None = None,
+        configuration: str | None = None,
+        batch_id: str | None = None,
+        sort_by: str = "created_at",
+        sort_order: str = "desc",
         limit: int = 50,
         offset: int = 0,
     ) -> tuple[list[AuditRecord], int]:
-        """List audits with optional filters and pagination."""
+        """List audits with optional filters, sorting, and pagination."""
         base_stmt = select(AuditRecord).options(
             joinedload(AuditRecord.repository),
             joinedload(AuditRecord.findings),
@@ -573,10 +664,247 @@ class AuditRepository:
             base_stmt = base_stmt.where(AuditRecord.status == status)
             count_stmt = count_stmt.where(AuditRecord.status == status)
 
+        if configuration:
+            base_stmt = base_stmt.where(AuditRecord.configuration == configuration.upper())
+            count_stmt = count_stmt.where(AuditRecord.configuration == configuration.upper())
+
+        if batch_id:
+            base_stmt = base_stmt.where(AuditRecord.batch_id == batch_id)
+            count_stmt = count_stmt.where(AuditRecord.batch_id == batch_id)
+
+        sort_col_map = {
+            "created_at": AuditRecord.created_at,
+            "duration_seconds": AuditRecord.duration_seconds,
+            "status": AuditRecord.status,
+            "configuration": AuditRecord.configuration,
+            "pr_number": AuditRecord.pr_number,
+        }
+        sort_col = sort_col_map.get(sort_by, AuditRecord.created_at)
+        order_expr = sort_col.asc() if sort_order.lower() == "asc" else sort_col.desc()
+
         total = int(self.session.scalar(count_stmt) or 0)
-        items_stmt = base_stmt.order_by(AuditRecord.created_at.desc()).offset(offset).limit(limit)
+        items_stmt = base_stmt.order_by(order_expr).offset(offset).limit(limit)
         items = list(self.session.scalars(items_stmt).unique().all())
         return items, total
+
+    def create_batch(
+        self,
+        repository_id: str,
+        configuration: str,
+        max_concurrency: int = 2,
+        budget_limit_usd: float | None = None,
+        per_audit_budget_usd: float | None = None,
+        estimated_cost_usd: float = 0.0,
+        publish_github_comments: bool = False,
+        force_rescan: bool = False,
+        skipped_count: int = 0,
+        metadata_json: dict[str, Any] | None = None,
+    ) -> AuditBatchRecord:
+        """Create and persist a bulk PR review batch record."""
+        batch = AuditBatchRecord(
+            repository_id=repository_id,
+            configuration=configuration.upper(),
+            status="pending",
+            max_concurrency=max_concurrency,
+            budget_limit_usd=budget_limit_usd,
+            per_audit_budget_usd=per_audit_budget_usd,
+            estimated_cost_usd=round(estimated_cost_usd, 6),
+            actual_cost_usd=0.0,
+            total_tokens=0,
+            publish_github_comments=publish_github_comments,
+            force_rescan=force_rescan,
+            skipped_count=skipped_count,
+            metadata_json=metadata_json or {},
+        )
+        self.session.add(batch)
+        self.session.flush()
+        return batch
+
+    def get_batch(self, batch_id: str) -> AuditBatchRecord | None:
+        """Retrieve a batch record with repository and linked audits."""
+        stmt = (
+            select(AuditBatchRecord)
+            .options(
+                joinedload(AuditBatchRecord.repository),
+                joinedload(AuditBatchRecord.audits).joinedload(AuditRecord.findings),
+            )
+            .where(AuditBatchRecord.id == batch_id)
+        )
+        return self.session.scalar(stmt)
+
+    def list_batches(self, limit: int = 50, offset: int = 0) -> tuple[list[AuditBatchRecord], int]:
+        """List bulk review batches ordered by newest first."""
+        count_stmt = select(func.count(AuditBatchRecord.id))
+        total = int(self.session.scalar(count_stmt) or 0)
+        stmt = (
+            select(AuditBatchRecord)
+            .options(
+                joinedload(AuditBatchRecord.repository),
+                joinedload(AuditBatchRecord.audits).joinedload(AuditRecord.findings),
+            )
+            .order_by(AuditBatchRecord.created_at.desc())
+            .offset(offset)
+            .limit(limit)
+        )
+        items = list(self.session.scalars(stmt).unique().all())
+        return items, total
+
+    def get_latest_audit_for_pr(
+        self,
+        repository_id: str,
+        pr_number: int,
+    ) -> AuditRecord | None:
+        """Return the most recent audit record for a given repository and PR number."""
+        stmt = (
+            select(AuditRecord)
+            .options(joinedload(AuditRecord.findings))
+            .where(AuditRecord.repository_id == repository_id)
+            .where(AuditRecord.pr_number == pr_number)
+            .order_by(AuditRecord.created_at.desc())
+            .limit(1)
+        )
+        return self.session.scalar(stmt)
+
+    def update_batch_rollup(self, batch_id: str) -> AuditBatchRecord | None:
+        """Recompute batch status, actual cost, and token totals from linked audits."""
+        batch = self.get_batch(batch_id)
+        if not batch:
+            return None
+
+        audits = list(batch.audits or [])
+        statuses = [a.status for a in audits]
+        actual_cost = 0.0
+        unknown_cost = 0.0
+        unknown_count = 0
+        reserved_cost = 0.0
+        total_tokens = 0
+        for a in audits:
+            usage = (a.provenance or {}).get("usage")
+            if isinstance(usage, dict):
+                actual_cost += float(usage.get("cumulative_actual_cost_usd", usage.get("actual_cost_usd")) or 0.0)
+                u_unk = float(usage.get("cumulative_unknown_cost_usd", usage.get("unknown_cost_usd")) or 0.0)
+                if u_unk > 0:
+                    unknown_cost += u_unk
+                    unknown_count += 1
+                reserved_cost += float(usage.get("reserved_cost_usd") or 0.0)
+                total_tokens += int(usage.get("cumulative_total_tokens", usage.get("total_tokens")) or 0)
+
+        batch.actual_cost_usd = round(actual_cost, 6)
+        batch.total_tokens = total_tokens
+        batch.updated_at = datetime.now(UTC)
+
+        meta = dict(batch.metadata_json or {})
+        meta["unknown_cost_usd"] = round(unknown_cost, 6)
+        meta["unknown_cost_count"] = unknown_count
+        meta["reserved_cost_usd"] = round(reserved_cost, 6)
+        if batch.budget_limit_usd is not None:
+            meta["remaining_budget_usd"] = round(
+                max(0.0, float(batch.budget_limit_usd) - actual_cost - unknown_cost - reserved_cost), 6
+            )
+        batch.metadata_json = meta
+
+        if not audits:
+            batch.status = "completed"
+            batch.completed_at = datetime.now(UTC)
+        elif any(s == "running" for s in statuses):
+            batch.status = "running"
+            batch.completed_at = None
+        elif any(s == "pending" for s in statuses):
+            if any(s in ("completed", "partial", "failed") for s in statuses):
+                batch.status = "running"
+            else:
+                batch.status = "pending"
+            batch.completed_at = None
+        elif all(s == "completed" for s in statuses):
+            batch.status = "completed"
+            batch.completed_at = datetime.now(UTC)
+        elif all(s == "failed" for s in statuses):
+            batch.status = "failed"
+            batch.completed_at = datetime.now(UTC)
+        else:
+            batch.status = "partial"
+            batch.completed_at = datetime.now(UTC)
+
+        self.session.flush()
+        return batch
+
+    def get_overview_stats(self) -> dict[str, Any]:
+        """Compute live dashboard statistics directly from persistent database records."""
+        status_rows = self.session.execute(
+            select(AuditRecord.status, func.count(AuditRecord.id)).group_by(AuditRecord.status)
+        ).all()
+        status_counts = {str(s): int(c) for s, c in status_rows}
+        total_audits = sum(status_counts.values())
+
+        sev_rows = self.session.execute(
+            select(FindingRecord.severity, func.count(FindingRecord.id)).group_by(FindingRecord.severity)
+        ).all()
+        severity_counts = {str(sev).lower(): int(c) for sev, c in sev_rows}
+
+        fb_rows = self.session.execute(
+            select(FindingRecord.verification_status, func.count(FindingRecord.id)).group_by(
+                FindingRecord.verification_status
+            )
+        ).all()
+        feedback_counts = {str(vs): int(c) for vs, c in fb_rows}
+
+        layer_rows = self.session.execute(
+            select(FindingRecord.detection_layer, func.count(FindingRecord.id)).group_by(FindingRecord.detection_layer)
+        ).all()
+        layer_counts = {str(layer): int(c) for layer, c in layer_rows}
+
+        total_tokens = 0
+        total_actual_cost = 0.0
+        total_estimated_cost = 0.0
+        usage_recorded_audits = 0
+        for prov in self.session.scalars(select(AuditRecord.provenance)).all():
+            if isinstance(prov, dict):
+                usage = prov.get("usage")
+                if isinstance(usage, dict):
+                    usage_recorded_audits += 1
+                    total_tokens += int(usage.get("total_tokens") or 0)
+                    total_actual_cost += float(usage.get("actual_cost_usd") or 0.0)
+                    total_estimated_cost += float(usage.get("estimated_cost_usd") or 0.0)
+
+        recent_stmt = (
+            select(AuditRecord)
+            .options(joinedload(AuditRecord.repository), joinedload(AuditRecord.findings))
+            .order_by(AuditRecord.created_at.desc())
+            .limit(8)
+        )
+        recent = list(self.session.scalars(recent_stmt).unique().all())
+        batch_count = int(self.session.scalar(select(func.count(AuditBatchRecord.id))) or 0)
+
+        return {
+            "total_audits": total_audits,
+            "completed_audits": status_counts.get("completed", 0),
+            "running_audits": status_counts.get("running", 0),
+            "pending_audits": status_counts.get("pending", 0),
+            "partial_audits": status_counts.get("partial", 0),
+            "failed_audits": status_counts.get("failed", 0),
+            "superseded_audits": status_counts.get("superseded", 0),
+            "total_batches": batch_count,
+            "total_findings": sum(severity_counts.values()),
+            "findings_by_severity": {
+                "critical": severity_counts.get("critical", 0),
+                "high": severity_counts.get("high", 0),
+                "medium": severity_counts.get("medium", 0),
+                "low": severity_counts.get("low", 0),
+            },
+            "findings_by_layer": layer_counts,
+            "feedback_stats": {
+                "confirmed": feedback_counts.get("confirmed", 0),
+                "false_positive": feedback_counts.get("false_positive", 0),
+                "unverified": feedback_counts.get("unverified", 0),
+            },
+            "usage": {
+                "audits_with_usage": usage_recorded_audits,
+                "total_tokens": total_tokens,
+                "total_estimated_cost_usd": round(total_estimated_cost, 6),
+                "total_actual_cost_usd": round(total_actual_cost, 6),
+            },
+            "recent_audits": recent,
+        }
 
     def list_repositories(self) -> list[RepositoryRecord]:
         """List all registered repositories ordered by name."""

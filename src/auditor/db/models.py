@@ -6,7 +6,9 @@ from typing import Any
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     String,
@@ -40,6 +42,43 @@ class RepositoryRecord(Base):
 
     # Relationships
     audits: Mapped[list["AuditRecord"]] = relationship("AuditRecord", back_populates="repository", cascade="all, delete-orphan")
+    batches: Mapped[list["AuditBatchRecord"]] = relationship("AuditBatchRecord", back_populates="repository", cascade="all, delete-orphan")
+
+
+class AuditBatchRecord(Base):
+    """Represents a bulk, webhook-independent pull request review batch."""
+
+    __tablename__ = "audit_batches"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: f"batch-{uuid.uuid4().hex[:12]}")
+    repository_id: Mapped[str] = mapped_column(String(36), ForeignKey("repositories.id"), nullable=False, index=True)
+    configuration: Mapped[str] = mapped_column(String(10), default="A", nullable=False)
+    status: Mapped[str] = mapped_column(String(20), default="pending", nullable=False, index=True)
+
+    max_concurrency: Mapped[int] = mapped_column(Integer, default=2, nullable=False)
+    budget_limit_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
+    per_audit_budget_usd: Mapped[float | None] = mapped_column(Float, nullable=True)
+    estimated_cost_usd: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    actual_cost_usd: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    total_tokens: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+
+    publish_github_comments: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    force_rescan: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    skipped_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    metadata_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=lambda: datetime.now(UTC),
+        onupdate=lambda: datetime.now(UTC),
+        nullable=False,
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    # Relationships
+    repository: Mapped["RepositoryRecord"] = relationship("RepositoryRecord", back_populates="batches")
+    audits: Mapped[list["AuditRecord"]] = relationship("AuditRecord", back_populates="batch")
 
 
 class AuditRecord(Base):
@@ -50,6 +89,7 @@ class AuditRecord(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: f"audit-{uuid.uuid4().hex[:12]}")
     request_id: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
     repository_id: Mapped[str] = mapped_column(String(36), ForeignKey("repositories.id"), nullable=False, index=True)
+    batch_id: Mapped[str | None] = mapped_column(String(36), ForeignKey("audit_batches.id"), nullable=True, index=True)
     pr_number: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     head_commit: Mapped[str] = mapped_column(String(40), nullable=False)
     base_commit: Mapped[str | None] = mapped_column(String(40), nullable=True)
@@ -81,6 +121,7 @@ class AuditRecord(Base):
 
     # Relationships
     repository: Mapped["RepositoryRecord"] = relationship("RepositoryRecord", back_populates="audits")
+    batch: Mapped["AuditBatchRecord | None"] = relationship("AuditBatchRecord", back_populates="audits")
     findings: Mapped[list["FindingRecord"]] = relationship("FindingRecord", back_populates="audit", cascade="all, delete-orphan")
 
 

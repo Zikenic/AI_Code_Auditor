@@ -204,7 +204,9 @@ class ConfigBAuditEngine:
                         [],
                         {
                             "error": "Budget ceiling exceeded before chunk dispatch",
+                            "failure_stage": "pre_dispatch",
                             "chunks_completed": len(chunk_telemetry),
+                            "chunk_telemetry": chunk_telemetry,
                         },
                     )
 
@@ -255,8 +257,11 @@ class ConfigBAuditEngine:
                         [],
                         {
                             "error": f"API call failed on chunk {chunk.chunk_index}: {str(e)}",
+                            "failure_stage": "post_dispatch",
                             "failed_chunk": chunk.chunk_index,
                             "total_chunks": len(chunks),
+                            "chunks_completed": len(chunk_telemetry),
+                            "chunk_telemetry": chunk_telemetry,
                         },
                     )
 
@@ -345,7 +350,10 @@ class ConfigBAuditEngine:
                     [],
                     {
                         "error": f"Output parsing failed on chunk {chunk.chunk_index}: {str(e)}",
+                        "failure_stage": "post_dispatch",
                         "failed_chunk": chunk.chunk_index,
+                        "chunks_completed": len(chunk_telemetry),
+                        "chunk_telemetry": chunk_telemetry,
                     },
                 )
 

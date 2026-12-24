@@ -12,6 +12,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from auditor.api.audits import router as audits_router
+from auditor.api.batches import router as batches_router
 from auditor.api.findings import router as findings_router
 from auditor.api.repositories import router as repositories_router
 from auditor.api.schemas import HealthResponse
@@ -24,9 +25,15 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Manage application startup and shutdown lifecycle, including background queue worker."""
+    """Manage application startup and shutdown lifecycle, including worker and batch reconciliation."""
     worker = None
     if os.environ.get("AUDITOR_DISABLE_WORKER", "").lower() not in ("1", "true"):
+        try:
+            from auditor.api.batches import reconcile_unfinished_batches
+
+            reconcile_unfinished_batches()
+        except Exception as rec_err:
+            logger.warning("Startup batch reconciliation skipped due to error: %s", rec_err)
         worker = get_queue_worker()
         worker.start()
     yield
@@ -80,6 +87,7 @@ def create_app() -> FastAPI:
     # Register routers
     app.include_router(webhooks_router)
     app.include_router(audits_router)
+    app.include_router(batches_router)
     app.include_router(findings_router)
     app.include_router(repositories_router)
 

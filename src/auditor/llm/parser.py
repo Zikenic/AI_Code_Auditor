@@ -16,6 +16,7 @@ import re
 import uuid
 from typing import Any
 
+from auditor.llm.guardrails import deduplicate_and_report, resolve_reviewed_file_path
 from auditor.matcher.path_utils import normalize_repo_path
 from auditor.models.finding import (
     ConfidenceLevel,
@@ -31,6 +32,7 @@ class ConfigBResponseParser:
 
     def __init__(self, model_name: str = "claude-sonnet-5-5"):
         self.model_name = model_name
+        self.last_guardrail_report: dict[str, Any] = {}
 
     def parse_response(
         self,
@@ -43,6 +45,13 @@ class ConfigBResponseParser:
     ) -> list[PredictedFinding]:
         """Parse raw response text, validate JSON structure and coordinates, return valid findings."""
         if not raw_text or not raw_text.strip():
+            self.last_guardrail_report = {
+                "response_status": "empty_response",
+                "accepted_count": 0,
+                "rejected_count": 0,
+                "duplicates_removed": 0,
+                "rejected_findings": [],
+            }
             return []
 
         # Extract JSON payload (handling possible markdown blocks)
@@ -51,23 +60,49 @@ class ConfigBResponseParser:
         try:
             data = json.loads(json_str)
         except json.JSONDecodeError as e:
+            self.last_guardrail_report = {
+                "response_status": "malformed_json",
+                "accepted_count": 0,
+                "rejected_count": 0,
+                "duplicates_removed": 0,
+                "rejected_findings": [],
+                "error": str(e),
+            }
             raise ValueError(f"Failed to parse LLM response as valid JSON: {str(e)}") from e
 
         if not isinstance(data, dict) or "findings" not in data:
+            self.last_guardrail_report = {
+                "response_status": "invalid_schema",
+                "accepted_count": 0,
+                "rejected_count": 0,
+                "duplicates_removed": 0,
+                "rejected_findings": [],
+                "error": "Missing root 'findings' array.",
+            }
             raise ValueError("LLM response JSON must contain a root 'findings' array.")
 
         findings_raw = data["findings"]
         if not isinstance(findings_raw, list):
+            self.last_guardrail_report = {
+                "response_status": "invalid_schema",
+                "accepted_count": 0,
+                "rejected_count": 0,
+                "duplicates_removed": 0,
+                "rejected_findings": [],
+                "error": "'findings' is not a list.",
+            }
             raise ValueError("'findings' in LLM response must be a list.")
 
         valid_findings: list[PredictedFinding] = []
+        rejected: list[dict[str, Any]] = []
         normalized_target_path = normalize_repo_path(expected_file_path)
 
         for idx, item in enumerate(findings_raw):
             if not isinstance(item, dict):
+                rejected.append({"index": idx, "reason": "non_object_finding_entry"})
                 continue
 
-            parsed_finding = self._validate_and_build_finding(
+            parsed_finding, reject_reason = self._validate_and_build_finding_with_reason(
                 item=item,
                 expected_file_path=normalized_target_path,
                 total_file_lines=total_file_lines,
@@ -76,8 +111,28 @@ class ConfigBResponseParser:
             )
             if parsed_finding is not None:
                 valid_findings.append(parsed_finding)
+            elif reject_reason:
+                rejected.append(
+                    {
+                        "index": idx,
+                        "file_path": str(item.get("file_path") or ""),
+                        "start_line": item.get("start_line"),
+                        "title": str(item.get("title") or "")[:120],
+                        "reason": reject_reason,
+                    }
+                )
 
-        return valid_findings
+        deduped, dup_removed = deduplicate_and_report(valid_findings)
+        status_label = "valid_empty" if len(findings_raw) == 0 else "ok"
+        self.last_guardrail_report = {
+            "response_status": status_label,
+            "raw_count": len(findings_raw),
+            "accepted_count": len(deduped),
+            "rejected_count": len(rejected),
+            "duplicates_removed": dup_removed,
+            "rejected_findings": rejected,
+        }
+        return deduped
 
     def _extract_json_block(self, text: str) -> str:
         """Strip markdown ```json fences if present, otherwise extract outer JSON object."""
@@ -105,35 +160,53 @@ class ConfigBResponseParser:
         file_line_bounds: dict[str, int] | None = None,
     ) -> PredictedFinding | None:
         """Validate finding fields against domain requirements. Rejects invalid coordinates."""
-        # 1. Coordinate extraction and file path normalization
+        finding, _ = self._validate_and_build_finding_with_reason(
+            item=item,
+            expected_file_path=expected_file_path,
+            total_file_lines=total_file_lines,
+            item_idx=item_idx,
+            file_line_bounds=file_line_bounds,
+        )
+        return finding
+
+    def _validate_and_build_finding_with_reason(
+        self,
+        item: dict[str, Any],
+        expected_file_path: str,
+        total_file_lines: int,
+        item_idx: int,
+        file_line_bounds: dict[str, int] | None = None,
+    ) -> tuple[PredictedFinding | None, str | None]:
+        """Validate finding fields strictly; return (finding, rejection_reason)."""
+        # 1. Coordinate extraction and strict file path validation
         start_line = item.get("start_line")
         end_line = item.get("end_line")
 
         if start_line is None:
-            return None
+            return None, "missing_start_line"
 
         try:
             start_line = int(start_line)
             end_line = int(end_line) if end_line is not None else start_line
         except (ValueError, TypeError):
-            return None
+            return None, "invalid_line_numbers"
 
-        raw_path = item.get("file_path", expected_file_path)
-        normalized_path = normalize_repo_path(str(raw_path))
-        if file_line_bounds and normalized_path in file_line_bounds:
-            effective_total_lines = file_line_bounds[normalized_path]
-        else:
-            # Default to expected_file_path if LLM returned generic path or basename
-            if not normalized_path or normalized_path == "." or normalized_path not in expected_file_path:
-                normalized_path = expected_file_path
-            effective_total_lines = (
-                file_line_bounds.get(normalized_path, total_file_lines) if file_line_bounds else total_file_lines
-            )
+        raw_path = item.get("file_path")
+        normalized_path, path_err = resolve_reviewed_file_path(
+            raw_path=str(raw_path) if raw_path is not None else None,
+            expected_file_path=expected_file_path,
+            file_line_bounds=file_line_bounds,
+        )
+        if normalized_path is None:
+            return None, path_err or "unrecognized_file_path"
+
+        effective_total_lines = (
+            file_line_bounds.get(normalized_path, total_file_lines) if file_line_bounds else total_file_lines
+        )
 
         # INV-06: 1 <= start_line <= end_line <= effective_total_lines
         if start_line < 1 or end_line < start_line or start_line > effective_total_lines:
-            # Out of bounds coordinates: rejected
-            return None
+            return None, f"line_out_of_bounds ({start_line}-{end_line} vs 1-{effective_total_lines})"
 
         # Clamp end_line to effective_total_lines if minor overflow
         if end_line > effective_total_lines:
@@ -145,7 +218,7 @@ class ConfigBResponseParser:
             cat_id = int(cat_id)
             ACTIVE_TAXONOMY.validate_category(cat_id)
         except (ValueError, TypeError):
-            return None
+            return None, f"invalid_category_id:{cat_id}"
 
         # 4. CWE normalization
         raw_cwe = str(item.get("primary_cwe", "CWE-UNMAPPED")).strip().upper()
@@ -187,20 +260,23 @@ class ConfigBResponseParser:
 
         finding_id = f"llm-{uuid.uuid4().hex[:10]}"
 
-        return PredictedFinding(
-            finding_id=finding_id,
-            detection_layer=DetectionLayer.HEURISTIC_LLM,
-            tool_name=self.model_name,
-            category_id=cat_id,
-            primary_cwe=raw_cwe,
-            alternative_cwes=cleaned_alts,
-            file_path=normalized_path,
-            start_line=start_line,
-            end_line=end_line,
-            severity=severity,
-            confidence=confidence,
-            title=title,
-            description=description,
-            suggestion=suggestion,
-            provenance=provenance,
+        return (
+            PredictedFinding(
+                finding_id=finding_id,
+                detection_layer=DetectionLayer.HEURISTIC_LLM,
+                tool_name=self.model_name,
+                category_id=cat_id,
+                primary_cwe=raw_cwe,
+                alternative_cwes=cleaned_alts,
+                file_path=normalized_path,
+                start_line=start_line,
+                end_line=end_line,
+                severity=severity,
+                confidence=confidence,
+                title=title,
+                description=description,
+                suggestion=suggestion,
+                provenance=provenance,
+            ),
+            None,
         )

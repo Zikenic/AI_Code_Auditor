@@ -26,6 +26,7 @@ from auditor.llm.anthropic_client import LlmTruncationError
 from auditor.llm.config import DEFAULT_CONFIG_C_PARAMS, ConfigCExecutionConfig
 from auditor.llm.cost_tracker import CostTracker
 from auditor.llm.engine import ILlmApiClient
+from auditor.llm.guardrails import deduplicate_and_report, resolve_reviewed_file_path
 from auditor.llm.prompt_builder import assert_zero_answer_leakage, get_system_prompt
 from auditor.matcher.path_utils import normalize_repo_path
 from auditor.models.finding import (
@@ -109,6 +110,7 @@ class ConfigCReviewParser:
 
     def __init__(self, model_name: str = "claude-sonnet-4-6"):
         self.model_name = model_name
+        self.last_guardrail_report: dict[str, Any] = {}
 
     def parse_review_response(
         self,
@@ -121,20 +123,44 @@ class ConfigCReviewParser:
         Returns (triage_map, additional_findings).
         """
         if not raw_text or not raw_text.strip():
+            self.last_guardrail_report = {
+                "response_status": "empty_response",
+                "accepted_count": 0,
+                "rejected_count": 0,
+                "duplicates_removed": 0,
+                "rejected_findings": [],
+            }
             return {}, []
 
         json_str = self._extract_json_block(raw_text)
         try:
             data = json.loads(json_str)
         except json.JSONDecodeError as e:
+            self.last_guardrail_report = {
+                "response_status": "malformed_json",
+                "accepted_count": 0,
+                "rejected_count": 0,
+                "duplicates_removed": 0,
+                "rejected_findings": [],
+                "error": str(e),
+            }
             raise ValueError(f"Failed to parse Config C LLM response as valid JSON: {str(e)}") from e
 
         if not isinstance(data, dict):
+            self.last_guardrail_report = {
+                "response_status": "invalid_schema",
+                "accepted_count": 0,
+                "rejected_count": 0,
+                "duplicates_removed": 0,
+                "rejected_findings": [],
+                "error": "Response is not a JSON object.",
+            }
             raise ValueError("Config C LLM response must be a JSON object.")
 
         known_static_ids = {f.finding_id for f in static_findings}
         triage_map: dict[str, TriageDecision] = {}
         additional_findings: list[PredictedFinding] = []
+        rejected: list[dict[str, Any]] = []
 
         # 1. Parse explicit triage decisions
         raw_triage = data.get("triage_decisions", [])
@@ -173,10 +199,23 @@ class ConfigCReviewParser:
         if isinstance(raw_additional, list):
             for idx, item in enumerate(raw_additional):
                 if not isinstance(item, dict):
+                    rejected.append({"index": idx, "reason": "non_object_finding_entry"})
                     continue
-                finding = self._build_additional_finding(item, changed_files=changed_files, item_idx=idx)
+                finding, reject_reason = self._build_additional_finding_with_reason(
+                    item, changed_files=changed_files, item_idx=idx
+                )
                 if finding is not None:
                     additional_findings.append(finding)
+                elif reject_reason:
+                    rejected.append(
+                        {
+                            "index": idx,
+                            "file_path": str(item.get("file_path") or ""),
+                            "start_line": item.get("start_line"),
+                            "title": str(item.get("title") or "")[:120],
+                            "reason": reject_reason,
+                        }
+                    )
 
         # 3. Backward-compatibility: if output used root "findings" array
         if "findings" in data and isinstance(data["findings"], list) and not triage_map and not additional_findings:
@@ -198,11 +237,33 @@ class ConfigCReviewParser:
                         rationale=str(item.get("rationale") or item.get("description", "")),
                     )
                 else:
-                    finding = self._build_additional_finding(item, changed_files=changed_files, item_idx=idx)
+                    finding, reject_reason = self._build_additional_finding_with_reason(
+                        item, changed_files=changed_files, item_idx=idx
+                    )
                     if finding is not None:
                         additional_findings.append(finding)
+                    elif reject_reason:
+                        rejected.append(
+                            {
+                                "index": idx,
+                                "file_path": str(item.get("file_path") or ""),
+                                "start_line": item.get("start_line"),
+                                "title": str(item.get("title") or "")[:120],
+                                "reason": reject_reason,
+                            }
+                        )
 
-        return triage_map, additional_findings
+        deduped_additional, dup_removed = deduplicate_and_report(additional_findings)
+        status_label = "valid_empty" if (not triage_map and not deduped_additional and not rejected) else "ok"
+        self.last_guardrail_report = {
+            "response_status": status_label,
+            "triage_count": len(triage_map),
+            "accepted_count": len(deduped_additional),
+            "rejected_count": len(rejected),
+            "duplicates_removed": dup_removed,
+            "rejected_findings": rejected,
+        }
+        return triage_map, deduped_additional
 
     def _extract_json_block(self, text: str) -> str:
         clean = text.strip()
@@ -221,34 +282,52 @@ class ConfigCReviewParser:
         changed_files: list[str] | None,
         item_idx: int,
     ) -> PredictedFinding | None:
+        finding, _ = self._build_additional_finding_with_reason(
+            item=item, changed_files=changed_files, item_idx=item_idx
+        )
+        return finding
+
+    def _build_additional_finding_with_reason(
+        self,
+        item: dict[str, Any],
+        changed_files: list[str] | None,
+        item_idx: int,
+    ) -> tuple[PredictedFinding | None, str | None]:
         start_line = item.get("start_line")
         end_line = item.get("end_line")
         if start_line is None:
-            return None
+            return None, "missing_start_line"
 
         try:
             start_line = int(start_line)
             end_line = int(end_line) if end_line is not None else start_line
         except (ValueError, TypeError):
-            return None
+            return None, "invalid_line_numbers"
 
         if start_line < 1 or end_line < start_line:
-            return None
+            return None, f"line_out_of_bounds ({start_line}-{end_line})"
 
         raw_path = str(item.get("file_path", "")).strip()
-        normalized_path = normalize_repo_path(raw_path)
-        if not normalized_path or normalized_path == ".":
-            if changed_files and len(changed_files) == 1:
-                normalized_path = normalize_repo_path(changed_files[0])
-            else:
-                return None
+        if changed_files:
+            bounds_map = {normalize_repo_path(cf): 1 for cf in changed_files if normalize_repo_path(cf) not in ("", ".")}
+            normalized_path, path_err = resolve_reviewed_file_path(
+                raw_path=raw_path or None,
+                expected_file_path=changed_files[0],
+                file_line_bounds=bounds_map,
+            )
+            if normalized_path is None:
+                return None, path_err or "unrecognized_file_path"
+        else:
+            normalized_path = normalize_repo_path(raw_path)
+            if not normalized_path or normalized_path == ".":
+                return None, "missing_file_path"
 
         cat_id = item.get("category_id")
         try:
             cat_id = int(cat_id)
             ACTIVE_TAXONOMY.validate_category(cat_id)
         except (ValueError, TypeError):
-            return None
+            return None, f"invalid_category_id:{cat_id}"
 
         raw_cwe = str(item.get("primary_cwe", "CWE-UNMAPPED")).strip().upper()
         if not raw_cwe.startswith("CWE-") and raw_cwe.isdigit():
@@ -286,22 +365,25 @@ class ConfigCReviewParser:
 
         finding_id = f"llm-c-{uuid.uuid4().hex[:10]}"
 
-        return PredictedFinding(
-            finding_id=finding_id,
-            detection_layer=DetectionLayer.HEURISTIC_LLM,
-            tool_name=self.model_name,
-            category_id=cat_id,
-            primary_cwe=raw_cwe,
-            alternative_cwes=cleaned_alts,
-            file_path=normalized_path,
-            start_line=start_line,
-            end_line=end_line,
-            severity=severity,
-            confidence=confidence,
-            title=title,
-            description=description,
-            suggestion=str(suggestion).strip() if suggestion else None,
-            provenance=provenance,
+        return (
+            PredictedFinding(
+                finding_id=finding_id,
+                detection_layer=DetectionLayer.HEURISTIC_LLM,
+                tool_name=self.model_name,
+                category_id=cat_id,
+                primary_cwe=raw_cwe,
+                alternative_cwes=cleaned_alts,
+                file_path=normalized_path,
+                start_line=start_line,
+                end_line=end_line,
+                severity=severity,
+                confidence=confidence,
+                title=title,
+                description=description,
+                suggestion=str(suggestion).strip() if suggestion else None,
+                provenance=provenance,
+            ),
+            None,
         )
 
 

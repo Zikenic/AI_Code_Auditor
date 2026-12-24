@@ -139,6 +139,7 @@ def _serialize_audit(audit: AuditRecord) -> AuditResponse:
         provenance=audit.provenance or {},
         superseded_by_audit_id=audit.superseded_by_audit_id,
         cache_hit_from_audit_id=audit.cache_hit_from_audit_id,
+        batch_id=audit.batch_id,
     )
 
 
@@ -153,16 +154,24 @@ def list_audits(
     repository: str | None = Query(default=None, description="Filter by repository full_name."),
     pr_number: int | None = Query(default=None, description="Filter by Pull Request number."),
     audit_status: str | None = Query(default=None, alias="status", description="Filter by audit status."),
+    configuration: str | None = Query(default=None, description="Filter by configuration (A, B, C, D)."),
+    batch_id: str | None = Query(default=None, description="Filter by batch ID."),
+    sort_by: str = Query(default="created_at", description="Sort column."),
+    sort_order: str = Query(default="desc", description="Sort direction (asc or desc)."),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),  # noqa: B008
 ) -> AuditListResponse:
-    """List audit scan history with optional filters and pagination."""
+    """List audit scan history with optional filters, sorting, and pagination."""
     repo = AuditRepository(db)
     records, total = repo.list_audits(
         repository_full_name=repository,
         pr_number=pr_number,
         status=audit_status,
+        configuration=configuration,
+        batch_id=batch_id,
+        sort_by=sort_by,
+        sort_order=sort_order,
         limit=limit,
         offset=offset,
     )
@@ -183,6 +192,7 @@ def list_audits(
             finding_count=len(a.findings),
             superseded_by_audit_id=a.superseded_by_audit_id,
             cache_hit_from_audit_id=a.cache_hit_from_audit_id,
+            batch_id=a.batch_id,
         )
         for a in records
     ]

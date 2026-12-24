@@ -179,9 +179,19 @@ class AstWorkspaceContextRetriever(IRepoContextRetriever):
 class ConfigBLlmReviewEngineAdapter(ILlmReviewEngine):
     """Adapts ConfigBAuditEngine to ConfigurationDispatcher's ILlmReviewEngine interface."""
 
-    def __init__(self, engine: ConfigBAuditEngine, target_file_path: str = "target.py"):
+    def __init__(
+        self,
+        engine: ConfigBAuditEngine,
+        target_file_path: str = "target.py",
+        budget_tracker=None,
+        audit_id: str = "unknown",
+    ):
         self.engine = engine
         self.target_file_path = target_file_path
+        self.budget_tracker = budget_tracker
+        self.audit_id = audit_id
+        self.last_guardrail_report: dict | None = None
+        self.last_usage: dict | None = None
 
     def run_llm_review(
         self,
@@ -197,6 +207,10 @@ class ConfigBLlmReviewEngineAdapter(ILlmReviewEngine):
         Under Configuration B invariants, static_findings and repo_context are ignored / None.
         diff_content provides the source text, while line bounds reflect workspace/hunk coordinates.
         """
+        import math
+
+        from auditor.llm.guardrails import estimate_cost_usd, estimate_tokens
+
         file_bounds, max_bound = resolve_diff_line_bounds(
             diff_content=diff_content,
             workspace_path=workspace_path,
@@ -204,13 +218,89 @@ class ConfigBLlmReviewEngineAdapter(ILlmReviewEngine):
             default_file_path=self.target_file_path,
         )
         annotated_diff, has_hunks = annotate_unified_diff_with_line_numbers(diff_content)
-        status, findings, _ = self.engine.audit_source(
-            raw_source=annotated_diff,
-            file_path=self.target_file_path,
-            total_file_lines_override=max_bound,
-            file_line_bounds=file_bounds,
-            add_line_numbers=not has_hunks,
+
+        # Conservative upper bound: account for expected chunk count and full max_completion_tokens ceiling.
+        est_chunks = max(1, math.ceil(estimate_tokens(annotated_diff) / max(1, self.engine.config.source_token_budget)))
+        est_prompt = estimate_tokens(annotated_diff) + (est_chunks * 1200)
+        est_completion = est_chunks * int(self.engine.config.max_completion_tokens)
+        ticket = None
+        if self.budget_tracker is not None:
+            ticket = self.budget_tracker.reserve(
+                audit_id=self.audit_id,
+                estimated_prompt_tokens=est_prompt,
+                estimated_completion_tokens=est_completion,
+                cost_per_input_million=self.engine.config.cost_per_input_million,
+                cost_per_output_million=self.engine.config.cost_per_output_million,
+            )
+
+        try:
+            status, findings, meta = self.engine.audit_source(
+                raw_source=annotated_diff,
+                file_path=self.target_file_path,
+                total_file_lines_override=max_bound,
+                file_line_bounds=file_bounds,
+                add_line_numbers=not has_hunks,
+            )
+        except Exception as exc:
+            if self.budget_tracker is not None and ticket is not None:
+                self.budget_tracker.mark_unknown(ticket, reason=str(exc))
+            self.last_usage = {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+                "estimated_cost_usd": ticket.reserved_usd if ticket else estimate_cost_usd(est_prompt, est_completion),
+                "reserved_cost_usd": 0.0,
+                "actual_cost_usd": 0.0,
+                "unknown_cost_usd": ticket.reserved_usd if ticket else 0.0,
+                "failure_stage": "post_dispatch",
+                "model_id": self.engine.config.model_id,
+            }
+            raise
+
+        meta_dict = meta or {}
+        p_tok = sum(c.get("tokens", {}).get("prompt", 0) for c in meta_dict.get("chunk_telemetry", []))
+        c_tok = sum(c.get("tokens", {}).get("completion", 0) for c in meta_dict.get("chunk_telemetry", []))
+        actual_cost = estimate_cost_usd(
+            p_tok,
+            c_tok,
+            cost_per_input_million=self.engine.config.cost_per_input_million,
+            cost_per_output_million=self.engine.config.cost_per_output_million,
         )
+        failure_stage = meta_dict.get("failure_stage")
+        unknown_cost = 0.0
+        if self.budget_tracker is not None and ticket is not None:
+            if status == AuditStatus.SUCCESS:
+                self.budget_tracker.reconcile(ticket, p_tok, c_tok, actual_cost_usd=actual_cost)
+            elif failure_stage == "pre_dispatch" and p_tok == 0 and c_tok == 0:
+                self.budget_tracker.release(ticket)
+            elif p_tok > 0 or c_tok > 0:
+                # Some chunks succeeded, a later chunk failed after dispatch: keep both actual & remaining unknown!
+                unknown_cost = round(max(0.0, ticket.reserved_usd - actual_cost), 6)
+                self.budget_tracker.reconcile(ticket, p_tok, c_tok, actual_cost_usd=actual_cost)
+                if unknown_cost > 0 and failure_stage == "post_dispatch":
+                    rem_ticket = self.budget_tracker.reserve(
+                        audit_id=self.audit_id,
+                        estimated_prompt_tokens=0,
+                        estimated_completion_tokens=0,
+                    )
+                    rem_ticket.reserved_usd = unknown_cost
+                    self.budget_tracker.mark_unknown(rem_ticket, reason="Partial multi-chunk failure")
+            else:
+                unknown_cost = ticket.reserved_usd
+                self.budget_tracker.mark_unknown(ticket, reason=f"Config B ended with status={status.value}")
+
+        self.last_guardrail_report = getattr(self.engine.parser, "last_guardrail_report", {})
+        self.last_usage = {
+            "prompt_tokens": p_tok,
+            "completion_tokens": c_tok,
+            "total_tokens": p_tok + c_tok,
+            "estimated_cost_usd": ticket.reserved_usd if ticket else estimate_cost_usd(est_prompt, est_completion),
+            "reserved_cost_usd": 0.0,
+            "actual_cost_usd": actual_cost,
+            "unknown_cost_usd": unknown_cost,
+            "failure_stage": failure_stage,
+            "model_id": self.engine.config.model_id,
+        }
         if status != AuditStatus.SUCCESS:
             raise RuntimeError(f"ConfigBAuditEngine execution failed (status: {status.value})")
         return findings
@@ -218,6 +308,13 @@ class ConfigBLlmReviewEngineAdapter(ILlmReviewEngine):
 
 class ConfigCLlmReviewEngineAdapter(ConfigCHybridReviewEngine):
     """Adapter for Configuration C hybrid review engine adhering to ILlmReviewEngine."""
+
+    def __init__(self, *args, budget_tracker=None, audit_id: str = "unknown", **kwargs):
+        super().__init__(*args, **kwargs)
+        self.budget_tracker = budget_tracker
+        self.audit_id = audit_id
+        self.last_guardrail_report: dict | None = None
+        self.last_usage: dict | None = None
 
     def run_llm_review(
         self,
@@ -230,6 +327,8 @@ class ConfigCLlmReviewEngineAdapter(ConfigCHybridReviewEngine):
         case_id: str = "config-c-review",
     ) -> list[PredictedFinding]:
         """Execute Config C on PR diff content while validating findings against workspace/hunk line bounds."""
+        from auditor.llm.guardrails import estimate_cost_usd, estimate_tokens
+
         file_bounds, max_bound = resolve_diff_line_bounds(
             diff_content=diff_content,
             workspace_path=workspace_path,
@@ -237,27 +336,97 @@ class ConfigCLlmReviewEngineAdapter(ConfigCHybridReviewEngine):
         )
         annotated_diff, _ = annotate_unified_diff_with_line_numbers(diff_content)
         effective_workspace = None if (annotated_diff and annotated_diff.strip()) else workspace_path
-        findings = super().run_llm_review(
-            diff_content=annotated_diff,
-            static_findings=static_findings,
-            repo_context=repo_context,
-            workspace_path=effective_workspace,
-            changed_files=changed_files,
-            forbidden_leakage_terms=forbidden_leakage_terms,
-            case_id=case_id,
-        )
+
+        # Conservative upper bound using actual configured max_completion_tokens
+        ticket = None
+        est_prompt = estimate_tokens(annotated_diff) + 1600
+        est_completion = int(self.config.max_completion_tokens)
+        if self.budget_tracker is not None:
+            ticket = self.budget_tracker.reserve(
+                audit_id=self.audit_id,
+                estimated_prompt_tokens=est_prompt,
+                estimated_completion_tokens=est_completion,
+                cost_per_input_million=self.config.cost_per_input_million,
+                cost_per_output_million=self.config.cost_per_output_million,
+            )
+
+        try:
+            findings = super().run_llm_review(
+                diff_content=annotated_diff,
+                static_findings=static_findings,
+                repo_context=repo_context,
+                workspace_path=effective_workspace,
+                changed_files=changed_files,
+                forbidden_leakage_terms=forbidden_leakage_terms,
+                case_id=case_id,
+            )
+        except Exception as exc:
+            is_pre_dispatch = "budget ceiling exceeded" in str(exc).lower()
+            if self.budget_tracker is not None and ticket is not None:
+                if is_pre_dispatch:
+                    self.budget_tracker.release(ticket)
+                else:
+                    self.budget_tracker.mark_unknown(ticket, reason=str(exc))
+            self.last_guardrail_report = dict(getattr(self.parser, "last_guardrail_report", {}) or {})
+            self.last_usage = {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+                "estimated_cost_usd": ticket.reserved_usd if ticket else estimate_cost_usd(est_prompt, est_completion),
+                "reserved_cost_usd": 0.0,
+                "actual_cost_usd": 0.0,
+                "unknown_cost_usd": 0.0 if is_pre_dispatch else (ticket.reserved_usd if ticket else 0.0),
+                "failure_stage": "pre_dispatch" if is_pre_dispatch else "post_dispatch",
+                "model_id": self.config.model_id,
+            }
+            raise
+
+        telem = self.last_review_telemetry or {}
+        p_tok = int(telem.get("prompt_tokens", 0))
+        c_tok = int(telem.get("completion_tokens", 0))
+        actual_cost = float(telem.get("cost_usd", estimate_cost_usd(p_tok, c_tok)))
+        if self.budget_tracker is not None and ticket is not None:
+            self.budget_tracker.reconcile(ticket, p_tok, c_tok, actual_cost_usd=actual_cost)
+
+        self.last_usage = {
+            "prompt_tokens": p_tok,
+            "completion_tokens": c_tok,
+            "total_tokens": p_tok + c_tok,
+            "estimated_cost_usd": ticket.reserved_usd if ticket else estimate_cost_usd(est_prompt, est_completion),
+            "reserved_cost_usd": 0.0,
+            "actual_cost_usd": actual_cost,
+            "unknown_cost_usd": 0.0,
+            "model_id": self.config.model_id,
+        }
 
         validated: list[PredictedFinding] = []
+        bounds_rejected: list[dict] = []
         for f in findings:
             if f.detection_layer != DetectionLayer.HEURISTIC_LLM:
                 validated.append(f)
                 continue
             bound = file_bounds.get(f.file_path, max_bound)
             if f.start_line is not None and f.start_line > bound:
+                bounds_rejected.append(
+                    {
+                        "file_path": f.file_path,
+                        "start_line": f.start_line,
+                        "title": f.title[:120],
+                        "reason": f"line_out_of_bounds ({f.start_line} > {bound})",
+                    }
+                )
                 continue
             if f.end_line is not None and f.end_line > bound:
                 f = f.model_copy(update={"end_line": bound})
             validated.append(f)
+
+        report = dict(getattr(self.parser, "last_guardrail_report", {}) or {})
+        if bounds_rejected:
+            existing_rej = list(report.get("rejected_findings") or [])
+            existing_rej.extend(bounds_rejected)
+            report["rejected_findings"] = existing_rej
+            report["rejected_count"] = len(existing_rej)
+        self.last_guardrail_report = report
         return validated
 
 
@@ -275,12 +444,18 @@ class ConfigDLlmReviewEngineAdapter(ILlmReviewEngine):
         target_file_path: str = "pr_diff.py",
         model_id: str = DEFAULT_CONFIG_D_PARAMS.model_id,
         max_tokens: int = DEFAULT_CONFIG_D_PARAMS.max_completion_tokens,
+        budget_tracker=None,
+        audit_id: str = "unknown",
     ):
         self.api_client = api_client
         self.target_file_path = target_file_path
         self.model_id = model_id
         self.max_tokens = max_tokens
+        self.budget_tracker = budget_tracker
+        self.audit_id = audit_id
         self.parser = ConfigBResponseParser(model_name=model_id)
+        self.last_guardrail_report: dict | None = None
+        self.last_usage: dict | None = None
 
     def run_llm_review(
         self,
@@ -292,6 +467,8 @@ class ConfigDLlmReviewEngineAdapter(ILlmReviewEngine):
         **kwargs,
     ) -> list[PredictedFinding]:
         """Execute Config D review using canonical benchmark prompt_builder and parser."""
+        from auditor.llm.guardrails import estimate_cost_usd, estimate_tokens
+
         all_static = static_findings or []
         chunker = SourceChunker(token_budget=DEFAULT_CONFIG_D_PARAMS.source_token_budget)
         annotated_diff, has_hunks = annotate_unified_diff_with_line_numbers(diff_content)
@@ -312,6 +489,13 @@ class ConfigDLlmReviewEngineAdapter(ILlmReviewEngine):
             default_file_path=self.target_file_path,
         )
         all_llm_findings: list[PredictedFinding] = []
+        total_p_tok = 0
+        total_c_tok = 0
+        total_est_cost = 0.0
+        total_actual_cost = 0.0
+        agg_rejected: list[dict] = []
+        agg_dups = 0
+        last_status = "ok"
 
         for chunk in chunks:
             static_section, _, _ = format_static_findings_section(
@@ -325,14 +509,66 @@ class ConfigDLlmReviewEngineAdapter(ILlmReviewEngine):
                 static_section=static_section,
                 context_section=repo_context or "",
             )
-            raw_text, _, _ = self.api_client.generate(
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                max_tokens=self.max_tokens,
-                model_id=self.model_id,
-                thinking_type=DEFAULT_CONFIG_D_PARAMS.thinking_type,
-                thinking_effort=DEFAULT_CONFIG_D_PARAMS.thinking_effort,
+            est_prompt = estimate_tokens(system_prompt) + estimate_tokens(user_prompt)
+            est_completion = int(self.max_tokens)
+            ticket = None
+            if self.budget_tracker is not None:
+                ticket = self.budget_tracker.reserve(
+                    audit_id=self.audit_id,
+                    estimated_prompt_tokens=est_prompt,
+                    estimated_completion_tokens=est_completion,
+                    cost_per_input_million=DEFAULT_CONFIG_D_PARAMS.cost_per_input_million,
+                    cost_per_output_million=DEFAULT_CONFIG_D_PARAMS.cost_per_output_million,
+                )
+            total_est_cost += ticket.reserved_usd if ticket else estimate_cost_usd(est_prompt, est_completion)
+
+            try:
+                raw_text, p_tok, c_tok = self.api_client.generate(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    max_tokens=self.max_tokens,
+                    model_id=self.model_id,
+                    thinking_type=DEFAULT_CONFIG_D_PARAMS.thinking_type,
+                    thinking_effort=DEFAULT_CONFIG_D_PARAMS.thinking_effort,
+                )
+            except Exception as exc:
+                unk = ticket.reserved_usd if ticket else estimate_cost_usd(est_prompt, est_completion)
+                if self.budget_tracker is not None and ticket is not None:
+                    self.budget_tracker.mark_unknown(ticket, reason=str(exc))
+                self.last_guardrail_report = {
+                    "response_status": "api_error",
+                    "accepted_count": len(all_llm_findings),
+                    "rejected_count": len(agg_rejected),
+                    "duplicates_removed": agg_dups,
+                    "rejected_findings": agg_rejected,
+                }
+                self.last_usage = {
+                    "prompt_tokens": total_p_tok,
+                    "completion_tokens": total_c_tok,
+                    "total_tokens": total_p_tok + total_c_tok,
+                    "estimated_cost_usd": round(total_est_cost, 6),
+                    "reserved_cost_usd": 0.0,
+                    "actual_cost_usd": round(total_actual_cost, 6),
+                    "unknown_cost_usd": round(unk, 6),
+                    "failure_stage": "post_dispatch",
+                    "model_id": self.model_id,
+                }
+                raise
+
+            p_tok = int(p_tok or 0)
+            c_tok = int(c_tok or 0)
+            chunk_cost = estimate_cost_usd(
+                p_tok,
+                c_tok,
+                cost_per_input_million=DEFAULT_CONFIG_D_PARAMS.cost_per_input_million,
+                cost_per_output_million=DEFAULT_CONFIG_D_PARAMS.cost_per_output_million,
             )
+            total_p_tok += p_tok
+            total_c_tok += c_tok
+            total_actual_cost += chunk_cost
+            if self.budget_tracker is not None and ticket is not None:
+                self.budget_tracker.reconcile(ticket, p_tok, c_tok, actual_cost_usd=chunk_cost)
+
             parsed = self.parser.parse_response(
                 raw_text=raw_text,
                 expected_file_path=self.target_file_path,
@@ -341,6 +577,26 @@ class ConfigDLlmReviewEngineAdapter(ILlmReviewEngine):
                 chunk_end_line=chunk.end_line,
                 file_line_bounds=file_bounds,
             )
+            rep = getattr(self.parser, "last_guardrail_report", {}) or {}
+            last_status = str(rep.get("response_status", last_status))
+            agg_rejected.extend(rep.get("rejected_findings") or [])
+            agg_dups += int(rep.get("duplicates_removed", 0))
             all_llm_findings.extend(parsed)
 
-        return deduplicate_findings(all_llm_findings)
+        deduped = deduplicate_findings(all_llm_findings)
+        self.last_guardrail_report = {
+            "response_status": last_status,
+            "accepted_count": len(deduped),
+            "rejected_count": len(agg_rejected),
+            "duplicates_removed": agg_dups + max(0, len(all_llm_findings) - len(deduped)),
+            "rejected_findings": agg_rejected,
+        }
+        self.last_usage = {
+            "prompt_tokens": total_p_tok,
+            "completion_tokens": total_c_tok,
+            "total_tokens": total_p_tok + total_c_tok,
+            "estimated_cost_usd": round(total_est_cost, 6),
+            "actual_cost_usd": round(total_actual_cost, 6),
+            "model_id": self.model_id,
+        }
+        return deduped

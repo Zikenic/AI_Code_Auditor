@@ -10,6 +10,7 @@ import json
 import logging
 import subprocess
 from pathlib import Path
+from typing import Any
 
 from auditor.models.finding import PredictedFinding
 from auditor.orchestration.interfaces import IStaticAnalysisEngine
@@ -73,16 +74,29 @@ class StaticAnalysisEngine(IStaticAnalysisEngine):
         self.semgrep_rules_path = Path(semgrep_rules_path) if semgrep_rules_path else SEMGREP_RULES_PATH
         self.timeout_seconds = timeout_seconds
         self.mapper = FindingMapper(self.manifest_path)
+        self.last_run_report: dict[str, Any] = {}
 
     def run_static_analysis(
         self,
         workspace_path: str | None,
         changed_files: list[str],
     ) -> list[PredictedFinding]:
-        """Run deterministic static checks and emit normalized findings."""
+        """Run deterministic static checks and emit normalized findings.
+
+        Populates ``self.last_run_report`` so callers can distinguish valid zero-finding
+        runs from tool-unavailable, timeout, invalid-output, or partial-failure outcomes.
+        """
         # 1. Filter changed files to Python source files only
         py_files = [f for f in changed_files if f.endswith(".py")]
         if not py_files:
+            self.last_run_report = {
+                "overall_status": "ok",
+                "tools": {
+                    "ruff": {"status": "skipped", "reason": "no_python_files"},
+                    "semgrep": {"status": "skipped", "reason": "no_python_files"},
+                },
+                "errors": [],
+            }
             return []
 
         base_path = Path(workspace_path) if workspace_path else Path.cwd()
@@ -91,25 +105,52 @@ class StaticAnalysisEngine(IStaticAnalysisEngine):
         # 2. Execute under ControlledSourceWorkspace (suppression isolation)
         with ControlledSourceWorkspace(base_path, py_files) as controlled_ws:
             if not controlled_ws.copied_files:
+                self.last_run_report = {
+                    "overall_status": "ok",
+                    "tools": {
+                        "ruff": {"status": "skipped", "reason": "no_matching_files_on_disk"},
+                        "semgrep": {"status": "skipped", "reason": "no_matching_files_on_disk"},
+                    },
+                    "errors": [],
+                }
                 return []
 
             # Map from isolated absolute path to original relative repository path
             path_mapping: dict[str, str] = {}
             for copied in controlled_ws.copied_files:
-                # relative to isolated_root
                 rel_path = str(copied.relative_to(controlled_ws.isolated_root)).replace("\\", "/")
                 path_mapping[str(copied.resolve())] = rel_path
-                # Also store lowercase / forward-slash variations for robust matching on Windows
                 path_mapping[str(copied).lower()] = rel_path
                 path_mapping[str(copied).replace("\\", "/").lower()] = rel_path
 
             # 3. Execute Ruff Runner
-            ruff_findings = self._run_ruff(controlled_ws.copied_files, path_mapping)
+            ruff_findings, ruff_status = self._run_ruff_with_status(controlled_ws.copied_files, path_mapping)
             raw_findings.extend(ruff_findings)
 
             # 4. Execute Semgrep Runner
-            semgrep_findings = self._run_semgrep(controlled_ws.copied_files, path_mapping)
+            semgrep_findings, semgrep_status = self._run_semgrep_with_status(controlled_ws.copied_files, path_mapping)
             raw_findings.extend(semgrep_findings)
+
+        statuses = [ruff_status["status"], semgrep_status["status"]]
+        ok_count = sum(1 for s in statuses if s == "ok")
+        fail_count = sum(1 for s in statuses if s in ("unavailable", "timeout", "invalid_output", "failed"))
+        errors = [
+            f"{tool}: {info['error']}"
+            for tool, info in (("ruff", ruff_status), ("semgrep", semgrep_status))
+            if info.get("error")
+        ]
+        if fail_count == 0:
+            overall = "ok"
+        elif ok_count > 0:
+            overall = "partial"
+        else:
+            overall = "failed"
+
+        self.last_run_report = {
+            "overall_status": overall,
+            "tools": {"ruff": ruff_status, "semgrep": semgrep_status},
+            "errors": errors,
+        }
 
         # 5. Deduplicate and return
         return deduplicate_static_findings(raw_findings)
@@ -119,7 +160,15 @@ class StaticAnalysisEngine(IStaticAnalysisEngine):
         target_files: list[Path],
         path_mapping: dict[str, str],
     ) -> list[PredictedFinding]:
-        """Execute pinned Ruff CLI in isolated mode."""
+        findings, _ = self._run_ruff_with_status(target_files, path_mapping)
+        return findings
+
+    def _run_ruff_with_status(
+        self,
+        target_files: list[Path],
+        path_mapping: dict[str, str],
+    ) -> tuple[list[PredictedFinding], dict[str, Any]]:
+        """Execute pinned Ruff CLI in isolated mode and report structured status."""
         cmd = [
             "uv",
             "run",
@@ -145,21 +194,35 @@ class StaticAnalysisEngine(IStaticAnalysisEngine):
                 timeout=self.timeout_seconds,
             )
         except subprocess.TimeoutExpired:
-            logger.warning("Ruff static analysis timed out after %ds", self.timeout_seconds)
-            return []
+            msg = f"Ruff static analysis timed out after {self.timeout_seconds}s"
+            logger.warning(msg)
+            return [], {"status": "timeout", "error": msg, "findings_count": 0}
+        except FileNotFoundError as e:
+            msg = f"Ruff tool unavailable: {e}"
+            logger.error(msg)
+            return [], {"status": "unavailable", "error": msg, "findings_count": 0}
         except Exception as e:
-            logger.error("Ruff execution error: %s", e)
-            return []
+            msg = f"Ruff execution error: {e}"
+            logger.error(msg)
+            return [], {"status": "failed", "error": msg, "findings_count": 0}
 
-        # Ruff exits with code 1 when lint violations are found; exit code 0 when clean.
+        # Ruff exits with 0 (clean) or 1 (violations). Exit >= 2 indicates execution error.
         if not res.stdout.strip():
-            return []
+            if res.returncode not in (0, 1):
+                err = (res.stderr or "").strip()[:240] or f"exit code {res.returncode}"
+                logger.error("Ruff failed (%s)", err)
+                return [], {"status": "unavailable", "error": err, "findings_count": 0}
+            return [], {"status": "ok", "findings_count": 0}
 
         try:
             items = json.loads(res.stdout)
         except json.JSONDecodeError:
-            logger.error("Failed to parse Ruff JSON output: %s", res.stdout[:200])
-            return []
+            msg = f"Failed to parse Ruff JSON output: {res.stdout[:200]}"
+            logger.error(msg)
+            return [], {"status": "invalid_output", "error": msg, "findings_count": 0}
+
+        if not isinstance(items, list):
+            return [], {"status": "invalid_output", "error": "Ruff JSON output is not a list.", "findings_count": 0}
 
         findings: list[PredictedFinding] = []
         for item in items:
@@ -171,17 +234,26 @@ class StaticAnalysisEngine(IStaticAnalysisEngine):
             except Exception as e:
                 logger.warning("Error mapping Ruff finding: %s", e)
 
-        return findings
+        return findings, {"status": "ok", "findings_count": len(findings)}
 
     def _run_semgrep(
         self,
         target_files: list[Path],
         path_mapping: dict[str, str],
     ) -> list[PredictedFinding]:
-        """Execute pinned Semgrep CE CLI in isolated mode."""
+        findings, _ = self._run_semgrep_with_status(target_files, path_mapping)
+        return findings
+
+    def _run_semgrep_with_status(
+        self,
+        target_files: list[Path],
+        path_mapping: dict[str, str],
+    ) -> tuple[list[PredictedFinding], dict[str, Any]]:
+        """Execute pinned Semgrep CE CLI in isolated mode and report structured status."""
         if not self.semgrep_rules_path.exists():
-            logger.error("Semgrep rules file not found: %s", self.semgrep_rules_path)
-            return []
+            msg = f"Semgrep rules file not found: {self.semgrep_rules_path}"
+            logger.error(msg)
+            return [], {"status": "unavailable", "error": msg, "findings_count": 0}
 
         cmd = [
             "uv",
@@ -206,20 +278,34 @@ class StaticAnalysisEngine(IStaticAnalysisEngine):
                 timeout=self.timeout_seconds,
             )
         except subprocess.TimeoutExpired:
-            logger.warning("Semgrep static analysis timed out after %ds", self.timeout_seconds)
-            return []
+            msg = f"Semgrep static analysis timed out after {self.timeout_seconds}s"
+            logger.warning(msg)
+            return [], {"status": "timeout", "error": msg, "findings_count": 0}
+        except FileNotFoundError as e:
+            msg = f"Semgrep tool unavailable: {e}"
+            logger.error(msg)
+            return [], {"status": "unavailable", "error": msg, "findings_count": 0}
         except Exception as e:
-            logger.error("Semgrep execution error: %s", e)
-            return []
+            msg = f"Semgrep execution error: {e}"
+            logger.error(msg)
+            return [], {"status": "failed", "error": msg, "findings_count": 0}
 
         if not res.stdout.strip():
-            return []
+            if res.returncode != 0:
+                err = (res.stderr or "").strip()[:240] or f"exit code {res.returncode}"
+                logger.error("Semgrep failed (%s)", err)
+                return [], {"status": "unavailable", "error": err, "findings_count": 0}
+            return [], {"status": "ok", "findings_count": 0}
 
         try:
             data = json.loads(res.stdout)
         except json.JSONDecodeError:
-            logger.error("Failed to parse Semgrep JSON output: %s", res.stdout[:200])
-            return []
+            msg = f"Failed to parse Semgrep JSON output: {res.stdout[:200]}"
+            logger.error(msg)
+            return [], {"status": "invalid_output", "error": msg, "findings_count": 0}
+
+        if not isinstance(data, dict):
+            return [], {"status": "invalid_output", "error": "Semgrep JSON output is not an object.", "findings_count": 0}
 
         results = data.get("results", [])
         findings: list[PredictedFinding] = []
@@ -232,7 +318,7 @@ class StaticAnalysisEngine(IStaticAnalysisEngine):
             except Exception as e:
                 logger.warning("Error mapping Semgrep finding: %s", e)
 
-        return findings
+        return findings, {"status": "ok", "findings_count": len(findings)}
 
     def _resolve_relative_path(self, raw_path: str, path_mapping: dict[str, str]) -> str:
         """Resolve raw file path from tool output back to original repository-relative path."""

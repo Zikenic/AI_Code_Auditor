@@ -98,6 +98,7 @@ class AuditResponse(BaseModel):
     provenance: dict[str, Any] = Field(default_factory=dict)
     superseded_by_audit_id: str | None = None
     cache_hit_from_audit_id: str | None = None
+    batch_id: str | None = None
 
 
 class AuditListItem(BaseModel):
@@ -118,6 +119,7 @@ class AuditListItem(BaseModel):
     finding_count: int = 0
     superseded_by_audit_id: str | None = None
     cache_hit_from_audit_id: str | None = None
+    batch_id: str | None = None
 
 
 class AuditListResponse(BaseModel):

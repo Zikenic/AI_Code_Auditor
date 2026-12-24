@@ -1,67 +1,24 @@
-export interface FindingDetail {
-  id: string;
-  tool_name: string;
-  detection_layer: string;
-  category_id: number;
-  primary_cwe: string;
-  file_path: string;
-  start_line: number | null;
-  end_line: number | null;
-  severity: string;
-  title: string;
-  description: string;
-  suggestion: string | null;
-  verification_status: 'unverified' | 'confirmed' | 'false_positive' | string;
-  feedback_note: string | null;
-  feedback_by: string | null;
-  feedback_at: string | null;
-}
+import {
+  AuditConfigKey,
+  AuditListResponse,
+  AuditResponse,
+  BatchListResponse,
+  BatchPRInput,
+  BatchPreviewResponse,
+  BatchRecord,
+  DiscoveredPRPage,
+  OverviewStats,
+  RepositoryConfig,
+  RuntimeSettings,
+} from './types';
 
-export interface AuditListItem {
-  audit_id: string;
-  request_id: string;
-  status: string;
-  repository: string;
-  head_commit: string;
-  base_commit: string | null;
-  pr_number: number | null;
-  configuration: string;
-  created_at: string;
-  completed_at: string | null;
-  duration_seconds: number | null;
-  error_message: string | null;
-  finding_count: number;
-  superseded_by_audit_id: string | null;
-  cache_hit_from_audit_id: string | null;
-}
-
-export interface AuditResponse extends AuditListItem {
-  findings: FindingDetail[];
-  provenance: Record<string, unknown>;
-}
-
-export interface AuditListResponse {
-  items: AuditListItem[];
-  total: number;
-  limit: number;
-  offset: number;
-}
-
-export interface RepositoryConfig {
-  id: string;
-  full_name: string;
-  html_url: string | null;
-  default_configuration: 'A' | 'B' | 'C' | 'D';
-  config: {
-    include_globs?: string[];
-    exclude_globs?: string[];
-    min_severity?: string;
-    max_api_cost_usd?: number;
-    [key: string]: unknown;
-  };
-  created_at: string;
-  updated_at: string;
-}
+export type {
+  AuditListItem,
+  AuditListResponse,
+  AuditResponse,
+  FindingDetail,
+  RepositoryConfig,
+} from './types';
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -69,15 +26,34 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     ...init,
   });
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`HTTP ${res.status}: ${text}`);
+    let message = `HTTP ${res.status}`;
+    try {
+      const payload = await res.json();
+      if (payload?.error?.message) {
+        message = payload.error.message;
+      } else if (payload?.detail) {
+        message = typeof payload.detail === 'string' ? payload.detail : JSON.stringify(payload.detail);
+      }
+    } catch {
+      const text = await res.text().catch(() => '');
+      if (text) message = `${message}: ${text}`;
+    }
+    throw new Error(message);
   }
   return res.json() as Promise<T>;
+}
+
+export async function fetchOverview(): Promise<OverviewStats> {
+  return requestJson<OverviewStats>('/api/v1/overview');
 }
 
 export async function fetchAudits(params: {
   repository?: string;
   status?: string;
+  configuration?: string;
+  batch_id?: string;
+  sort_by?: string;
+  sort_order?: 'asc' | 'desc';
   limit?: number;
   offset?: number;
   signal?: AbortSignal;
@@ -85,7 +61,11 @@ export async function fetchAudits(params: {
   const qs = new URLSearchParams();
   if (params.repository) qs.set('repository', params.repository);
   if (params.status) qs.set('status', params.status);
-  qs.set('limit', String(params.limit ?? 50));
+  if (params.configuration) qs.set('configuration', params.configuration);
+  if (params.batch_id) qs.set('batch_id', params.batch_id);
+  if (params.sort_by) qs.set('sort_by', params.sort_by);
+  if (params.sort_order) qs.set('sort_order', params.sort_order);
+  qs.set('limit', String(params.limit ?? 20));
   qs.set('offset', String(params.offset ?? 0));
   return requestJson<AuditListResponse>(`/api/v1/audits?${qs.toString()}`, {
     signal: params.signal,
@@ -94,6 +74,18 @@ export async function fetchAudits(params: {
 
 export async function fetchAuditDetail(auditId: string): Promise<AuditResponse> {
   return requestJson<AuditResponse>(`/api/v1/audits/${encodeURIComponent(auditId)}`);
+}
+
+export async function publishAuditFeedback(auditId: string): Promise<{
+  audit_id: string;
+  status: string;
+  comment_id: number | null;
+  message: string;
+  error: string | null;
+}> {
+  return requestJson(`/api/v1/audits/${encodeURIComponent(auditId)}/publish-feedback`, {
+    method: 'POST',
+  });
 }
 
 export async function submitFindingFeedback(
@@ -117,7 +109,7 @@ export async function fetchRepositories(): Promise<RepositoryConfig[]> {
 export async function updateRepositoryConfig(
   fullName: string,
   payload: {
-    default_configuration: 'A' | 'B' | 'C' | 'D';
+    default_configuration: AuditConfigKey;
     config: Record<string, unknown>;
   }
 ): Promise<RepositoryConfig> {
@@ -133,4 +125,89 @@ export async function updateRepositoryConfig(
       body: JSON.stringify(payload),
     }
   );
+}
+
+export async function fetchRepositoryPulls(params: {
+  repository: string;
+  state?: 'open' | 'closed' | 'all';
+  page?: number;
+  per_page?: number;
+}): Promise<DiscoveredPRPage> {
+  const trimmed = params.repository.trim();
+  if (!/^[^/\s]+\/[^/\s]+$/.test(trimmed)) {
+    throw new Error('Repository must be in owner/repo format.');
+  }
+  const [owner, repo] = trimmed.split('/');
+  const qs = new URLSearchParams();
+  qs.set('state', params.state ?? 'open');
+  qs.set('page', String(params.page ?? 1));
+  qs.set('per_page', String(params.per_page ?? 30));
+  return requestJson<DiscoveredPRPage>(
+    `/api/v1/repositories/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pulls?${qs.toString()}`
+  );
+}
+
+export async function previewBatchReview(payload: {
+  repository: string;
+  configuration: AuditConfigKey;
+  pull_requests: BatchPRInput[];
+  force_rescan: boolean;
+  budget_limit_usd?: number | null;
+  per_audit_budget_usd?: number | null;
+}): Promise<BatchPreviewResponse> {
+  return requestJson<BatchPreviewResponse>('/api/v1/batches/preview', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function createBatchReview(payload: {
+  repository: string;
+  configuration: AuditConfigKey;
+  pull_requests: BatchPRInput[];
+  max_concurrency?: number;
+  budget_limit_usd?: number | null;
+  per_audit_budget_usd?: number | null;
+  publish_github_comments?: boolean;
+  force_rescan?: boolean;
+}): Promise<BatchRecord> {
+  return requestJson<BatchRecord>('/api/v1/batches', {
+    method: 'POST',
+    body: JSON.stringify({
+      ...payload,
+      publish_github_comments: Boolean(payload.publish_github_comments),
+    }),
+  });
+}
+
+export async function fetchBatches(limit = 25, offset = 0): Promise<BatchListResponse> {
+  return requestJson<BatchListResponse>(`/api/v1/batches?limit=${limit}&offset=${offset}`);
+}
+
+export async function fetchBatchDetail(batchId: string): Promise<BatchRecord> {
+  return requestJson<BatchRecord>(`/api/v1/batches/${encodeURIComponent(batchId)}`);
+}
+
+export async function retryFailedBatch(batchId: string): Promise<BatchRecord> {
+  return requestJson<BatchRecord>(`/api/v1/batches/${encodeURIComponent(batchId)}/retry-failed`, {
+    method: 'POST',
+  });
+}
+
+export async function retrySingleBatchAudit(batchId: string, auditId: string): Promise<BatchRecord> {
+  return requestJson<BatchRecord>(
+    `/api/v1/batches/${encodeURIComponent(batchId)}/audits/${encodeURIComponent(auditId)}/retry`,
+    { method: 'POST' }
+  );
+}
+
+export async function resumePausedBatch(batchId: string): Promise<BatchRecord> {
+  return requestJson<BatchRecord>(
+    `/api/v1/batches/${encodeURIComponent(batchId)}/resume`,
+    { method: 'POST' }
+  );
+}
+
+export async function fetchRuntimeSettings(): Promise<RuntimeSettings> {
+  return requestJson<RuntimeSettings>('/api/v1/settings/runtime');
 }
